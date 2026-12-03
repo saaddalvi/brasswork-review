@@ -98,3 +98,15 @@
 - **Change:** a failing test with an untrusted HTTPS server came first. The message now names the
   certificate, it is not retried, and the README says how to fix it.
 
+
+### 9. Its evaluation reported a failed call as the model changing its mind (ticket 06)
+
+- **What happened:** the AI's code counted a sample as changed between runs when one run had
+  fallen back to the offline drafter, so a rate limit would have read as an unstable model. It
+  saved results only after the last run, so a late failure threw away the finished runs. Two model
+  names differing only in capitals wrote to the same file on macOS. All its tests had passed.
+- **How it was noticed:** a separate AI review of the code against the spec, which ran a fake
+  model server that failed one request.
+- **Change:** each fault got a failing test first. Changes between runs now leave fallbacks out,
+  each run shows its fallback count, results are saved after every run, and the file names stay
+  apart where capitals are ignored.

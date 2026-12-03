@@ -2,6 +2,7 @@
 
 import csv
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -85,3 +86,21 @@ def read_csv(tmp_path, name):
 def read_jsonl(tmp_path, name):
     with open(tmp_path / "output" / name, encoding="utf-8") as file:
         return [json.loads(line) for line in file]
+
+
+# Python runs this file at start-up. It makes any use of the network an error.
+BLOCK_NETWORK = """
+import sys
+
+def refuse(event, args):
+    if event.startswith("socket."):
+        raise RuntimeError("network use: " + event)
+
+sys.addaudithook(refuse)
+"""
+
+
+def environment_without_key_or_network(tmp_path):
+    (tmp_path / "sitecustomize.py").write_text(BLOCK_NETWORK)
+    kept = {name: value for name, value in os.environ.items() if not name.startswith("LLM_")}
+    return {**kept, "PYTHONPATH": str(tmp_path)}
