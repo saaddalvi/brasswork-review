@@ -483,3 +483,24 @@ def test_the_example_env_file_names_the_settings_without_values():
     lines = (PROJECT_ROOT / ".env.example").read_text().split()
 
     assert lines == ["LLM_BASE_URL=", "LLM_MODEL=", "LLM_API_KEY="]
+
+
+def test_the_areas_to_suggest_are_given_with_the_instructions_not_as_applicant_data(tmp_path, model):
+    run_with_model(tmp_path, model, [application()])
+    system, user = model.requests[0]["body"]["messages"]
+
+    assert "WOOD: Woodshop" in system["content"] and "ELEC: Electronics bench" in system["content"]
+    assert "LASER" not in system["content"] and "Laser cutter" not in system["content"]
+    assert "Woodshop" not in user["content"] and "Electronics bench" not in user["content"]
+
+
+@pytest.mark.parametrize("empty", ["", "N/A", "..."])
+def test_nothing_a_model_says_about_a_blank_application_is_kept(tmp_path, model, empty):
+    reply = {"evidence": [{"field": "experience", "quote": empty}] if empty else []}
+    draft = draft_for(tmp_path, model, reply, experience=empty, project_idea="")
+
+    assert draft["drafted_by"] == "llm"
+    assert draft["tags"] == [] and draft["evidence"] == [] and draft["suggested_areas"] == []
+    assert draft["summary"] == "Asks for Woodshop; there is no usable text."
+    assert GOOD_REPLY["questions_for_staff"][0] not in draft["questions_for_staff"]
+    assert draft["needs_review"]

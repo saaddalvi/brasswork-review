@@ -38,6 +38,9 @@ def guarded_draft(reply: dict, sent: ModelInput, submission: Submission, areas_f
     flagged = reply.get("needs_review")
     asks_for_review = not says_no(flagged)
     model_reasons = texts_of(reply.get("review_reasons")) if asks_for_review else []
+    if not screening.has_text:
+        # There is nothing to describe, so anything the model says about the applicant is made up.
+        tags, evidence, suggested, summary, model_questions = [], [], [], "", []
 
     reasons = screening.reasons + data_doubts(submission, checks, earlier_time_unusable)
     if sent.was_cut:
