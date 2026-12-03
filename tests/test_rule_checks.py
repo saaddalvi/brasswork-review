@@ -231,10 +231,12 @@ def test_each_open_area_gets_its_rows_in_the_order_asked(tmp_path):
         ("ELEC", "area_open"),
         ("ELEC", "age"),
         ("ELEC", "induction"),
+        ("ELEC", "availability"),
         ("LASER", "area_open"),
         ("WOOD", "area_open"),
         ("WOOD", "age"),
         ("WOOD", "induction"),
+        ("WOOD", "availability"),
     ]
 
 

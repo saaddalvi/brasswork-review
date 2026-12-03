@@ -1,3 +1,5 @@
-# Only needed to run the tests and type check. The pipeline itself uses the standard library.
+# Only needed to run the tests and type check. The pipeline itself uses the standard library,
+# plus time zone data, which Windows lacks.
+tzdata; sys_platform == "win32"
 pytest>=8
 mypy>=1.10

@@ -47,3 +47,15 @@
 - **Change:** each fault got a failing test first. Details now show typed values briefly and never
   write out lists or objects, placeholder guardian names do not count, and an areas file with a
   blank or non-text value stops the run with a message.
+
+### 5. Its availability check could stop the run over things that did not matter (ticket 03)
+
+- **What happened:** the AI's code stopped the whole run over an unreadable opening slot on a
+  closed area, whose hours are never compared, and crashed with a traceback on an export date at
+  the very edge of the calendar. With no windows, it did not mention that the time zone was also
+  missing, and it described absent parts of a window as `None`.
+- **How it was noticed:** a separate AI review of the code against the spec, which ran small
+  invented inputs.
+- **Change:** each fault got a failing test first. Only open areas' slots are read, such a date
+  stops the run with a message, and the details now say what is missing.
+
