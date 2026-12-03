@@ -17,12 +17,12 @@ class Case:
 
 
 @dataclass
-class Sample:
+class LabelledSample:
     cases: list[Case]
     fingerprint: str  # changes whenever the file does, so old results are not scored against new labels
 
 
-def read_sample(path: Path, areas_file: AreasFile) -> Sample:
+def read_sample(path: Path, areas_file: AreasFile) -> LabelledSample:
     """Read the labelled sample. Raises ValueError, saying what is wrong, if it cannot be used.
 
     Unlike applications, one bad line stops everything: a figure from part of a sample misleads.
@@ -41,7 +41,7 @@ def read_sample(path: Path, areas_file: AreasFile) -> Sample:
         cases[sample_id] = case_from(number, record, areas_file)
     if not cases:
         raise ValueError(f"{path.name}: no samples")
-    return Sample(list(cases.values()), hashlib.sha256(content).hexdigest())
+    return LabelledSample(list(cases.values()), hashlib.sha256(content).hexdigest())
 
 
 def label_problem(record: dict) -> str:

@@ -142,7 +142,7 @@ def summarise(submission: Submission, areas_file: AreasFile, screening: Screenin
         text = "no tag was found in the text"
     else:
         text = "there is no usable text"
-    summary = f"Asks for {join_with_and(names)}; {text}."
+    summary = f"Asks for {join_with_and(names) or 'no area'}; {text}."
     if screening.has_sensitive_matter:
         summary += " A personal matter is mentioned."
     return summary

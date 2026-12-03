@@ -3,14 +3,16 @@
 import json
 import re
 import statistics
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
 from brasswork.drafting import BY_CODE, BY_CODE_AFTER_FAILURE
-from brasswork.labelled import Case, Sample
+from brasswork.labelled import Case, LabelledSample
 from brasswork.tags import TAG_WORDS
 
 NOTHING = "–"
+Part = Callable[[dict], object]  # picks out of a draft what is to be compared
 
 
 @dataclass
@@ -26,7 +28,7 @@ class Result:
         return [entry for run in self.runs for entry in run]
 
 
-def write_report(path: Path, folder: Path, sample: Sample) -> None:
+def write_report(path: Path, folder: Path, sample: LabelledSample) -> None:
     """Write eval.md from every result saved in the folder."""
     results, left_out = load_results(folder, sample)
     cases = {case.submission.application_id: case for case in sample.cases}
@@ -52,7 +54,7 @@ def write_report(path: Path, folder: Path, sample: Sample) -> None:
     path.write_text("\n".join(lines), encoding="utf-8", errors="backslashreplace", newline="\n")
 
 
-def load_results(folder: Path, sample: Sample) -> tuple[list[Result], list[str]]:
+def load_results(folder: Path, sample: LabelledSample) -> tuple[list[Result], list[str]]:
     """The saved results that can be scored, offline first, and the names of the files that cannot."""
     results = []
     left_out = []
@@ -69,41 +71,44 @@ def load_results(folder: Path, sample: Sample) -> tuple[list[Result], list[str]]
 
 
 def side_by_side(results: list[Result], cases: dict[str, Case]) -> list[str]:
-    columns = []
-    for result in results:
-        judged = [(cases[e["sample_id"]], e["draft"]) for e in result.entries]
-        exact = sum(draft["tags"] == case.expected_tags for case, draft in judged)
-        agree = sum(draft["needs_review"] == case.expected_needs_review for case, draft in judged)
-        wanted = [draft["needs_review"] for case, draft in judged if case.expected_needs_review]
-        unwanted = [draft["needs_review"] for case, draft in judged if not case.expected_needs_review]
-        seconds = [e["seconds"] for e in result.entries if e["draft"]["drafted_by"] != BY_CODE_AFTER_FAILURE]
-        columns.append({
-            "Runs": str(len(result.runs)),
-            "Run at (UTC)": result.run_at,
-            "Drafts scored": str(len(judged)),
-            "Fallback drafts among them": str(fallbacks(result)),
-            "Tag exact match": rate(exact, len(judged)),
-            "Needs review agreement": rate(agree, len(judged)),
-            "Needs review missed (expected, not marked)": f"{wanted.count(False)} of {len(wanted)}",
-            "Needs review added (marked, not expected)": f"{unwanted.count(True)} of {len(unwanted)}",
-            "Samples whose tags changed between runs": changed(result, lambda d: d["tags"]),
-            "Samples whose needs review changed between runs": changed(result, lambda d: d["needs_review"]),
-            "Samples whose draft changed in any way between runs": changed(result, lambda d: d),
-            "Seconds per draft, median": timing(seconds, statistics.median),
-            "Seconds per draft, mean": timing(seconds, statistics.fmean),
-            "Seconds per draft, slowest": timing(seconds, max),
-        })
-    rows = [[measure, *(column[measure] for column in columns)] for measure in (columns[0] if columns else [])]
+    columns = [measures(result, cases) for result in results]
+    names = list(columns[0]) if columns else []
+    rows = [[name, *(column[name] for column in columns)] for name in names]
     lines = ["## Side by side", "", *table(["Measure", *(r.name for r in results)], rows), "",
              "A tag exact match means the draft's tags are the expected ones, no more and no fewer.",
-             "Times are for drafts that did not fall back, and include any retries and waits for a",
-             "rate limit.", ""]
+             "Changes between runs compare only drafts that did not fall back, for the samples that",
+             "have at least two. Times are for drafts that did not fall back, and include any retries",
+             "and waits for a rate limit.", ""]
     for result in results:
-        if fallbacks(result):
-            lines += [f"**{cell(result.name)}:** {fallbacks(result)} of {len(result.entries)} drafts are "
-                      "offline fallbacks, made without the model. They are scored with the rest, as staff "
-                      "would receive them, so these figures are not the model's alone.", ""]
+        if count := fallbacks(result.entries):
+            lines += [f"**{cell(result.name)}:** {count} of {len(result.entries)} drafts are offline "
+                      "fallbacks, made without the model. They are scored with the rest, as staff would "
+                      "receive them, so the scores are not the model's alone.", ""]
     return lines
+
+
+def measures(result: Result, cases: dict[str, Case]) -> dict[str, str]:
+    """One column of the side by side table: each measure's name and figure."""
+    entries = result.entries
+    marked = [(cases[e["sample_id"]].expected_needs_review, e["draft"]["needs_review"]) for e in entries]
+    expected = sum(wanted for wanted, _ in marked)
+    seconds = [e["seconds"] for e in entries if not is_fallback(e["draft"])]
+    return {
+        "Runs": str(len(result.runs)),
+        "Run at (UTC)": result.run_at,
+        "Drafts scored": str(len(entries)),
+        "Fallback drafts among them": str(fallbacks(entries)),
+        "Tag exact match": exact_match(entries, cases),
+        "Needs review agreement": review_agreement(entries, cases),
+        "Needs review missed (expected, not marked)": f"{marked.count((True, False))} of {expected}",
+        "Needs review added (marked, not expected)": f"{marked.count((False, True))} of {len(marked) - expected}",
+        "Samples whose tags changed between runs": changed(result, lambda d: d["tags"]),
+        "Samples whose needs review changed between runs": changed(result, lambda d: d["needs_review"]),
+        "Samples whose draft changed in any way between runs": changed(result, lambda d: d),
+        "Seconds per draft, median": timing(seconds, statistics.median),
+        "Seconds per draft, mean": timing(seconds, statistics.fmean),
+        "Seconds per draft, slowest": timing(seconds, max),
+    }
 
 
 def per_tag(results: list[Result], cases: dict[str, Case]) -> list[str]:
@@ -127,15 +132,14 @@ def per_tag(results: list[Result], cases: dict[str, Case]) -> list[str]:
 def across_runs(results: list[Result], cases: dict[str, Case]) -> list[str]:
     lines = ["## Each run", ""]
     for result in results:
-        rows = []
-        for number, run in enumerate(result.runs, start=1):
-            exact = sum(e["draft"]["tags"] == cases[e["sample_id"]].expected_tags for e in run)
-            agree = sum(e["draft"]["needs_review"] == cases[e["sample_id"]].expected_needs_review for e in run)
-            rows.append([str(number), rate(exact, len(run)), rate(agree, len(run))])
-        lines += [f"### {cell(result.name)}", "",
-                  *table(["Run", "Tag exact match", "Needs review agreement"], rows), ""]
-        for label, part in [("Tags", "tags"), ("Needs review", "needs_review")]:
-            ids = changed_ids(result, lambda d: d[part])
+        rows = [[str(number), exact_match(run, cases), review_agreement(run, cases), str(fallbacks(run))]
+                for number, run in enumerate(result.runs, start=1)]
+        header = ["Run", "Tag exact match", "Needs review agreement", "Fallback drafts"]
+        lines += [f"### {cell(result.name)}", "", *table(header, rows), ""]
+        changes: list[tuple[str, Part]] = [("Tags", lambda d: d["tags"]),
+                                           ("Needs review", lambda d: d["needs_review"])]
+        for label, part in changes:
+            ids, _ = compare_runs(result, part)
             if ids:
                 lines += [f"{label} changed between runs for: {', '.join(map(code, ids))}.", ""]
     return lines
@@ -154,8 +158,7 @@ def wrong_cases(results: list[Result], cases: dict[str, Case]) -> list[str]:
                 for entry in run:
                     draft = entry["draft"]
                     if entry["sample_id"] != sample_id or (
-                            draft["tags"] == case.expected_tags
-                            and draft["needs_review"] == case.expected_needs_review):
+                            tags_right(case, draft) and review_right(case, draft)):
                         continue
                     key = json.dumps([draft["tags"], draft["needs_review"], draft["drafted_by"]])
                     outcomes.setdefault(key, (draft, []))[1].append(number)
@@ -169,36 +172,61 @@ def wrong_cases(results: list[Result], cases: dict[str, Case]) -> list[str]:
 def wrong_case(case: Case, draft: dict, numbers: list[int]) -> list[str]:
     record = case.submission.record
     runs = f"run{'s' if len(numbers) > 1 else ''} {', '.join(map(str, numbers))}"
-    fallback = ", offline fallback" if draft["drafted_by"] == BY_CODE_AFTER_FAILURE else ""
+    fallback = ", offline fallback" if is_fallback(draft) else ""
     lines = [f"- {code(case.submission.application_id)} ({runs}{fallback})",
              f"  - Experience: {code(record['experience'])}",
              f"  - Project idea: {code(record['project_idea'])}"]
-    if draft["tags"] != case.expected_tags:
+    if not tags_right(case, draft):
         lines.append(f"  - Tags: expected {tag_list(case.expected_tags)}, got {tag_list(draft['tags'])}")
-    if draft["needs_review"] != case.expected_needs_review:
+    if not review_right(case, draft):
         lines.append(f"  - Needs review: expected {yes_no(case.expected_needs_review)}, "
                      f"got {yes_no(draft['needs_review'])}")
         lines += [f"    - Reason given: {code(reason)}" for reason in draft["review_reasons"]]
     return lines
 
 
-def fallbacks(result: Result) -> int:
-    return sum(e["draft"]["drafted_by"] == BY_CODE_AFTER_FAILURE for e in result.entries)
+def tags_right(case: Case, draft: dict) -> bool:
+    return draft["tags"] == case.expected_tags
 
 
-def changed_ids(result: Result, part) -> list[str]:
-    """The samples for which this part of the draft was not the same in every run."""
-    seen: dict[str, set[str]] = {}
+def review_right(case: Case, draft: dict) -> bool:
+    return draft["needs_review"] == case.expected_needs_review
+
+
+def is_fallback(draft: dict) -> bool:
+    return draft["drafted_by"] == BY_CODE_AFTER_FAILURE
+
+
+def fallbacks(entries: list[dict]) -> int:
+    return sum(is_fallback(e["draft"]) for e in entries)
+
+
+def exact_match(entries: list[dict], cases: dict[str, Case]) -> str:
+    return rate(sum(tags_right(cases[e["sample_id"]], e["draft"]) for e in entries), len(entries))
+
+
+def review_agreement(entries: list[dict], cases: dict[str, Case]) -> str:
+    return rate(sum(review_right(cases[e["sample_id"]], e["draft"]) for e in entries), len(entries))
+
+
+def compare_runs(result: Result, part: Part) -> tuple[list[str], int]:
+    """The samples whose drafts differ in this part between runs, and how many could be compared.
+
+    A fallback is left out: it differs because the model did not answer, not because it varies.
+    """
+    seen: dict[str, list[str]] = {}
     for entry in result.entries:
-        value = json.dumps(part(entry["draft"]), sort_keys=True)
-        seen.setdefault(entry["sample_id"], set()).add(value)
-    return [sample_id for sample_id, values in seen.items() if len(values) > 1]
+        if not is_fallback(entry["draft"]):
+            seen.setdefault(entry["sample_id"], []).append(json.dumps(part(entry["draft"]), sort_keys=True))
+    compared = {sample_id: values for sample_id, values in seen.items() if len(values) > 1}
+    return [sample_id for sample_id, values in compared.items() if len(set(values)) > 1], len(compared)
 
 
-def changed(result: Result, part) -> str:
+def changed(result: Result, part: Part) -> str:
     if len(result.runs) < 2:
         return "not measured with 1 run"
-    return f"{len(changed_ids(result, part))} of {len(result.runs[0])}"
+    ids, compared = compare_runs(result, part)
+    return f"{len(ids)} of {compared}"
 
 
 def rate(count: int, total: int) -> str:
@@ -206,7 +234,7 @@ def rate(count: int, total: int) -> str:
     return f"{share} ({count} of {total})"
 
 
-def timing(seconds: list[float], measure) -> str:
+def timing(seconds: list[float], measure: Callable[[list[float]], float]) -> str:
     if not seconds:
         return NOTHING
     value = measure(seconds)

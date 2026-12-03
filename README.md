@@ -203,8 +203,11 @@ different labelled sample are left out, and said to be. They do not record which
 code made them, so run every model again after changing how drafts are made.
 
 A model draft that fell back to the offline drafter is scored like any other, and `eval.md` says
-how many did. If a whole run gets nothing from the model, the command stops and saves nothing.
-Times include retries and waits for a rate limit.
+how many did; changes between runs and times leave fallbacks out. Times include retries and waits
+for a rate limit. Results are saved after every run. If a whole run gets nothing from the model,
+the command stops and keeps only the runs before it.
+
+Results are kept by `LLM_MODEL`, so give each model, and each quantisation of it, its own name.
 
 ## Tests and type check
 

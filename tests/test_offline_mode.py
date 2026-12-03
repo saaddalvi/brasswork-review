@@ -1,33 +1,21 @@
 """Offline mode needs no key and no network, and writes every output file."""
 
-import os
 import subprocess
 import sys
 import time
 
-from tests.helpers import PROJECT_ROOT, read_csv, read_jsonl, run_pipeline, submission
+from tests.helpers import (
+    PROJECT_ROOT,
+    environment_without_key_or_network,
+    read_csv,
+    read_jsonl,
+    run_pipeline,
+    submission,
+)
 
 OUTPUT_FILES = {
     "rejected.csv", "superseded.csv", "rule_checks.csv", "drafts.jsonl", "current_applications.jsonl",
 }
-# Python runs this file at start-up. It makes any use of the network an error.
-BLOCK_NETWORK = """
-import sys
-
-def refuse(event, args):
-    if event.startswith("socket."):
-        raise RuntimeError("network use: " + event)
-
-sys.addaudithook(refuse)
-"""
-
-
-def environment_without_key_or_network(tmp_path):
-    (tmp_path / "sitecustomize.py").write_text(BLOCK_NETWORK)
-    kept = {name: value for name, value in os.environ.items() if not name.startswith("LLM_")}
-    return {**kept, "PYTHONPATH": str(tmp_path)}
-
-
 def test_offline_mode_writes_every_file_with_no_key_and_no_network(tmp_path):
     environment = environment_without_key_or_network(tmp_path)
     blocked = subprocess.run([sys.executable, "-c", "import socket; socket.socket()"],

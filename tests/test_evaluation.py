@@ -7,8 +7,7 @@ import sys
 import pytest
 
 from tests.fake_model import GOOD_REPLY, Answer, model, settings  # noqa: F401
-from tests.helpers import AREAS, PROJECT_ROOT
-from tests.test_offline_mode import environment_without_key_or_network
+from tests.helpers import AREAS, PROJECT_ROOT, environment_without_key_or_network
 
 
 def labelled(sample_id, experience, tags, needs_review=False, project_idea=""):
@@ -85,6 +84,7 @@ def test_an_offline_evaluation_needs_no_key_or_network(tmp_path):
     first = raw["runs"][0][0]
     assert first["sample_id"] == "S1" and first["draft"]["tags"] == ["woodworking"]
     assert first["seconds"] >= 0
+    assert first["draft"]["summary"] == "Asks for no area; the text points to woodworking."
 
 
 def reply(*tags, **changes):
@@ -125,8 +125,8 @@ def test_a_model_is_evaluated_end_to_end_and_shown_beside_the_offline_drafter(tm
     assert row(tags, "repair")[2] == "0% (0 of 1)"
 
     each_run = section(section(text, "## Each run"), "### test-model")
-    assert row(each_run, "1") == ["100% (2 of 2)", "100% (2 of 2)"]
-    assert row(each_run, "2") == ["50% (1 of 2)", "50% (1 of 2)"]
+    assert row(each_run, "1") == ["100% (2 of 2)", "100% (2 of 2)", "0"]
+    assert row(each_run, "2") == ["50% (1 of 2)", "50% (1 of 2)", "0"]
     assert "Tags changed between runs for: `B`." in each_run
 
     wrong = section(section(text, "## Wrong cases"), "### test-model")
@@ -169,13 +169,41 @@ def test_fallback_drafts_are_counted_and_pointed_out(tmp_path, model):
     assert "- `S2` (run 1, offline fallback)" in section(text, "## Wrong cases")
 
 
-def test_two_models_whose_names_look_alike_are_kept_apart(tmp_path, model):
-    for name in ["qwen/3b:q4", "qwen-3b-q4"]:
+def test_a_fallback_is_not_counted_as_a_change_between_runs(tmp_path, model):
+    # The model says the same both times, but its second answer for S2 never arrives.
+    model.answers = [Answer(reply("woodworking")), Answer(reply("repair")),
+                     Answer(reply("woodworking")), Answer(status=422)]
+
+    result = evaluate(tmp_path, "--runs", "2", sample=SAMPLE[:2], env=settings(model.url))
+
+    assert result.returncode == 0, result.stderr
+    text = report(tmp_path)
+    side_by_side = section(text, "## Side by side")
+    for changed in ["tags", "needs review", "draft changed in any way"]:
+        (line,) = [line for line in side_by_side.splitlines() if f"{changed} " in line and "between runs" in line]
+        assert line.endswith("| 0 of 1 |")  # only S1 was drafted by the model twice
+    assert row(section(text, "## Each run"), "2")[-1] == "1"
+
+
+def test_completed_runs_are_kept_when_a_later_run_gets_nothing(tmp_path, model):
+    model.answers = [Answer(), Answer(), Answer(status=401)]
+
+    result = evaluate(tmp_path, "--runs", "3", sample=SAMPLE[:1], env=settings(model.url))
+
+    assert result.returncode == 1
+    assert "run 3" in result.stderr and "2 earlier runs are saved" in result.stderr
+    assert row(section(report(tmp_path), "## Side by side"), "Runs") == ["2"]
+
+
+@pytest.mark.parametrize("names", [["qwen-3b-q4", "qwen/3b:q4"], ["Qwen", "qwen"]])  # macOS ignores case
+def test_two_models_whose_names_look_alike_are_kept_apart(tmp_path, model, names):
+    for name in names:
         env = settings(model.url, LLM_MODEL=name)
         assert evaluate(tmp_path, "--runs", "1", sample=SAMPLE[:1], env=env).returncode == 0
 
     side_by_side = section(report(tmp_path), "## Side by side")
-    assert row(side_by_side, "Measure") == ["qwen-3b-q4", "qwen/3b:q4"]
+    assert row(side_by_side, "Measure") == names
+    assert len({path.name.lower() for path in (tmp_path / "output" / "eval").iterdir()}) == 2
 
 
 def test_results_from_a_different_sample_are_left_out(tmp_path, model):
