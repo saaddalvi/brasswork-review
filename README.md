@@ -61,6 +61,8 @@ decision.
 | `induction` | A valid induction is already on record | None on record, or it has expired | The area's induction is on record with a missing, unreadable or future date, and no other record of it is valid |
 
 - A closed or unknown area gets only its `area_open` row.
+- A guardian counts as named unless the name is blank, has no letters, or is `n/a`, `none`,
+  `nil` or `null`.
 - An induction is valid through the 12-month anniversary of its completion. For one completed on
   29 February, that is 28 February.
 - A stated age is compared with the age on the export date.

@@ -1,11 +1,13 @@
+import json
+
 import pytest
 
 from tests.helpers import AREAS, area, read_csv, run_pipeline, submission
 
 
-def checks(tmp_path, lines, **options):
+def checks(tmp_path, lines, areas=AREAS):
     """Run the pipeline and return the rows of rule_checks.csv."""
-    result = run_pipeline(tmp_path, lines, **options)
+    result = run_pipeline(tmp_path, lines, areas=areas)
     assert result.returncode == 0, result.stderr
     return read_csv(tmp_path, "rule_checks.csv")
 
@@ -234,3 +236,58 @@ def test_each_open_area_gets_its_rows_in_the_order_asked(tmp_path):
         ("WOOD", "age"),
         ("WOOD", "induction"),
     ]
+
+
+def nested_list(depth):
+    return "[" * depth + "]" * depth
+
+
+@pytest.mark.parametrize("field", ["stated_age", "completed_on"])
+def test_a_very_deeply_nested_value_does_not_stop_the_run(tmp_path, field):
+    line = json.dumps(
+        submission(
+            "APP-1",
+            requested_areas=["ELEC"],
+            applicant={"name": "Asha Rao", "email": "a@example.com", "date_of_birth": "2000-06-15", "stated_age": "S"},
+            inductions=[done("C")],
+        )
+    )
+    line = line.replace('"S"' if field == "stated_age" else '"C"', nested_list(100_000))
+
+    # Whether Python can read this deep varies, so the line may be checked or rejected.
+    checks(tmp_path, [line, submission("APP-2", email="two@example.com")])
+
+
+@pytest.mark.parametrize(
+    "stated_age, shown",
+    [([26], "(a list or object)"), ("x" * 500, "'" + "x" * 40 + "...'")],
+)
+def test_odd_values_are_shown_briefly(tmp_path, stated_age, shown):
+    result, detail = age_check(tmp_path, "2000-06-15", stated_age=stated_age)
+
+    assert result == "unclear"
+    assert detail.startswith(f"Stated age {shown} disagrees")
+
+
+@pytest.mark.parametrize("name", ["-", ".", "?", "N/A", "n.a.", "None", "nil", "NULL", "123"])
+def test_a_placeholder_is_not_a_named_guardian(tmp_path, name):
+    assert age_check(tmp_path, "2009-06-15", guardian={"name": name})[0] == "fail"
+
+
+@pytest.mark.parametrize("name", ["Li", "मीरा राव", "Nina"])
+def test_short_and_non_latin_guardian_names_count(tmp_path, name):
+    assert age_check(tmp_path, "2009-06-15", guardian={"name": name})[0] == "pass"
+
+
+@pytest.mark.parametrize(
+    "field, value",
+    [("induction", None), ("induction", " "), ("area_id", 7), ("name", None), ("status", None), ("min_age", float("inf"))],
+)
+def test_an_area_with_an_unusable_value_is_explained(tmp_path, field, value):
+    areas = {**AREAS, "areas": [{**area("ELEC", "Electronics bench"), field: value}]}
+
+    result = run_pipeline(tmp_path, [submission("APP-1")], areas=areas)
+
+    assert result.returncode == 1
+    assert "areas.json" in result.stderr
+    assert "Traceback" not in result.stderr

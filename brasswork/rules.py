@@ -5,7 +5,6 @@ from datetime import date
 
 from brasswork.areas import AreasFile, WorkArea
 from brasswork.cleaning import clean_text, read_date
-from brasswork.identity import birth_date
 from brasswork.ingest import Submission
 
 PASS = "pass"
@@ -13,6 +12,9 @@ FAIL = "fail"
 UNCLEAR = "unclear"
 
 OLDEST_POSSIBLE_AGE = 120
+LONGEST_SHOWN_VALUE = 40  # characters of a typed value repeated in a detail
+# Typed where a name should be. Compared on letters only, so "N/A" and "n.a." both read "na".
+NOT_NAMES = {"", "na", "nil", "none", "null"}
 
 
 @dataclass
@@ -25,16 +27,16 @@ class RuleCheck:
 
 
 def check_applications(submissions: list[Submission], areas_file: AreasFile) -> list[RuleCheck]:
-    return [check for s in submissions for check in check_application(s, areas_file)]
+    return [check for s in submissions for check in checks_for(s, areas_file)]
 
 
-def check_application(submission: Submission, areas_file: AreasFile) -> list[RuleCheck]:
+def checks_for(submission: Submission, areas_file: AreasFile) -> list[RuleCheck]:
     checks = []
     for requested in distinct_areas(submission.record["requested_areas"]):
         area = areas_file.find(requested)
         area_id = area.area_id if area else requested
         results = {"area_open": check_area_open(area, requested)}
-        if area and results["area_open"][0] == PASS:  # nothing else matters for other areas
+        if area and area.status == "open":  # nothing else matters for other areas
             results["age"] = check_age(submission, area, areas_file.export_date)
             results["induction"] = check_induction(submission, area, areas_file.export_date)
         checks += [
@@ -48,8 +50,9 @@ def distinct_areas(requested: list[str]) -> list[str]:
     """The requested area ids in the order asked, without blanks or repeats."""
     distinct: dict[str, str] = {}
     for area_id in requested:
-        if clean_text(area_id):
-            distinct.setdefault(clean_text(area_id), area_id.strip())
+        key = clean_text(area_id)
+        if key:
+            distinct.setdefault(key, area_id.strip())
     return list(distinct.values())
 
 
@@ -66,17 +69,17 @@ def check_age(submission: Submission, area: WorkArea, export_date: date) -> tupl
     applicant = submission.record["applicant"]
     typed = applicant.get("date_of_birth")
     stated = applicant.get("stated_age")
-    stated_note = "" if is_blank(stated) else f" (stated age {stated})"
+    stated_note = "" if is_blank(stated) else f" (stated age {shown(stated)})"
     if is_blank(typed):
         return UNCLEAR, f"Birth date is missing{stated_note}."
-    born = birth_date(submission)
+    born = read_date(typed)
     if born is None or born > export_date or age_on(born, export_date) > OLDEST_POSSIBLE_AGE:
-        return UNCLEAR, f"Birth date {typed!r} is not a possible date{stated_note}."
+        return UNCLEAR, f"Birth date {shown(typed)} is not a possible date{stated_note}."
 
     age = age_on(born, export_date)
-    if not is_blank(stated) and not same_age(stated, age):
+    if not is_blank(stated) and not stated_age_agrees(stated, age):
         return UNCLEAR, (
-            f"Stated age {stated!r} disagrees with birth date {born}, "
+            f"Stated age {shown(stated)} disagrees with birth date {born}, "
             f"which makes them {age} on {export_date}."
         )
     on_date = f"Age {age} on {export_date}"
@@ -99,14 +102,27 @@ def age_on(born: date, day: date) -> int:
     return day.year - born.year - (0 if had_birthday else 1)
 
 
-def same_age(stated: object, age: int) -> bool:
+def stated_age_agrees(stated: object, age: int) -> bool:
     if isinstance(stated, str):
         return clean_text(stated) == str(age)
     return stated == age
 
 
 def has_named_guardian(submission: Submission) -> bool:
-    return bool(clean_text((submission.record.get("guardian") or {}).get("name")))
+    name = clean_text((submission.record.get("guardian") or {}).get("name"))
+    return "".join(c for c in name if c.isalpha()) not in NOT_NAMES
+
+
+def shown(value: object) -> str:
+    """A typed value as repeated in a detail: short, and safe whatever was typed.
+
+    Lists and objects are not written out, because a very deeply nested one would stop the run.
+    """
+    if isinstance(value, (list, dict)):
+        return "(a list or object)"
+    if isinstance(value, str) and len(value) > LONGEST_SHOWN_VALUE:
+        value = value[:LONGEST_SHOWN_VALUE] + "..."
+    return repr(value)
 
 
 def check_induction(submission: Submission, area: WorkArea, export_date: date) -> tuple[str, str]:
@@ -132,7 +148,7 @@ def check_induction(submission: Submission, area: WorkArea, export_date: date) -
     if unusable:  # it might be the recent one, so a person has to look
         if is_blank(unusable[0]):
             return UNCLEAR, f"{area.induction} is on record without a completion date."
-        return UNCLEAR, f"{area.induction} is on record with an unusable completion date: {unusable[0]!r}."
+        return UNCLEAR, f"{area.induction} is on record with an unusable completion date: {shown(unusable[0])}."
     if latest:
         return FAIL, f"{area.induction} completed on {latest} expired after {last_valid_day(latest)}."
     return FAIL, f"No {area.induction} induction on record."
