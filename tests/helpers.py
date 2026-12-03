@@ -78,3 +78,8 @@ def run_command(*arguments):
 def read_csv(tmp_path, name):
     with open(tmp_path / "output" / name, newline="", encoding="utf-8") as file:
         return list(csv.DictReader(file))
+
+
+def read_jsonl(tmp_path, name):
+    with open(tmp_path / "output" / name, encoding="utf-8") as file:
+        return [json.loads(line) for line in file]

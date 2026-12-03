@@ -59,3 +59,17 @@
 - **Change:** each fault got a failing test first. Only open areas' slots are read, such a date
   stops the run with a message, and the details now say what is missing.
 
+
+### 6. Its offline drafter missed personal matters and copied the sample into its word lists (ticket 04)
+
+- **What happened:** the AI's first word lists missed common ways of mentioning health, a
+  criminal record or money trouble, so those sentences were quoted and tagged. Some attempts to
+  steer the draft still added tags, and "I only want to come on Saturdays" removed every tag
+  before it. A few phrases in its lists and tests were copied from the supplied sentences, which
+  flatters the score on the labelled sample. Its first version also took over two minutes on
+  very long text.
+- **How it was noticed:** two separate AI reviews of the code, one running invented inputs, and
+  a timing test with very long text for the slowness.
+- **Change:** each fault got a failing test first. The word lists were widened, the copied
+  phrases and test sentences were replaced, and the slow searches were rewritten. Word lists
+  still miss things, which the README says.

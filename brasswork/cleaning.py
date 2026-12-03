@@ -1,5 +1,6 @@
 """Tidy up typed text so that disguised or messy values can be compared."""
 
+import re
 import unicodedata
 from datetime import date
 
@@ -33,6 +34,28 @@ def clean_text(value: object) -> str:
     # Normalise after removing, so that a letter and its accent can join up again.
     value = unicodedata.normalize("NFKC", value)
     return " ".join(value.casefold().split())
+
+
+def comparable(text: str) -> str:
+    """clean_text, with typed curly apostrophes made plain, ready to search for words."""
+    return clean_text(text).replace("\u2019", "'")
+
+
+def words(pattern: str) -> re.Pattern:
+    """A pattern that only matches whole words."""
+    return re.compile(rf"\b(?:{pattern})\b")
+
+
+# After ".", "!", "?" or "]" (but not "e.g." or "i.e."), after the full stops of other scripts,
+# and at line breaks, unless the next line carries on with a small letter.
+SENTENCE_END = re.compile(
+    r"(?<=[.!?\]])(?<!e\.g\.)(?<!i\.e\.)\s+|(?<=[।。！？])|[\r\n]+(?![\r\na-z])"
+)
+
+
+def split_sentences(text: str) -> list[str]:
+    """The sentences and lines of a text, each exactly as typed, so that it can be quoted."""
+    return [piece.strip() for piece in SENTENCE_END.split(text) if piece.strip()]
 
 
 def read_date(value: object) -> date | None:
