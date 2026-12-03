@@ -2,6 +2,9 @@
 
 import json
 import os
+import shutil
+import ssl
+import subprocess
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -38,9 +41,9 @@ class Answer:
 
 
 class FakeModel:
-    def __init__(self):
+    def __init__(self, tls: ssl.SSLContext | None = None):
         self.answers = [Answer()]  # given in turn; the last one repeats
-        self.requests = []  # each a dict with "path", "headers" and "body"
+        self.requests: list[dict] = []  # each with "path", "headers" and "body"
         fake = self
 
         class Handler(BaseHTTPRequestHandler):
@@ -69,7 +72,9 @@ class FakeModel:
 
         self.server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
         self.server.daemon_threads = True
-        self.url = f"http://127.0.0.1:{self.server.server_port}/v1"
+        if tls:
+            self.server.socket = tls.wrap_socket(self.server.socket, server_side=True)
+        self.url = f"{'https' if tls else 'http'}://127.0.0.1:{self.server.server_port}/v1"
         threading.Thread(target=self.server.serve_forever, daemon=True).start()
 
     def close(self):
@@ -84,6 +89,22 @@ class FakeModel:
 @pytest.fixture
 def model():
     fake = FakeModel()
+    yield fake
+    fake.close()
+
+
+@pytest.fixture
+def untrusted_model(tmp_path):
+    """A fake endpoint on HTTPS with a certificate that nothing vouches for, made for this test."""
+    if not shutil.which("openssl"):
+        pytest.skip("openssl is needed to make a certificate")
+    key, certificate = tmp_path / "key.pem", tmp_path / "certificate.pem"
+    subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "1",
+                    "-subj", "/CN=127.0.0.1", "-keyout", key, "-out", certificate],
+                   check=True, capture_output=True)
+    context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    context.load_cert_chain(certificate, key)
+    fake = FakeModel(tls=context)
     yield fake
     fake.close()
 

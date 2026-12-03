@@ -14,6 +14,8 @@
 - Limited retries, then an `offline-fallback` draft marked needs review. An endpoint that keeps
   failing is no longer tried.
 - Progress lines while the model drafts.
+- A certificate that cannot be verified is named as the cause, is not retried, and the README
+  says how to fix it.
 
 ## 0.1
 
