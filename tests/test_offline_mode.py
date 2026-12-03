@@ -15,6 +15,7 @@ from tests.helpers import (
 
 OUTPUT_FILES = {
     "rejected.csv", "superseded.csv", "rule_checks.csv", "drafts.jsonl", "current_applications.jsonl",
+    "superseded_submissions.jsonl",
 }
 def test_offline_mode_writes_every_file_with_no_key_and_no_network(tmp_path):
     environment = environment_without_key_or_network(tmp_path)

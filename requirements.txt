@@ -1,0 +1,4 @@
+# Running the review app needs Flask. The pipeline itself uses only the standard library,
+# plus time zone data, which Windows lacks.
+flask>=3.0
+tzdata; sys_platform == "win32"

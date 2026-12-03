@@ -68,6 +68,12 @@ def main(argv: list[str] | None = None) -> int:
             args.output / "current_applications.jsonl",
             [{**s.record, "application_id": s.application_id} for s in current],
         )
+        # So that staff can check in the review app that nothing was wrongly set aside.
+        write_jsonl(
+            args.output / "superseded_submissions.jsonl",
+            [{"line_number": s.line_number, "application_id": s.application_id, "replaced_by": s.replaced_by,
+              "submission": s.record} for s in superseded],
+        )
     except OSError as error:
         print(f"Cannot write the output: {error}", file=sys.stderr)
         return 1

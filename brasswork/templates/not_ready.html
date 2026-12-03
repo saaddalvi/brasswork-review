@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Results not ready{% endblock %}
+{% block main %}
+<h1>The results are not ready</h1>
+<p>The output folder is incomplete, or the pipeline is writing it now. Reload in a moment. If this
+stays, run the pipeline again.</p>
+<p class="blank">{{ problem }}</p>
+{% endblock %}

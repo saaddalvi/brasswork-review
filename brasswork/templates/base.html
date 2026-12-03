@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}{% endblock %} · Brasswork review</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav>
+    <a href="{{ url_for('application_list') }}">Applications</a>
+    <a href="{{ url_for('rejected_list') }}">Rejected lines</a>
+    <a href="{{ url_for('superseded_list') }}">Superseded submissions</a>
+  </nav>
+  <main>
+    {% block main %}{% endblock %}
+  </main>
+</body>
+</html>

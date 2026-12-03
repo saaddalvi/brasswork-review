@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Rejected lines{% endblock %}
+{% block main %}
+<h1>Rejected lines</h1>
+<p>Lines of the input that could not be used as a submission. Line numbers count from 1 in
+applications.jsonl.</p>
+<table id="rejected">
+  <tr><th>Line</th><th>Application</th><th>Reason</th></tr>
+  {% for line in rejected %}
+  <tr><td>{{ line.line_number }}</td><td>{{ line.application_id }}</td><td>{{ line.reason }}</td></tr>
+  {% else %}
+  <tr><td colspan="3">None.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

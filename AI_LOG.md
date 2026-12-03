@@ -110,3 +110,20 @@
 - **Change:** each fault got a failing test first. Changes between runs now leave fallbacks out,
   each run shows its fallback count, results are saved after every run, and the file names stay
   apart where capitals are ignored.
+
+### 11. Its review app could crash on deep data and link to the wrong page (ticket 08)
+
+- **What happened:** the AI's application page showed each field by calling itself for every
+  level of nesting, so an unknown field nested a few hundred levels deep stopped the page with an
+  error. Its links put the application id in the address path, so a browser tidied an id such as
+  `..` or `a/../b` into a different address and opened the wrong page. A page read while the
+  pipeline was rewriting its files could also fail. All its tests passed: Flask's test client
+  leaves addresses as they are, and no test nested deeply.
+- **How it was noticed:** a separate AI review of the code against the spec, which tried crafted
+  ids and nesting against the running app.
+- **Change:** a failing test came first for each fault. Deep values are shown as a list of their
+  text, the id goes in the query instead of the path, and files that disagree give a page asking
+  for a reload. The test for links now tidies the address the way a browser does.
+- **Also noticed:** to check that the escaping tests could fail, the AI first turned escaping off
+  in a way that changed nothing, because the field macro escapes in its own template. It found
+  this when the test still passed, and broke the escaping where the text is printed instead.

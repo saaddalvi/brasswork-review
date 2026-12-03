@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% macro choice(name, value, label) -%}
+  <option value="{{ value }}"{{ " selected" if filters[name] == value }}>{{ label }}</option>
+{%- endmacro %}
+{% block title %}Applications{% endblock %}
+{% block main %}
+<h1>Current applications</h1>
+<form method="get" class="filters">
+  <label>Area
+    <select name="area">
+      {{ choice("area", "", "Any") }}
+      {% for area in areas %}{{ choice("area", area, area) }}{% endfor %}
+    </select>
+  </label>
+  <label>Draft tag
+    <select name="tag">
+      {{ choice("tag", "", "Any") }}
+      {% for tag in tags %}{{ choice("tag", tag, tag) }}{% endfor %}
+    </select>
+  </label>
+  <label>Needs review
+    <select name="review">
+      {{ choice("review", "", "Any") }}
+      {{ choice("review", "yes", "Yes") }}
+      {{ choice("review", "no", "No") }}
+    </select>
+  </label>
+  <label>Rule checks
+    <select name="rule">
+      {{ choice("rule", "", "Any") }}
+      {{ choice("rule", "fail", "A check failed") }}
+      {{ choice("rule", "unclear", "A check is unclear") }}
+      {{ choice("rule", "none", "No problems") }}
+    </select>
+  </label>
+  <label>Decision
+    <select name="decision">
+      {{ choice("decision", "", "Any") }}
+      {% for value, label in decision_states.items() %}{{ choice("decision", value, label) }}{% endfor %}
+    </select>
+  </label>
+  <label>Search <input type="search" name="text" value="{{ filters.text }}"></label>
+  <button type="submit">Filter</button>
+  <a href="{{ url_for('application_list') }}">Clear</a>
+</form>
+<p>Showing {{ applications | length }} of {{ total }}. A failed induction check is not listed as a
+problem: it only means an induction must be booked.</p>
+<table id="applications">
+  <tr>
+    <th>Application</th><th>Name</th><th>Areas</th><th>Tags</th>
+    <th>Needs review</th><th>Rule problems</th><th>Decision</th>
+  </tr>
+  {% for application in applications %}
+  <tr>
+    <td><a href="{{ url_for('application_page', id=application.application_id) }}">{{ application.application_id }}</a></td>
+    <td>{{ application.name }}</td>
+    <td>{{ application.areas | join(", ") }}</td>
+    <td>{{ application.tags | join(", ") }}</td>
+    <td>{{ "Yes" if application.needs_review else "No" }}</td>
+    <td>
+      {% for check in application.problems %}{{ check.area_id }} {{ check.check }}: {{ check.result }}{{ "; " if not loop.last }}{% else %}None{% endfor %}
+    </td>
+    <td>{{ decision_states[application.decision] }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}
