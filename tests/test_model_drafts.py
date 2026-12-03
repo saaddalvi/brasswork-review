@@ -5,7 +5,7 @@ import time
 
 import pytest
 
-from tests.fake_model import GOOD_REPLY, Answer, model, run_with_model, settings  # noqa: F401
+from tests.fake_model import GOOD_REPLY, Answer, model, run_with_model, settings, untrusted_model  # noqa: F401
 from tests.helpers import PROJECT_ROOT, read_jsonl, run_pipeline, submission
 
 DRAFT_FIELDS = [
@@ -466,6 +466,17 @@ def test_nothing_listening_gives_fallback_drafts(tmp_path):
     assert result.returncode == 0, result.stderr
     assert "could not be reached" in result.stdout
     assert [d["drafted_by"] for d in read_jsonl(tmp_path, "drafts.jsonl")] == ["offline-fallback"] * 5
+
+
+def test_an_unverifiable_certificate_is_named_as_the_cause(tmp_path, untrusted_model):
+    result = run_pipeline(tmp_path, people(5), offline=False, env=settings(untrusted_model.url))
+
+    assert result.returncode == 0, result.stderr
+    assert "certificate could not be verified" in result.stdout and "README" in result.stdout
+    drafts = read_jsonl(tmp_path, "drafts.jsonl")
+    assert [d["drafted_by"] for d in drafts] == ["offline-fallback"] * 5
+    assert "certificate" in drafts[0]["review_reasons"][-1]
+    assert untrusted_model.requests == []  # nothing is sent to an endpoint that cannot be verified
 
 
 def test_the_example_env_file_names_the_settings_without_values():

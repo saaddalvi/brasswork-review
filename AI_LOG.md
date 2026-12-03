@@ -89,3 +89,12 @@
   requests no longer count against the endpoint, each reply has an overall time limit, and the
   draft is looked for after other braces.
 
+### 8. Its connection error hid a missing certificate setup (first run against Gemini)
+
+- **What happened:** the AI's code reported every failure to connect as "the endpoint could not
+  be reached". Its tests used only a plain HTTP server on this machine, so HTTPS was never tried.
+- **How it was noticed:** the first real run against Gemini fell back to offline drafts. A request
+  without a key showed that this Python install had no root certificates.
+- **Change:** a failing test with an untrusted HTTPS server came first. The message now names the
+  certificate, it is not retried, and the README says how to fix it.
+

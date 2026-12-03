@@ -161,6 +161,25 @@ fails for 3 applications in a row, the rest are not tried and all get fallback d
 replies and refused single requests (HTTP 400, 413, 422) do not count towards this. The run's
 summary counts the fallbacks and gives the latest failure.
 
+### Certificate errors
+
+If the run says the endpoint's certificate could not be verified, Python cannot check any HTTPS
+server's identity, and nothing was sent. The usual cause is Python from python.org on macOS, which
+comes without root certificates. Install them once, with your version number:
+
+```sh
+"/Applications/Python 3.14/Install Certificates.command"
+```
+
+Or point Python at the certificates macOS already has, in the terminal you run the pipeline in:
+
+```sh
+export SSL_CERT_FILE=/etc/ssl/cert.pem
+```
+
+For a server with its own certificate, set `SSL_CERT_FILE` to that certificate's file. Checking is
+never switched off.
+
 ## Tests and type check
 
 ```sh

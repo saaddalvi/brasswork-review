@@ -4,6 +4,7 @@ import http.client
 import json
 import math
 import re
+import ssl
 import time
 import urllib.error
 import urllib.request
@@ -109,7 +110,11 @@ def http_problem(error: urllib.error.HTTPError) -> Problem:
 
 
 def connection_problem(error: Exception) -> Problem:
-    timed_out = isinstance(error, TimeoutError) or isinstance(getattr(error, "reason", None), TimeoutError)
+    cause = getattr(error, "reason", error)  # urllib wraps the real error in a URLError
+    if isinstance(cause, ssl.SSLCertVerificationError):
+        why = "the endpoint's certificate could not be verified (see Certificate errors in README.md)"
+        return Problem(why, endpoint_failed=True, attempts=1)  # it would fail the same way again
+    timed_out = isinstance(cause, TimeoutError)
     why = "the endpoint did not answer in time" if timed_out else "the endpoint could not be reached"
     return Problem(why, endpoint_failed=True)
 
