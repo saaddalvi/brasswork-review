@@ -1,6 +1,6 @@
 import pytest
 
-from tests.helpers import read_csv, run_pipeline, submission
+from tests.helpers import read_csv, read_jsonl, run_pipeline, submission
 
 NOVEMBER_1 = "2026-11-01T10:00:00+05:30"
 NOVEMBER_2 = "2026-11-02T10:00:00+05:30"
@@ -20,6 +20,20 @@ def test_the_latest_submission_replaces_earlier_ones_whatever_the_file_order(tmp
     ]
 
     assert superseded(tmp_path, lines) == [("APP-OLD", "APP-NEW")]
+
+
+def test_each_superseded_submission_is_kept_whole_for_the_review_app(tmp_path):
+    lines = [
+        submission("APP-1", submitted_at=NOVEMBER_1, experience="First try."),
+        submission("APP-1", submitted_at=NOVEMBER_2, experience="Second try."),
+        submission("APP-2", name="Ben Iyer", email="ben@example.com"),
+    ]
+    result = run_pipeline(tmp_path, lines)
+    assert result.returncode == 0, result.stderr
+
+    (kept,) = read_jsonl(tmp_path, "superseded_submissions.jsonl")
+
+    assert kept == {"line_number": 1, "application_id": "APP-1", "replaced_by": "APP-1", "submission": lines[0]}
 
 
 def test_the_summary_counts_superseded_and_current(tmp_path):

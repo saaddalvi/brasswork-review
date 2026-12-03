@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% from "fields.html" import value %}
+{% block title %}{{ application.application_id }}{% endblock %}
+{% block main %}
+{% set draft = application.draft %}
+<h1>{{ application.application_id }}: {{ application.name or "(no name)" }}</h1>
+<p>Decision: {{ decision_states[application.decision] }}</p>
+{% if replaced %}
+<p>This replaced earlier submissions from the same person:
+  {% for earlier in replaced %}<a href="{{ url_for('superseded_page', line_number=earlier.line_number) }}">line {{ earlier.line_number }}</a>{{ ", " if not loop.last }}{% endfor %}.
+</p>
+{% endif %}
+
+<div class="columns">
+  <section id="original">
+    <h2>Application as submitted</h2>
+    {{ value(application.record) }}
+  </section>
+
+  <div>
+    <section id="rule-checks">
+      <h2>Rule checks</h2>
+      <p>Worked out by code from the makerspace's rules, without a model.</p>
+      <table id="checks">
+        <tr><th>Area</th><th>Check</th><th>Result</th><th>Detail</th></tr>
+        {% for check in application.checks %}
+        <tr class="{{ check.result }}">
+          <td>{{ check.area_id }}</td><td>{{ check.check }}</td>
+          <td>{{ check.result }}</td><td>{{ check.detail }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </section>
+
+    <section id="draft" class="draft">
+      <h2>Draft, made by {{ drafted_by.get(draft.drafted_by, draft.drafted_by) }}{% if draft.model %}: {{ draft.model }}{% endif %}</h2>
+      <p class="warning">A suggestion to help you read the application. It is not a decision and may be
+      wrong: check it against the application.</p>
+      <p><strong>Needs review: {{ "yes" if draft.needs_review else "no" }}</strong></p>
+      {% if draft.review_reasons %}
+      <ul>{% for reason in draft.review_reasons %}<li>{{ reason }}</li>{% endfor %}</ul>
+      {% endif %}
+      <h3>Summary</h3>
+      <p class="text">{{ draft.summary }}</p>
+      <h3>Tags</h3>
+      <p>{{ draft.tags | join(", ") or "(none)" }}</p>
+      <h3>Suggested areas</h3>
+      {% if draft.suggested_areas %}
+      <ul>{% for area in draft.suggested_areas %}<li>{{ area.area_id }}: <span class="text">{{ area.reason }}</span></li>{% endfor %}</ul>
+      {% else %}<p>(none)</p>{% endif %}
+      <h3>Evidence</h3>
+      {% if draft.evidence %}
+      <ul>{% for quote in draft.evidence %}<li>{{ quote.field }}: <q class="text">{{ quote.quote }}</q></li>{% endfor %}</ul>
+      {% else %}<p>(none)</p>{% endif %}
+      <h3>Questions you might ask</h3>
+      {% if draft.questions_for_staff %}
+      <ul>{% for question in draft.questions_for_staff %}<li class="text">{{ question }}</li>{% endfor %}</ul>
+      {% else %}<p>(none)</p>{% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}

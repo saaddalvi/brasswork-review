@@ -19,6 +19,7 @@ class SupersededSubmission:
     application_id: str
     replaced_by: str
     time_unusable: bool  # its submission time cannot be read, so it was ranked oldest
+    record: dict  # the submission as it was read
 
 
 def resolve_repeats(
@@ -41,7 +42,7 @@ def resolve_repeats(
         current.append(latest)
         superseded += [
             SupersededSubmission(
-                s.line_number, s.application_id, latest.application_id, submitted_time(s) is None
+                s.line_number, s.application_id, latest.application_id, submitted_time(s) is None, s.record
             )
             for s in person
             if s is not latest

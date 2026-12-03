@@ -4,6 +4,14 @@
 
 ### Added
 
+- Review app: `python3 -m brasswork.app --output <folder>` serves the pipeline's output on
+  this computer only. A list of current applications shows areas, draft tags, needs review, rule
+  problems and decision state, with filters for each and a text search. Each application's page
+  shows the fields as submitted, its rule checks and its draft, labelled as a draft. Rejected
+  lines and superseded submissions can be viewed. All applicant and model text is shown as plain
+  text, and pages forbid scripts.
+- `superseded_submissions.jsonl`: each superseded submission as typed, for the review app.
+- `requirements.txt`, holding Flask for the review app.
 - Evaluation command: `python3 -m brasswork.evaluate --input <folder> --output <folder>
   [--offline] [--runs <n>]` drafts the labelled sample with the pipeline's drafting code and
   writes `eval.md`: tag exact-match rate, precision and recall for each tag, needs review

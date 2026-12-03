@@ -1,0 +1,20 @@
+{# Shows any value from the input as plain text, whatever its shape. #}
+{% macro value(item) -%}
+  {%- if item is mapping -%}
+    <dl>
+      {%- for key, inner in item.items() %}
+      <dt>{{ key }}</dt><dd>{{ value(inner) }}</dd>
+      {%- endfor %}
+    </dl>
+  {%- elif item is string -%}
+    {%- if item -%}<span class="text">{{ item }}</span>{%- else -%}<span class="blank">(blank)</span>{%- endif -%}
+  {%- elif item is iterable -%}
+    {%- if item -%}
+    <ul>{% for inner in item %}<li>{{ value(inner) }}</li>{% endfor %}</ul>
+    {%- else -%}<span class="blank">(none)</span>{%- endif -%}
+  {%- elif item is none -%}
+    <span class="blank">(none)</span>
+  {%- else -%}
+    {{ item | tojson }}
+  {%- endif -%}
+{%- endmacro %}

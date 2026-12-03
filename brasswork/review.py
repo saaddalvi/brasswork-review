@@ -1,0 +1,158 @@
+"""Read the pipeline's output folder into what the review app shows."""
+
+import csv
+import json
+from dataclasses import dataclass, field
+from pathlib import Path
+
+# What the app reads from the pipeline's output folder.
+OUTPUT_FILES = [
+    "current_applications.jsonl", "drafts.jsonl", "rule_checks.csv", "rejected.csv", "superseded_submissions.jsonl",
+]
+# How the app names each value of a draft's drafted_by.
+DRAFTED_BY = {
+    "llm": "a model",
+    "offline": "code alone, offline, without a model",
+    "offline-fallback": "code alone, because the model failed (offline fallback)",
+}
+# A failed induction check only means one must be booked, which is the normal case.
+NORMAL_FAILURES = {"induction"}
+# The decision states an application can be in, and how the app names them.
+DECISION_STATES = {
+    "undecided": "Not decided",
+    "book": "Book an induction",
+    "more-information": "Ask for more information",
+    "decline": "Decline",
+}
+
+
+@dataclass
+class RuleCheck:
+    area_id: str
+    check: str
+    result: str
+    detail: str
+
+    @property
+    def is_problem(self) -> bool:
+        return self.result == "unclear" or (self.result == "fail" and self.check not in NORMAL_FAILURES)
+
+
+@dataclass
+class Application:
+    """A current application with everything the pipeline wrote about it."""
+
+    application_id: str
+    record: dict
+    draft: dict
+    checks: list[RuleCheck] = field(default_factory=list)
+
+    @property
+    def name(self) -> str:
+        return text_at(self.record, "applicant", "name")
+
+    @property
+    def areas(self) -> list[str]:
+        """The distinct requested areas, as the rule checks name them."""
+        return list(dict.fromkeys(check.area_id for check in self.checks))
+
+    @property
+    def problems(self) -> list[RuleCheck]:
+        return [check for check in self.checks if check.is_problem]
+
+    @property
+    def decision(self) -> str:
+        """A key of DECISION_STATES."""
+        return "undecided"  # decisions are recorded from ticket 09 on
+
+    def contains(self, text: str) -> bool:
+        """Whether any text of the application or its draft summary holds text, ignoring case."""
+        wanted = text.casefold()
+        return any(wanted in value.casefold() for value in texts_in([self.record, self.draft.get("summary")]))
+
+
+@dataclass
+class Filters:
+    """What a staff member chose to narrow the list by. A blank value leaves the list as it is."""
+
+    area: str = ""
+    tag: str = ""
+    review: str = ""  # "yes" or "no"
+    rule: str = ""  # "fail", "unclear", or "none" for no rule problems
+    decision: str = ""  # a key of DECISION_STATES
+    text: str = ""
+
+    def keep(self, application: Application) -> bool:
+        results = {check.result for check in application.problems}
+        return (
+            (not self.area or self.area in application.areas)
+            and (not self.tag or self.tag in application.draft["tags"])
+            and (not self.review or self.review == ("yes" if application.draft["needs_review"] else "no"))
+            and (not self.rule or self.rule in results or (self.rule == "none" and not results))
+            and (not self.decision or self.decision == application.decision)
+            and (not self.text.strip() or application.contains(self.text.strip()))
+        )
+
+
+@dataclass
+class SupersededSubmission:
+    """An earlier submission from a person, replaced by their current application."""
+
+    line_number: int
+    application_id: str
+    replaced_by: str
+    record: dict
+
+
+def read_applications(output_folder: Path) -> list[Application]:
+    drafts = {draft["application_id"]: draft for draft in read_jsonl(output_folder / "drafts.jsonl")}
+    applications = {
+        record["application_id"]: Application(record["application_id"], record, drafts[record["application_id"]])
+        for record in read_jsonl(output_folder / "current_applications.jsonl")
+    }
+    for row in read_csv(output_folder / "rule_checks.csv"):
+        applications[row["application_id"]].checks.append(
+            RuleCheck(row["area_id"], row["check"], row["result"], row["detail"])
+        )
+    return list(applications.values())
+
+
+def read_superseded(output_folder: Path) -> list[SupersededSubmission]:
+    return [
+        SupersededSubmission(line["line_number"], line["application_id"], line["replaced_by"], line["submission"])
+        for line in read_jsonl(output_folder / "superseded_submissions.jsonl")
+    ]
+
+
+def read_rejected(output_folder: Path) -> list[dict]:
+    """The rows of rejected.csv: line_number, application_id and reason."""
+    return read_csv(output_folder / "rejected.csv")
+
+
+def read_jsonl(path: Path) -> list[dict]:
+    with open(path, encoding="utf-8") as file:
+        return [json.loads(line) for line in file]
+
+
+def read_csv(path: Path) -> list[dict]:
+    with open(path, newline="", encoding="utf-8") as file:
+        return list(csv.DictReader(file))
+
+
+def texts_in(value: object) -> list[str]:
+    """Every piece of text inside nested lists and objects."""
+    if isinstance(value, str):
+        return [value]
+    if isinstance(value, dict):
+        value = list(value.values())
+    if isinstance(value, list):
+        return [text for item in value for text in texts_in(item)]
+    return []
+
+
+def text_at(record: dict, *keys: str) -> str:
+    """The text found by following keys into nested objects, or "" when it is not there."""
+    value: object = record
+    for key in keys:
+        value = value.get(key) if isinstance(value, dict) else None
+    return value if isinstance(value, str) else ""

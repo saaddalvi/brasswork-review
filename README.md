@@ -7,15 +7,23 @@ So far the pipeline reads the applications, sets aside unusable lines, handles p
 applied more than once, checks whether each requested area is open, the applicant's age,
 any induction on record and whether their availability fits the opening hours, and drafts a note
 on each current application, with a model or without one. A second command measures the drafting
-on the labelled sample. The review app is still to come.
+on the labelled sample. A local web app shows the results to staff; recording decisions in it is
+still to come.
 Words such as *current application* and *superseded submission* are defined in
 [GLOSSARY.md](GLOSSARY.md).
 
 ## Setup
 
 You need Python 3.11 or newer. Running the pipeline needs nothing else on macOS or Linux. Windows
-has no built-in time zone data, so there also run `pip install tzdata` (the test requirements
-include it).
+has no built-in time zone data, so there also run `pip install tzdata`. The review app needs
+Flask. To install both where they are needed:
+
+```sh
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+```
+
+Then run the commands below with `.venv/bin/python` in place of `python3`.
 
 ## Run the pipeline
 
@@ -53,6 +61,32 @@ python3 -m brasswork --input data --output output
 | `rule_checks.csv` | `application_id`, `area_id`, `check`, `result` (`pass`, `fail` or `unclear`), `detail` |
 | `drafts.jsonl` | One draft per current application, with the fields given in the brief |
 | `current_applications.jsonl` | Each current application as typed (spaces around its id removed), for the review app. It holds personal data. |
+| `superseded_submissions.jsonl` | Each superseded submission as typed, with its `line_number`, `application_id` and `replaced_by`, for the review app. It holds personal data. |
+
+## Review applications
+
+After the pipeline has run, start the review app on its output folder:
+
+```sh
+python3 -m brasswork.app --output output
+```
+
+Then open <http://127.0.0.1:5050>. The app listens on this computer only, never on the network;
+`--port` picks another port. It reads the output folder on every page, so a new pipeline run shows
+without a restart, and it never changes the folder.
+
+- **Applications** lists every current application with its areas, draft tags, needs review,
+  rule problems and decision state. Filter by area, tag, needs review, rule result, decision
+  state, or any text in the application or its draft summary. A failed induction check is not
+  counted as a rule problem: it only means an induction must be booked.
+- An application's page shows every field as submitted, its rule checks, and the draft, which is
+  labelled as a suggestion and not a decision, with how it was made and by which model. It links
+  to any earlier submissions it replaced.
+- **Rejected lines** and **Superseded submissions** list what the pipeline set aside, and a
+  superseded submission can be read in full, so staff can check nothing was set aside wrongly.
+
+All applicant and model text is shown as plain text: markup, links and Markdown in it are shown,
+never run or followed. Pages also forbid scripts and anything loaded from another site.
 
 ## How repeat applicants are recognised
 

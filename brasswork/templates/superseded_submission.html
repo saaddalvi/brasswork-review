@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% from "fields.html" import value %}
+{% block title %}Line {{ submission.line_number }}{% endblock %}
+{% block main %}
+<h1>Superseded submission on line {{ submission.line_number }}</h1>
+<p>Replaced by
+  <a href="{{ url_for('application_page', application_id=submission.replaced_by) }}">{{ submission.replaced_by }}</a>.
+  It was not checked or drafted.</p>
+<section id="original">
+  <h2>Submission as sent</h2>
+  {{ value(submission.record) }}
+</section>
+{% endblock %}
