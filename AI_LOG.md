@@ -110,3 +110,18 @@
 - **Change:** each fault got a failing test first. Changes between runs now leave fallbacks out,
   each run shows its fallback count, results are saved after every run, and the file names stay
   apart where capitals are ignored.
+
+### 10. Its request to the model mixed the workshop's area list into the applicant's text (ticket 07)
+
+- **What happened:** the AI's code sent the list of open areas inside the marked applicant data,
+  and the instructions gave only the tag names. The local model took the list for the applicant's
+  interests: it tagged nearly every application with most areas, and quoted "evidence" from the
+  list. Given an empty application, it invented tags, a summary and quotes. All the tests passed,
+  because they used a fake model that always answers sensibly.
+- **How it was noticed:** the first evaluation with a real local model matched the expected tags
+  in 13% of drafts, against 47% for Gemini. Its raw replies showed the cause.
+- **Change:** a failing test came first for each fault. The area list now comes with the
+  instructions, each tag's meaning is given, and an application with no usable text keeps nothing
+  the model wrote about it. The prompt wording was compared on the labelled sample and on twelve
+  separately invented cases, so that it would not only fit the sample.
+

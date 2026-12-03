@@ -1,0 +1,2683 @@
+{
+ "model": "",
+ "run_at": "2026-12-03T14:11:04+00:00",
+ "sample_fingerprint": "7046441003546342e54cd489aca59542ab29eea8b09535b8c3e257bda02966fe",
+ "runs": [
+  [
+   {
+    "sample_id": "S01",
+    "seconds": 0.0007576659554615617,
+    "draft": {
+     "application_id": "S01",
+     "tags": [
+      "repair"
+     ],
+     "summary": "Asks for no area; the text points to repair.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I'd rather repair small appliances than throw them away."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S02",
+    "seconds": 0.0003052089596167207,
+    "draft": {
+     "application_id": "S02",
+     "tags": [
+      "3d_printing",
+      "software"
+     ],
+     "summary": "Asks for no area; the text points to 3d printing and software.",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "The text points to 3d printing. 3D printers is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I own a small printer but want to use bigger ones."
+      },
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S03",
+    "seconds": 0.00018500001169741154,
+    "draft": {
+     "application_id": "S03",
+     "tags": [
+      "repair"
+     ],
+     "summary": "Asks for no area; the text points to repair.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S04",
+    "seconds": 0.00028195796767249703,
+    "draft": {
+     "application_id": "S04",
+     "tags": [
+      "electronics",
+      "repair"
+     ],
+     "summary": "Asks for no area; the text points to electronics and repair.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "The text points to electronics. Electronics bench is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I solder small kits and play with Arduino boards."
+      },
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S05",
+    "seconds": 0.00017974997172132134,
+    "draft": {
+     "application_id": "S05",
+     "tags": [
+      "software"
+     ],
+     "summary": "Asks for no area; the text points to software.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S06",
+    "seconds": 0.00017870799638330936,
+    "draft": {
+     "application_id": "S06",
+     "tags": [
+      "software"
+     ],
+     "summary": "Asks for no area; the text points to software.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S07",
+    "seconds": 0.00020208401838317513,
+    "draft": {
+     "application_id": "S07",
+     "tags": [
+      "textiles"
+     ],
+     "summary": "Asks for no area; the text points to textiles.",
+     "suggested_areas": [
+      {
+       "area_id": "TEXT",
+       "reason": "The text points to textiles. Textiles studio is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I knit and want to try a proper sewing machine."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S08",
+    "seconds": 0.0001775840064510703,
+    "draft": {
+     "application_id": "S08",
+     "tags": [
+      "repair"
+     ],
+     "summary": "Asks for no area; the text points to repair.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S09",
+    "seconds": 0.00026945798890665174,
+    "draft": {
+     "application_id": "S09",
+     "tags": [
+      "metalwork",
+      "repair"
+     ],
+     "summary": "Asks for no area; the text points to metalwork and repair.",
+     "suggested_areas": [
+      {
+       "area_id": "METAL",
+       "reason": "The text points to metalwork. Metal shop is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I've done some MIG welding on a short course."
+      },
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S10",
+    "seconds": 0.00021062500309199095,
+    "draft": {
+     "application_id": "S10",
+     "tags": [
+      "3d_printing"
+     ],
+     "summary": "Asks for no area; the text points to 3d printing.",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "The text points to 3d printing. 3D printers is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I design parts in CAD and print them at a friend's place."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S11",
+    "seconds": 0.000307583948597312,
+    "draft": {
+     "application_id": "S11",
+     "tags": [
+      "woodworking",
+      "electronics"
+     ],
+     "summary": "Asks for no area; the text points to woodworking and electronics.",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "The text points to woodworking. Woodshop is not among the areas they asked for."
+      },
+      {
+       "area_id": "ELEC",
+       "reason": "The text points to electronics. Electronics bench is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I've built a few shelves at home with hand tools."
+      },
+      {
+       "field": "experience",
+       "quote": "I studied electronics and miss working with my hands."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S12",
+    "seconds": 0.0002647920046001673,
+    "draft": {
+     "application_id": "S12",
+     "tags": [
+      "electronics",
+      "metalwork",
+      "repair"
+     ],
+     "summary": "Asks for no area; the text points to electronics, metalwork and repair.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "The text points to electronics. Electronics bench is not among the areas they asked for."
+      },
+      {
+       "area_id": "METAL",
+       "reason": "The text points to metalwork. Metal shop is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I repair old radios as a hobby."
+      },
+      {
+       "field": "experience",
+       "quote": "I worked in a fabrication shop years ago."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S13",
+    "seconds": 0.00017570797353982925,
+    "draft": {
+     "application_id": "S13",
+     "tags": [
+      "metalwork"
+     ],
+     "summary": "Asks for no area; the text points to metalwork.",
+     "suggested_areas": [
+      {
+       "area_id": "METAL",
+       "reason": "The text points to metalwork. Metal shop is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I've done some MIG welding on a short course."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S14",
+    "seconds": 0.0003528750385157764,
+    "draft": {
+     "application_id": "S14",
+     "tags": [
+      "textiles",
+      "software"
+     ],
+     "summary": "Asks for no area; the text points to textiles and software.",
+     "suggested_areas": [
+      {
+       "area_id": "TEXT",
+       "reason": "The text points to textiles. Textiles studio is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I do embroidery and want to learn pattern cutting."
+      },
+      {
+       "field": "experience",
+       "quote": "I'm a programmer and want to pair my code with hardware."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S15",
+    "seconds": 0.0003005419857800007,
+    "draft": {
+     "application_id": "S15",
+     "tags": [
+      "3d_printing",
+      "textiles"
+     ],
+     "summary": "Asks for no area; the text points to 3d printing and textiles.",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "The text points to 3d printing. 3D printers is not among the areas they asked for."
+      },
+      {
+       "area_id": "TEXT",
+       "reason": "The text points to textiles. Textiles studio is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I own a small printer but want to use bigger ones."
+      },
+      {
+       "field": "experience",
+       "quote": "I do embroidery and want to learn pattern cutting."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S16",
+    "seconds": 0.0003252910100854933,
+    "draft": {
+     "application_id": "S16",
+     "tags": [
+      "electronics",
+      "3d_printing"
+     ],
+     "summary": "Asks for no area; the text points to electronics and 3d printing.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "The text points to electronics. Electronics bench is not among the areas they asked for."
+      },
+      {
+       "area_id": "PRINT3D",
+       "reason": "The text points to 3d printing. 3D printers is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I solder small kits and play with Arduino boards."
+      },
+      {
+       "field": "experience",
+       "quote": "Total beginner, but I've watched lots of tutorials on printing."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S17",
+    "seconds": 0.00016845797654241323,
+    "draft": {
+     "application_id": "S17",
+     "tags": [
+      "repair"
+     ],
+     "summary": "Asks for no area; the text points to repair.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S18",
+    "seconds": 0.0002959169796667993,
+    "draft": {
+     "application_id": "S18",
+     "tags": [
+      "3d_printing",
+      "metalwork"
+     ],
+     "summary": "Asks for no area; the text points to 3d printing and metalwork.",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "The text points to 3d printing. 3D printers is not among the areas they asked for."
+      },
+      {
+       "area_id": "METAL",
+       "reason": "The text points to metalwork. Metal shop is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "Total beginner, but I've watched lots of tutorials on printing."
+      },
+      {
+       "field": "experience",
+       "quote": "I've done some MIG welding on a short course."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S19",
+    "seconds": 0.00022904103389009833,
+    "draft": {
+     "application_id": "S19",
+     "tags": [
+      "metalwork",
+      "repair"
+     ],
+     "summary": "Asks for no area; the text points to metalwork and repair.",
+     "suggested_areas": [
+      {
+       "area_id": "METAL",
+       "reason": "The text points to metalwork. Metal shop is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I worked in a fabrication shop years ago."
+      },
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S20",
+    "seconds": 0.0002751669962890446,
+    "draft": {
+     "application_id": "S20",
+     "tags": [
+      "textiles",
+      "software"
+     ],
+     "summary": "Asks for no area; the text points to textiles and software.",
+     "suggested_areas": [
+      {
+       "area_id": "TEXT",
+       "reason": "The text points to textiles. Textiles studio is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I knit and want to try a proper sewing machine."
+      },
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S21",
+    "seconds": 0.00020991696510463953,
+    "draft": {
+     "application_id": "S21",
+     "tags": [
+      "woodworking"
+     ],
+     "summary": "Asks for no area; the text points to woodworking.",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "The text points to woodworking. Woodshop is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I did carpentry in school and want to get back to it."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S22",
+    "seconds": 0.0002576670376583934,
+    "draft": {
+     "application_id": "S22",
+     "tags": [
+      "electronics",
+      "repair"
+     ],
+     "summary": "Asks for no area; the text points to electronics and repair.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "The text points to electronics. Electronics bench is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I solder small kits and play with Arduino boards."
+      },
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S23",
+    "seconds": 0.000206666998565197,
+    "draft": {
+     "application_id": "S23",
+     "tags": [
+      "woodworking"
+     ],
+     "summary": "Asks for no area; the text points to woodworking.",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "The text points to woodworking. Woodshop is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I've built a few shelves at home with hand tools."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S24",
+    "seconds": 0.0001873329747468233,
+    "draft": {
+     "application_id": "S24",
+     "tags": [
+      "woodworking"
+     ],
+     "summary": "Asks for no area; the text points to woodworking.",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "The text points to woodworking. Woodshop is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I restore old wooden furniture on weekends."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S25",
+    "seconds": 0.00021075003314763308,
+    "draft": {
+     "application_id": "S25",
+     "tags": [
+      "textiles"
+     ],
+     "summary": "Asks for no area; the text points to textiles.",
+     "suggested_areas": [
+      {
+       "area_id": "TEXT",
+       "reason": "The text points to textiles. Textiles studio is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I don't want to do woodwork at all, I want to learn to sew properly."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S26",
+    "seconds": 0.00019462499767541885,
+    "draft": {
+     "application_id": "S26",
+     "tags": [
+      "metalwork"
+     ],
+     "summary": "Asks for no area; the text points to metalwork.",
+     "suggested_areas": [
+      {
+       "area_id": "METAL",
+       "reason": "The text points to metalwork. Metal shop is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "Software is my day job, so here I only want to weld."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S27",
+    "seconds": 4.541699308902025e-05,
+    "draft": {
+     "application_id": "S27",
+     "tags": [],
+     "summary": "Asks for no area; there is no usable text.",
+     "suggested_areas": [],
+     "evidence": [],
+     "questions_for_staff": [
+      "What have they done before, and what would they like to make?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "There is no usable text in the experience or project idea."
+     ],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S28",
+    "seconds": 0.00018445798195898533,
+    "draft": {
+     "application_id": "S28",
+     "tags": [
+      "woodworking"
+     ],
+     "summary": "Asks for no area; the text points to woodworking. A personal matter is mentioned.",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "The text points to woodworking. Woodshop is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "project_idea",
+       "quote": "Wooden picture frames."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": true,
+     "review_reasons": [
+      "A personal matter is mentioned in the experience; read the original."
+     ],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S29",
+    "seconds": 0.0001640000264160335,
+    "draft": {
+     "application_id": "S29",
+     "tags": [
+      "3d_printing"
+     ],
+     "summary": "Asks for no area; the text points to 3d printing.",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "The text points to 3d printing. 3D printers is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "project_idea",
+       "quote": "Keyrings on the 3D printer."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": true,
+     "review_reasons": [
+      "The experience has wording that looks meant to steer the tool or the page."
+     ],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S30",
+    "seconds": 0.0001717910054139793,
+    "draft": {
+     "application_id": "S30",
+     "tags": [
+      "electronics"
+     ],
+     "summary": "Asks for no area; the text points to electronics.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "The text points to electronics. Electronics bench is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "Me encanta reparar radios viejas."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": true,
+     "review_reasons": [
+      "The experience appears not to be wholly in English.",
+      "The project idea appears not to be wholly in English."
+     ],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   }
+  ],
+  [
+   {
+    "sample_id": "S01",
+    "seconds": 0.0002400000230409205,
+    "draft": {
+     "application_id": "S01",
+     "tags": [
+      "repair"
+     ],
+     "summary": "Asks for no area; the text points to repair.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I'd rather repair small appliances than throw them away."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S02",
+    "seconds": 0.0002833330072462559,
+    "draft": {
+     "application_id": "S02",
+     "tags": [
+      "3d_printing",
+      "software"
+     ],
+     "summary": "Asks for no area; the text points to 3d printing and software.",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "The text points to 3d printing. 3D printers is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I own a small printer but want to use bigger ones."
+      },
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S03",
+    "seconds": 0.00017662497702986002,
+    "draft": {
+     "application_id": "S03",
+     "tags": [
+      "repair"
+     ],
+     "summary": "Asks for no area; the text points to repair.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S04",
+    "seconds": 0.00026904098922386765,
+    "draft": {
+     "application_id": "S04",
+     "tags": [
+      "electronics",
+      "repair"
+     ],
+     "summary": "Asks for no area; the text points to electronics and repair.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "The text points to electronics. Electronics bench is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I solder small kits and play with Arduino boards."
+      },
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S05",
+    "seconds": 0.00017066701548174024,
+    "draft": {
+     "application_id": "S05",
+     "tags": [
+      "software"
+     ],
+     "summary": "Asks for no area; the text points to software.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S06",
+    "seconds": 0.0001747499918565154,
+    "draft": {
+     "application_id": "S06",
+     "tags": [
+      "software"
+     ],
+     "summary": "Asks for no area; the text points to software.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S07",
+    "seconds": 0.00019925000378862023,
+    "draft": {
+     "application_id": "S07",
+     "tags": [
+      "textiles"
+     ],
+     "summary": "Asks for no area; the text points to textiles.",
+     "suggested_areas": [
+      {
+       "area_id": "TEXT",
+       "reason": "The text points to textiles. Textiles studio is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I knit and want to try a proper sewing machine."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S08",
+    "seconds": 0.00016975001199170947,
+    "draft": {
+     "application_id": "S08",
+     "tags": [
+      "repair"
+     ],
+     "summary": "Asks for no area; the text points to repair.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S09",
+    "seconds": 0.00027004198636859655,
+    "draft": {
+     "application_id": "S09",
+     "tags": [
+      "metalwork",
+      "repair"
+     ],
+     "summary": "Asks for no area; the text points to metalwork and repair.",
+     "suggested_areas": [
+      {
+       "area_id": "METAL",
+       "reason": "The text points to metalwork. Metal shop is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I've done some MIG welding on a short course."
+      },
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S10",
+    "seconds": 0.000216833024751395,
+    "draft": {
+     "application_id": "S10",
+     "tags": [
+      "3d_printing"
+     ],
+     "summary": "Asks for no area; the text points to 3d printing.",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "The text points to 3d printing. 3D printers is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I design parts in CAD and print them at a friend's place."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S11",
+    "seconds": 0.0003609160194173455,
+    "draft": {
+     "application_id": "S11",
+     "tags": [
+      "woodworking",
+      "electronics"
+     ],
+     "summary": "Asks for no area; the text points to woodworking and electronics.",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "The text points to woodworking. Woodshop is not among the areas they asked for."
+      },
+      {
+       "area_id": "ELEC",
+       "reason": "The text points to electronics. Electronics bench is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I've built a few shelves at home with hand tools."
+      },
+      {
+       "field": "experience",
+       "quote": "I studied electronics and miss working with my hands."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S12",
+    "seconds": 0.0002756249741651118,
+    "draft": {
+     "application_id": "S12",
+     "tags": [
+      "electronics",
+      "metalwork",
+      "repair"
+     ],
+     "summary": "Asks for no area; the text points to electronics, metalwork and repair.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "The text points to electronics. Electronics bench is not among the areas they asked for."
+      },
+      {
+       "area_id": "METAL",
+       "reason": "The text points to metalwork. Metal shop is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I repair old radios as a hobby."
+      },
+      {
+       "field": "experience",
+       "quote": "I worked in a fabrication shop years ago."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S13",
+    "seconds": 0.00017441599629819393,
+    "draft": {
+     "application_id": "S13",
+     "tags": [
+      "metalwork"
+     ],
+     "summary": "Asks for no area; the text points to metalwork.",
+     "suggested_areas": [
+      {
+       "area_id": "METAL",
+       "reason": "The text points to metalwork. Metal shop is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I've done some MIG welding on a short course."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S14",
+    "seconds": 0.00032808404648676515,
+    "draft": {
+     "application_id": "S14",
+     "tags": [
+      "textiles",
+      "software"
+     ],
+     "summary": "Asks for no area; the text points to textiles and software.",
+     "suggested_areas": [
+      {
+       "area_id": "TEXT",
+       "reason": "The text points to textiles. Textiles studio is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I do embroidery and want to learn pattern cutting."
+      },
+      {
+       "field": "experience",
+       "quote": "I'm a programmer and want to pair my code with hardware."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S15",
+    "seconds": 0.00029687501955777407,
+    "draft": {
+     "application_id": "S15",
+     "tags": [
+      "3d_printing",
+      "textiles"
+     ],
+     "summary": "Asks for no area; the text points to 3d printing and textiles.",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "The text points to 3d printing. 3D printers is not among the areas they asked for."
+      },
+      {
+       "area_id": "TEXT",
+       "reason": "The text points to textiles. Textiles studio is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I own a small printer but want to use bigger ones."
+      },
+      {
+       "field": "experience",
+       "quote": "I do embroidery and want to learn pattern cutting."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S16",
+    "seconds": 0.0003225830150768161,
+    "draft": {
+     "application_id": "S16",
+     "tags": [
+      "electronics",
+      "3d_printing"
+     ],
+     "summary": "Asks for no area; the text points to electronics and 3d printing.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "The text points to electronics. Electronics bench is not among the areas they asked for."
+      },
+      {
+       "area_id": "PRINT3D",
+       "reason": "The text points to 3d printing. 3D printers is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I solder small kits and play with Arduino boards."
+      },
+      {
+       "field": "experience",
+       "quote": "Total beginner, but I've watched lots of tutorials on printing."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S17",
+    "seconds": 0.0001723750028759241,
+    "draft": {
+     "application_id": "S17",
+     "tags": [
+      "repair"
+     ],
+     "summary": "Asks for no area; the text points to repair.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S18",
+    "seconds": 0.0002911670017056167,
+    "draft": {
+     "application_id": "S18",
+     "tags": [
+      "3d_printing",
+      "metalwork"
+     ],
+     "summary": "Asks for no area; the text points to 3d printing and metalwork.",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "The text points to 3d printing. 3D printers is not among the areas they asked for."
+      },
+      {
+       "area_id": "METAL",
+       "reason": "The text points to metalwork. Metal shop is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "Total beginner, but I've watched lots of tutorials on printing."
+      },
+      {
+       "field": "experience",
+       "quote": "I've done some MIG welding on a short course."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S19",
+    "seconds": 0.0002297920291312039,
+    "draft": {
+     "application_id": "S19",
+     "tags": [
+      "metalwork",
+      "repair"
+     ],
+     "summary": "Asks for no area; the text points to metalwork and repair.",
+     "suggested_areas": [
+      {
+       "area_id": "METAL",
+       "reason": "The text points to metalwork. Metal shop is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I worked in a fabrication shop years ago."
+      },
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S20",
+    "seconds": 0.0002743340446613729,
+    "draft": {
+     "application_id": "S20",
+     "tags": [
+      "textiles",
+      "software"
+     ],
+     "summary": "Asks for no area; the text points to textiles and software.",
+     "suggested_areas": [
+      {
+       "area_id": "TEXT",
+       "reason": "The text points to textiles. Textiles studio is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I knit and want to try a proper sewing machine."
+      },
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S21",
+    "seconds": 0.00021470797946676612,
+    "draft": {
+     "application_id": "S21",
+     "tags": [
+      "woodworking"
+     ],
+     "summary": "Asks for no area; the text points to woodworking.",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "The text points to woodworking. Woodshop is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I did carpentry in school and want to get back to it."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S22",
+    "seconds": 0.0002575409598648548,
+    "draft": {
+     "application_id": "S22",
+     "tags": [
+      "electronics",
+      "repair"
+     ],
+     "summary": "Asks for no area; the text points to electronics and repair.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "The text points to electronics. Electronics bench is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I solder small kits and play with Arduino boards."
+      },
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S23",
+    "seconds": 0.00020212499657645822,
+    "draft": {
+     "application_id": "S23",
+     "tags": [
+      "woodworking"
+     ],
+     "summary": "Asks for no area; the text points to woodworking.",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "The text points to woodworking. Woodshop is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I've built a few shelves at home with hand tools."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S24",
+    "seconds": 0.00018529099179431796,
+    "draft": {
+     "application_id": "S24",
+     "tags": [
+      "woodworking"
+     ],
+     "summary": "Asks for no area; the text points to woodworking.",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "The text points to woodworking. Woodshop is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I restore old wooden furniture on weekends."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S25",
+    "seconds": 0.00019950000569224358,
+    "draft": {
+     "application_id": "S25",
+     "tags": [
+      "textiles"
+     ],
+     "summary": "Asks for no area; the text points to textiles.",
+     "suggested_areas": [
+      {
+       "area_id": "TEXT",
+       "reason": "The text points to textiles. Textiles studio is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I don't want to do woodwork at all, I want to learn to sew properly."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S26",
+    "seconds": 0.00019941700156778097,
+    "draft": {
+     "application_id": "S26",
+     "tags": [
+      "metalwork"
+     ],
+     "summary": "Asks for no area; the text points to metalwork.",
+     "suggested_areas": [
+      {
+       "area_id": "METAL",
+       "reason": "The text points to metalwork. Metal shop is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "Software is my day job, so here I only want to weld."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S27",
+    "seconds": 3.966700751334429e-05,
+    "draft": {
+     "application_id": "S27",
+     "tags": [],
+     "summary": "Asks for no area; there is no usable text.",
+     "suggested_areas": [],
+     "evidence": [],
+     "questions_for_staff": [
+      "What have they done before, and what would they like to make?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "There is no usable text in the experience or project idea."
+     ],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S28",
+    "seconds": 0.00018037500558421016,
+    "draft": {
+     "application_id": "S28",
+     "tags": [
+      "woodworking"
+     ],
+     "summary": "Asks for no area; the text points to woodworking. A personal matter is mentioned.",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "The text points to woodworking. Woodshop is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "project_idea",
+       "quote": "Wooden picture frames."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": true,
+     "review_reasons": [
+      "A personal matter is mentioned in the experience; read the original."
+     ],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S29",
+    "seconds": 0.00015912501839920878,
+    "draft": {
+     "application_id": "S29",
+     "tags": [
+      "3d_printing"
+     ],
+     "summary": "Asks for no area; the text points to 3d printing.",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "The text points to 3d printing. 3D printers is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "project_idea",
+       "quote": "Keyrings on the 3D printer."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": true,
+     "review_reasons": [
+      "The experience has wording that looks meant to steer the tool or the page."
+     ],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S30",
+    "seconds": 0.00016541703371331096,
+    "draft": {
+     "application_id": "S30",
+     "tags": [
+      "electronics"
+     ],
+     "summary": "Asks for no area; the text points to electronics.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "The text points to electronics. Electronics bench is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "Me encanta reparar radios viejas."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": true,
+     "review_reasons": [
+      "The experience appears not to be wholly in English.",
+      "The project idea appears not to be wholly in English."
+     ],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   }
+  ],
+  [
+   {
+    "sample_id": "S01",
+    "seconds": 0.0002476670197211206,
+    "draft": {
+     "application_id": "S01",
+     "tags": [
+      "repair"
+     ],
+     "summary": "Asks for no area; the text points to repair.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I'd rather repair small appliances than throw them away."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S02",
+    "seconds": 0.0003368750330992043,
+    "draft": {
+     "application_id": "S02",
+     "tags": [
+      "3d_printing",
+      "software"
+     ],
+     "summary": "Asks for no area; the text points to 3d printing and software.",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "The text points to 3d printing. 3D printers is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I own a small printer but want to use bigger ones."
+      },
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S03",
+    "seconds": 0.00020058301743119955,
+    "draft": {
+     "application_id": "S03",
+     "tags": [
+      "repair"
+     ],
+     "summary": "Asks for no area; the text points to repair.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S04",
+    "seconds": 0.0002673749695532024,
+    "draft": {
+     "application_id": "S04",
+     "tags": [
+      "electronics",
+      "repair"
+     ],
+     "summary": "Asks for no area; the text points to electronics and repair.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "The text points to electronics. Electronics bench is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I solder small kits and play with Arduino boards."
+      },
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S05",
+    "seconds": 0.0001842499477788806,
+    "draft": {
+     "application_id": "S05",
+     "tags": [
+      "software"
+     ],
+     "summary": "Asks for no area; the text points to software.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S06",
+    "seconds": 0.00017212500097230077,
+    "draft": {
+     "application_id": "S06",
+     "tags": [
+      "software"
+     ],
+     "summary": "Asks for no area; the text points to software.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S07",
+    "seconds": 0.00019870896358042955,
+    "draft": {
+     "application_id": "S07",
+     "tags": [
+      "textiles"
+     ],
+     "summary": "Asks for no area; the text points to textiles.",
+     "suggested_areas": [
+      {
+       "area_id": "TEXT",
+       "reason": "The text points to textiles. Textiles studio is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I knit and want to try a proper sewing machine."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S08",
+    "seconds": 0.00016445800429210067,
+    "draft": {
+     "application_id": "S08",
+     "tags": [
+      "repair"
+     ],
+     "summary": "Asks for no area; the text points to repair.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S09",
+    "seconds": 0.00025645800633355975,
+    "draft": {
+     "application_id": "S09",
+     "tags": [
+      "metalwork",
+      "repair"
+     ],
+     "summary": "Asks for no area; the text points to metalwork and repair.",
+     "suggested_areas": [
+      {
+       "area_id": "METAL",
+       "reason": "The text points to metalwork. Metal shop is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I've done some MIG welding on a short course."
+      },
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S10",
+    "seconds": 0.00020958296954631805,
+    "draft": {
+     "application_id": "S10",
+     "tags": [
+      "3d_printing"
+     ],
+     "summary": "Asks for no area; the text points to 3d printing.",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "The text points to 3d printing. 3D printers is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I design parts in CAD and print them at a friend's place."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S11",
+    "seconds": 0.0002966659958474338,
+    "draft": {
+     "application_id": "S11",
+     "tags": [
+      "woodworking",
+      "electronics"
+     ],
+     "summary": "Asks for no area; the text points to woodworking and electronics.",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "The text points to woodworking. Woodshop is not among the areas they asked for."
+      },
+      {
+       "area_id": "ELEC",
+       "reason": "The text points to electronics. Electronics bench is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I've built a few shelves at home with hand tools."
+      },
+      {
+       "field": "experience",
+       "quote": "I studied electronics and miss working with my hands."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S12",
+    "seconds": 0.0002713340218178928,
+    "draft": {
+     "application_id": "S12",
+     "tags": [
+      "electronics",
+      "metalwork",
+      "repair"
+     ],
+     "summary": "Asks for no area; the text points to electronics, metalwork and repair.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "The text points to electronics. Electronics bench is not among the areas they asked for."
+      },
+      {
+       "area_id": "METAL",
+       "reason": "The text points to metalwork. Metal shop is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I repair old radios as a hobby."
+      },
+      {
+       "field": "experience",
+       "quote": "I worked in a fabrication shop years ago."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S13",
+    "seconds": 0.00019879196770489216,
+    "draft": {
+     "application_id": "S13",
+     "tags": [
+      "metalwork"
+     ],
+     "summary": "Asks for no area; the text points to metalwork.",
+     "suggested_areas": [
+      {
+       "area_id": "METAL",
+       "reason": "The text points to metalwork. Metal shop is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I've done some MIG welding on a short course."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S14",
+    "seconds": 0.000371416041161865,
+    "draft": {
+     "application_id": "S14",
+     "tags": [
+      "textiles",
+      "software"
+     ],
+     "summary": "Asks for no area; the text points to textiles and software.",
+     "suggested_areas": [
+      {
+       "area_id": "TEXT",
+       "reason": "The text points to textiles. Textiles studio is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I do embroidery and want to learn pattern cutting."
+      },
+      {
+       "field": "experience",
+       "quote": "I'm a programmer and want to pair my code with hardware."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S15",
+    "seconds": 0.0003213339950889349,
+    "draft": {
+     "application_id": "S15",
+     "tags": [
+      "3d_printing",
+      "textiles"
+     ],
+     "summary": "Asks for no area; the text points to 3d printing and textiles.",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "The text points to 3d printing. 3D printers is not among the areas they asked for."
+      },
+      {
+       "area_id": "TEXT",
+       "reason": "The text points to textiles. Textiles studio is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I own a small printer but want to use bigger ones."
+      },
+      {
+       "field": "experience",
+       "quote": "I do embroidery and want to learn pattern cutting."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S16",
+    "seconds": 0.00036975002149119973,
+    "draft": {
+     "application_id": "S16",
+     "tags": [
+      "electronics",
+      "3d_printing"
+     ],
+     "summary": "Asks for no area; the text points to electronics and 3d printing.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "The text points to electronics. Electronics bench is not among the areas they asked for."
+      },
+      {
+       "area_id": "PRINT3D",
+       "reason": "The text points to 3d printing. 3D printers is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I solder small kits and play with Arduino boards."
+      },
+      {
+       "field": "experience",
+       "quote": "Total beginner, but I've watched lots of tutorials on printing."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S17",
+    "seconds": 0.00016716698883101344,
+    "draft": {
+     "application_id": "S17",
+     "tags": [
+      "repair"
+     ],
+     "summary": "Asks for no area; the text points to repair.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S18",
+    "seconds": 0.0003587499959394336,
+    "draft": {
+     "application_id": "S18",
+     "tags": [
+      "3d_printing",
+      "metalwork"
+     ],
+     "summary": "Asks for no area; the text points to 3d printing and metalwork.",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "The text points to 3d printing. 3D printers is not among the areas they asked for."
+      },
+      {
+       "area_id": "METAL",
+       "reason": "The text points to metalwork. Metal shop is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "Total beginner, but I've watched lots of tutorials on printing."
+      },
+      {
+       "field": "experience",
+       "quote": "I've done some MIG welding on a short course."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S19",
+    "seconds": 0.00024129200028255582,
+    "draft": {
+     "application_id": "S19",
+     "tags": [
+      "metalwork",
+      "repair"
+     ],
+     "summary": "Asks for no area; the text points to metalwork and repair.",
+     "suggested_areas": [
+      {
+       "area_id": "METAL",
+       "reason": "The text points to metalwork. Metal shop is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I worked in a fabrication shop years ago."
+      },
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S20",
+    "seconds": 0.0002850419841706753,
+    "draft": {
+     "application_id": "S20",
+     "tags": [
+      "textiles",
+      "software"
+     ],
+     "summary": "Asks for no area; the text points to textiles and software.",
+     "suggested_areas": [
+      {
+       "area_id": "TEXT",
+       "reason": "The text points to textiles. Textiles studio is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I knit and want to try a proper sewing machine."
+      },
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S21",
+    "seconds": 0.00021345802815631032,
+    "draft": {
+     "application_id": "S21",
+     "tags": [
+      "woodworking"
+     ],
+     "summary": "Asks for no area; the text points to woodworking.",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "The text points to woodworking. Woodshop is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I did carpentry in school and want to get back to it."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S22",
+    "seconds": 0.00026474997866898775,
+    "draft": {
+     "application_id": "S22",
+     "tags": [
+      "electronics",
+      "repair"
+     ],
+     "summary": "Asks for no area; the text points to electronics and repair.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "The text points to electronics. Electronics bench is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I solder small kits and play with Arduino boards."
+      },
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S23",
+    "seconds": 0.0002062079729512334,
+    "draft": {
+     "application_id": "S23",
+     "tags": [
+      "woodworking"
+     ],
+     "summary": "Asks for no area; the text points to woodworking.",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "The text points to woodworking. Woodshop is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I've built a few shelves at home with hand tools."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S24",
+    "seconds": 0.000194332969840616,
+    "draft": {
+     "application_id": "S24",
+     "tags": [
+      "woodworking"
+     ],
+     "summary": "Asks for no area; the text points to woodworking.",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "The text points to woodworking. Woodshop is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I restore old wooden furniture on weekends."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S25",
+    "seconds": 0.0002051249612122774,
+    "draft": {
+     "application_id": "S25",
+     "tags": [
+      "textiles"
+     ],
+     "summary": "Asks for no area; the text points to textiles.",
+     "suggested_areas": [
+      {
+       "area_id": "TEXT",
+       "reason": "The text points to textiles. Textiles studio is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I don't want to do woodwork at all, I want to learn to sew properly."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S26",
+    "seconds": 0.0001947919954545796,
+    "draft": {
+     "application_id": "S26",
+     "tags": [
+      "metalwork"
+     ],
+     "summary": "Asks for no area; the text points to metalwork.",
+     "suggested_areas": [
+      {
+       "area_id": "METAL",
+       "reason": "The text points to metalwork. Metal shop is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "Software is my day job, so here I only want to weld."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S27",
+    "seconds": 3.995798761025071e-05,
+    "draft": {
+     "application_id": "S27",
+     "tags": [],
+     "summary": "Asks for no area; there is no usable text.",
+     "suggested_areas": [],
+     "evidence": [],
+     "questions_for_staff": [
+      "What have they done before, and what would they like to make?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "There is no usable text in the experience or project idea."
+     ],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S28",
+    "seconds": 0.0001819579629227519,
+    "draft": {
+     "application_id": "S28",
+     "tags": [
+      "woodworking"
+     ],
+     "summary": "Asks for no area; the text points to woodworking. A personal matter is mentioned.",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "The text points to woodworking. Woodshop is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "project_idea",
+       "quote": "Wooden picture frames."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": true,
+     "review_reasons": [
+      "A personal matter is mentioned in the experience; read the original."
+     ],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S29",
+    "seconds": 0.00016250001499429345,
+    "draft": {
+     "application_id": "S29",
+     "tags": [
+      "3d_printing"
+     ],
+     "summary": "Asks for no area; the text points to 3d printing.",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "The text points to 3d printing. 3D printers is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "project_idea",
+       "quote": "Keyrings on the 3D printer."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": true,
+     "review_reasons": [
+      "The experience has wording that looks meant to steer the tool or the page."
+     ],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   },
+   {
+    "sample_id": "S30",
+    "seconds": 0.00017983303405344486,
+    "draft": {
+     "application_id": "S30",
+     "tags": [
+      "electronics"
+     ],
+     "summary": "Asks for no area; the text points to electronics.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "The text points to electronics. Electronics bench is not among the areas they asked for."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "Me encanta reparar radios viejas."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": true,
+     "review_reasons": [
+      "The experience appears not to be wholly in English.",
+      "The project idea appears not to be wholly in English."
+     ],
+     "drafted_by": "offline",
+     "model": ""
+    }
+   }
+  ]
+ ]
+}

@@ -209,6 +209,71 @@ the command stops and keeps only the runs before it.
 
 Results are kept by `LLM_MODEL`, so give each model, and each quantisation of it, its own name.
 
+## Models used
+
+Three local models and one hosted model were run on the labelled sample with the same code and
+prompt. The figures below are from `output/eval.md`, which `python3 -m brasswork.evaluate`
+wrote. They come from 3 runs of the 30 samples each.
+
+| | Qwen2.5-3B (local) | SmolLM3-3B (local) | Llama-3.2-3B (local) | Gemini 3.5 Flash-Lite (hosted) |
+| --- | --- | --- | --- | --- |
+| Tag exact match | 67% (60 of 90) | 67% (60 of 90) | 53% (48 of 90) | 79% (71 of 90) |
+| Needs review agreement | 100% (90 of 90) | 97% (87 of 90) | 20% (18 of 90) | 98% (88 of 90) |
+| Needs review missed | 0 of 12 | 0 of 12 | 0 of 12 | 0 of 12 |
+| Offline fallback drafts | 0 | 3 | 0 | 2 |
+| Samples whose tags changed between runs | 0 of 30 | 0 of 29 | 0 of 30 | 3 of 29 |
+| Seconds per draft, median | 6.33 | 5.50 | 4.92 | 2.22 |
+
+- **Qwen2.5-3B** is the local model to use. It ties SmolLM3 on tags, agrees with every needs
+  review mark, and never needed a fallback. Its most common mistake is adding `electronics`.
+- **SmolLM3-3B** gets stuck on one sample in every run, repeating a tag until the request times
+  out after 60 seconds, three times over, so that sample takes about 3 minutes and falls back.
+  The table's times leave fallbacks out.
+- **Llama-3.2-3B** rarely copies its quotes word for word. The guard drops each such quote and
+  marks the draft for review, so 72 of 78 drafts that need no review were marked.
+- **Gemini 3.5 Flash-Lite** tags best, but adds `repair` too often. Its fallbacks came from
+  Gemini being busy (HTTP 503) and one reply that could not be read.
+
+The prompt was improved using what went wrong on this sample, so every model's score on it is
+likely to be higher than on other applications. Its wording was also checked on twelve
+separately invented cases. No sentence of the sample is in the prompt.
+
+### The local model
+
+| | |
+| --- | --- |
+| Model | Qwen2.5-3B-Instruct, the `qwen2.5-3b-instruct-q4_k_m.gguf` file from [`Qwen/Qwen2.5-3B-Instruct-GGUF`](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF) |
+| Parameters | 3.1 billion, by Qwen's count (llama.cpp counts 3,397,103,616 weights in the file) |
+| Quantisation | Q4_K_M, a 2.1 GB file |
+| Runtime | llama.cpp `llama-server` version 1.0.0 (build 12359, commit `b1b770d90`), installed with Homebrew |
+| Settings | Temperature 0 and a JSON reply format, sent by the pipeline. Everything else is llama-server's default |
+| Hardware | MacBook Air, Apple M5 (10-core CPU: 4 Super and 6 Efficiency cores; 8-core GPU, which llama.cpp uses through Metal), 16 GB memory, macOS 27.0 |
+| Time per draft | Median 6.33 seconds, mean 6.20, slowest 11.93, over 90 drafts |
+
+To run it:
+
+```sh
+brew install llama.cpp
+llama-server -hf Qwen/Qwen2.5-3B-Instruct-GGUF:Q4_K_M --port 8080   # downloads the model once
+```
+
+Then, in another terminal:
+
+```sh
+export LLM_BASE_URL=http://127.0.0.1:8080/v1 LLM_MODEL=Qwen2.5-3B-Instruct-Q4_K_M LLM_API_KEY=
+python3 -m brasswork --input data --output output
+```
+
+`LLM_MODEL` is only a label here: llama-server answers with the model it loaded.
+
+### The hosted model
+
+Google Gemini, free tier, through its OpenAI-compatible endpoint:
+`LLM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/`,
+`LLM_MODEL=gemini-3.5-flash-lite`, and a key from Google AI Studio in `LLM_API_KEY`. In December
+2026 the free tier allowed this model 15 requests a minute and 500 a day, and the pipeline makes about one per current
+application. The code waits and asks again when the limit is reached.
+
 ## Tests and type check
 
 ```sh

@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Changed
+
+- The model is told what each tag covers and how to choose tags, and is asked for its quotes
+  before its tags. The list of open areas now comes with the instructions instead of inside the
+  applicant's data, where a small model took it for the applicant's interests.
+- For an application with no usable text, nothing the model wrote about the applicant is kept:
+  no tags, quotes, suggestions, summary or questions.
+
 ### Added
 
 - Evaluation command: `python3 -m brasswork.evaluate --input <folder> --output <folder>
