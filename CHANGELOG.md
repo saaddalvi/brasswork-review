@@ -2,8 +2,17 @@
 
 ## Unreleased
 
+## 0.1
+
+The pipeline runs end to end in offline mode.
+
 ### Added
 
+- `drafts.jsonl` with one offline draft per current application: tags that leave out what the
+  applicant does not want, exact evidence quotes, suggested open areas, questions for staff, and
+  needs review with reasons.
+- `current_applications.jsonl`, for the review app to read.
+- Tests that offline mode needs no key and uses no network.
 - Pipeline command: `python3 -m brasswork --input <folder> --output <folder> [--offline]`,
   ending with a summary of counts.
 - `rejected.csv` for lines that cannot be used: broken JSON, non-objects, blank or badly encoded

@@ -1,5 +1,6 @@
 """Tidy up typed text so that disguised or messy values can be compared."""
 
+import re
 import unicodedata
 from datetime import date
 
@@ -33,6 +34,12 @@ def clean_text(value: object) -> str:
     # Normalise after removing, so that a letter and its accent can join up again.
     value = unicodedata.normalize("NFKC", value)
     return " ".join(value.casefold().split())
+
+
+def split_sentences(text: str) -> list[str]:
+    """The sentences and lines of a text, each exactly as typed, so that it can be quoted."""
+    pieces = re.split(r"(?<=[.!?\]])\s+|(?<=[।。！？])|[\r\n]+", text)
+    return [piece.strip() for piece in pieces if piece.strip()]
 
 
 def read_date(value: object) -> date | None:
