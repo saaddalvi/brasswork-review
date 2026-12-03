@@ -3,6 +3,7 @@
 import re
 import subprocess
 import sys
+import urllib.parse
 import urllib.request
 from html.parser import HTMLParser
 
@@ -203,13 +204,13 @@ def test_each_listed_application_links_to_its_own_page(tmp_path):
 
     html = page(client, "/")
 
-    assert 'href="/applications/APP-2"' in html
+    assert 'href="/application?id=APP-2"' in html
 
 
 def test_the_application_page_shows_the_original_fields_rule_checks_and_draft_together(tmp_path):
     client = three_applications(tmp_path)
 
-    html = page(client, "/applications/APP-2")
+    html = page(client, "/application?id=APP-2")
 
     original = section(html, "original")
     assert "Ben Iyer" in original and "ben@example.com" in original and "2014-01-01" in original
@@ -232,7 +233,7 @@ def test_the_application_page_shows_the_original_fields_rule_checks_and_draft_to
 def test_the_draft_is_labelled_as_a_draft_and_not_a_decision(tmp_path):
     client = three_applications(tmp_path)
 
-    draft = section(page(client, "/applications/APP-1"), "draft")
+    draft = section(page(client, "/application?id=APP-1"), "draft")
 
     assert draft.startswith("Draft")
     assert "not a decision" in draft
@@ -241,26 +242,58 @@ def test_the_draft_is_labelled_as_a_draft_and_not_a_decision(tmp_path):
 def test_the_draft_shows_needs_review_with_its_reasons(tmp_path):
     client = three_applications(tmp_path)
 
-    draft = section(page(client, "/applications/APP-3"), "draft")
+    draft = section(page(client, "/application?id=APP-3"), "draft")
 
     assert "Needs review: yes" in draft
     assert "availability" in draft.lower()
 
 
+@pytest.mark.parametrize("odd_id", ["..", ".", "../list", "a/../b", "a/./b", "a//b", "a/"])
+def test_a_link_still_leads_to_its_application_after_a_browser_tidies_the_address(tmp_path, odd_id):
+    client = review_app(tmp_path, [submission(odd_id, experience="I knit.")])
+
+    (href,) = re.findall(r'href="([^"]*)">' + re.escape(odd_id) + "<", page(client, "/"))
+    tidied = urllib.parse.urlsplit(urllib.parse.urljoin("http://localhost/", href.replace("&amp;", "&")))
+
+    html = page(client, tidied.path + ("?" + tidied.query if tidied.query else ""))
+    assert f"application_id {odd_id} submitted_at" in section(html, "original")
+
+
+def test_a_field_nested_very_deep_does_not_break_the_page(tmp_path):
+    deep = "bottom"
+    for _ in range(1000):
+        deep = {"inner": deep}
+    client = review_app(tmp_path, [submission("APP-1", extra_field=deep)])
+
+    html = page(client, "/application?id=APP-1")
+
+    assert "bottom" in section(html, "original")
+
+
+def test_output_files_that_disagree_while_the_pipeline_runs_ask_for_a_reload(tmp_path):
+    client = three_applications(tmp_path)
+    drafts = tmp_path / "output" / "drafts.jsonl"
+    drafts.write_text(drafts.read_text().splitlines()[0] + "\n")  # as if only part were written
+
+    for url in ["/", "/application?id=APP-2"]:
+        response = client.get(url)
+        assert response.status_code == 503
+        assert "reload" in response.get_data(as_text=True).lower()
+
+
 def test_an_application_that_is_not_current_is_not_found(tmp_path):
     client = three_applications(tmp_path)
 
-    assert client.get("/applications/APP-9").status_code == 404
+    assert client.get("/application?id=APP-9").status_code == 404
 
 
 def test_an_application_id_with_slashes_spaces_and_other_characters_has_a_working_page(tmp_path):
-    odd_id = "APP 7/b?x=1#c%20"
+    odd_id = "APP 7/b?x=1&y#c%20"
     client = review_app(tmp_path, [submission(odd_id, experience="I knit.")])
 
-    html = page(client, "/")
-    (link,) = [part.split('"')[0] for part in html.split('href="/applications/')[1:]]
+    (link,) = re.findall(r'href="(/application\?id=[^"]*)"', page(client, "/"))
 
-    assert odd_id in section(page(client, "/applications/" + link), "original")
+    assert f"application_id {odd_id} submitted_at" in section(page(client, link.replace("&amp;", "&")), "original")
 
 
 # Text that would do something if a page rendered it as markup rather than as text.
@@ -281,9 +314,9 @@ def test_applicant_text_is_shown_as_plain_text(tmp_path):
         project_idea="**bold** [click](javascript:alert(1)) https://bad.example/x",
     )])
 
-    for url in ["/", "/applications/APP-1", "/?text=" + "<script>"]:
+    for url in ["/", "/application?id=APP-1", "/?text=" + "<script>"]:
         assert_shown_as_text(page(client, url))
-    html = page(client, "/applications/APP-1")
+    html = page(client, "/application?id=APP-1")
     assert "**bold** [click](javascript:alert(1)) https://bad.example/x" in html  # no Markdown, no links
 
 
@@ -298,7 +331,7 @@ def test_model_text_is_shown_as_plain_text(tmp_path, model):
     })]
     client = review_app(tmp_path, [submission("APP-1", experience="I made a stool.")], env=settings(model.url))
 
-    html = page(client, "/applications/APP-1")
+    html = page(client, "/application?id=APP-1")
 
     assert_shown_as_text(html)
     assert html.count(ESCAPED) >= 3  # the summary, the reason for the area and the question at least
@@ -319,7 +352,7 @@ def set_aside(tmp_path):
 def test_every_page_links_to_rejected_lines_and_superseded_submissions(tmp_path):
     client = set_aside(tmp_path)
 
-    for url in ["/", "/applications/APP-3", "/rejected", "/superseded"]:
+    for url in ["/", "/application?id=APP-3", "/rejected", "/superseded"]:
         html = page(client, url)
         assert 'href="/rejected"' in html and 'href="/superseded"' in html
 
@@ -344,7 +377,7 @@ def test_superseded_submissions_show_what_replaced_them(tmp_path):
         ("3", "APP-1", "APP-3"),
     ]
     assert 'href="/superseded/1"' in html and 'href="/superseded/3"' in html
-    assert 'href="/applications/APP-3"' in html
+    assert 'href="/application?id=APP-3"' in html
 
 
 def test_a_superseded_submission_can_be_read_in_full(tmp_path):
@@ -360,7 +393,7 @@ def test_a_superseded_submission_can_be_read_in_full(tmp_path):
 def test_the_application_page_links_to_the_submissions_it_replaced(tmp_path):
     client = set_aside(tmp_path)
 
-    html = page(client, "/applications/APP-3")
+    html = page(client, "/application?id=APP-3")
 
     assert 'href="/superseded/1"' in html and 'href="/superseded/3"' in html
 
@@ -379,7 +412,7 @@ def test_set_aside_lines_are_shown_as_plain_text(tmp_path):
 def test_pages_forbid_scripts_and_content_from_elsewhere(tmp_path):
     client = three_applications(tmp_path)
 
-    for url in ["/", "/applications/APP-1", "/rejected", "/superseded"]:
+    for url in ["/", "/application?id=APP-1", "/rejected", "/superseded"]:
         policy = client.get(url).headers["Content-Security-Policy"]
         assert "default-src 'none'" in policy
         assert "script-src" not in policy

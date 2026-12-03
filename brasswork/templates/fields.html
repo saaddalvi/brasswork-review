@@ -1,16 +1,19 @@
-{# Shows any value from the input as plain text, whatever its shape. #}
-{% macro value(item) -%}
-  {%- if item is mapping -%}
+{# Shows any value from the input as plain text, whatever its shape. Past a few levels the
+   text inside is shown as a list, since typed data could nest deeper than a page can render. #}
+{% macro value(item, depth=0) -%}
+  {%- if depth > 8 and item is not string and item is iterable -%}
+    <span class="text">{{ texts_in(item) | join(" | ") }}</span> <span class="blank">(nested too deep to show as fields)</span>
+  {%- elif item is mapping -%}
     <dl>
       {%- for key, inner in item.items() %}
-      <dt>{{ key }}</dt><dd>{{ value(inner) }}</dd>
+      <dt>{{ key }}</dt><dd>{{ value(inner, depth + 1) }}</dd>
       {%- endfor %}
     </dl>
   {%- elif item is string -%}
     {%- if item -%}<span class="text">{{ item }}</span>{%- else -%}<span class="blank">(blank)</span>{%- endif -%}
   {%- elif item is iterable -%}
     {%- if item -%}
-    <ul>{% for inner in item %}<li>{{ value(inner) }}</li>{% endfor %}</ul>
+    <ul>{% for inner in item %}<li>{{ value(inner, depth + 1) }}</li>{% endfor %}</ul>
     {%- else -%}<span class="blank">(none)</span>{%- endif -%}
   {%- elif item is none -%}
     <span class="blank">(none)</span>

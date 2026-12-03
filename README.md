@@ -86,7 +86,8 @@ without a restart, and it never changes the folder.
   superseded submission can be read in full, so staff can check nothing was set aside wrongly.
 
 All applicant and model text is shown as plain text: markup, links and Markdown in it are shown,
-never run or followed. Pages also forbid scripts and anything loaded from another site.
+never run or followed. Pages also forbid scripts and anything loaded from another site. If a page
+says the results are not ready, the pipeline is rewriting the folder: reload in a moment.
 
 ## How repeat applicants are recognised
 

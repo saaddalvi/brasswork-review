@@ -5,15 +5,17 @@ import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from brasswork.drafting import BY_CODE, BY_CODE_AFTER_FAILURE, BY_MODEL
+
 # What the app reads from the pipeline's output folder.
 OUTPUT_FILES = [
     "current_applications.jsonl", "drafts.jsonl", "rule_checks.csv", "rejected.csv", "superseded_submissions.jsonl",
 ]
 # How the app names each value of a draft's drafted_by.
 DRAFTED_BY = {
-    "llm": "a model",
-    "offline": "code alone, offline, without a model",
-    "offline-fallback": "code alone, because the model failed (offline fallback)",
+    BY_MODEL: "a model",
+    BY_CODE: "code alone, offline, without a model",
+    BY_CODE_AFTER_FAILURE: "code alone, because the model failed (offline fallback)",
 }
 # A failed induction check only means one must be booked, which is the normal case.
 NORMAL_FAILURES = {"induction"}
@@ -24,6 +26,10 @@ DECISION_STATES = {
     "more-information": "Ask for more information",
     "decline": "Decline",
 }
+
+
+class OutputNotReady(Exception):
+    """The output files are missing, half written or disagree, as while the pipeline rewrites them."""
 
 
 @dataclass
@@ -50,6 +56,14 @@ class Application:
     @property
     def name(self) -> str:
         return text_at(self.record, "applicant", "name")
+
+    @property
+    def tags(self) -> list[str]:
+        return self.draft["tags"]
+
+    @property
+    def needs_review(self) -> bool:
+        return self.draft["needs_review"]
 
     @property
     def areas(self) -> list[str]:
@@ -86,8 +100,8 @@ class Filters:
         results = {check.result for check in application.problems}
         return (
             (not self.area or self.area in application.areas)
-            and (not self.tag or self.tag in application.draft["tags"])
-            and (not self.review or self.review == ("yes" if application.draft["needs_review"] else "no"))
+            and (not self.tag or self.tag in application.tags)
+            and (not self.review or self.review == ("yes" if application.needs_review else "no"))
             and (not self.rule or self.rule in results or (self.rule == "none" and not results))
             and (not self.decision or self.decision == application.decision)
             and (not self.text.strip() or application.contains(self.text.strip()))
@@ -106,11 +120,16 @@ class SupersededSubmission:
 
 def read_applications(output_folder: Path) -> list[Application]:
     drafts = {draft["application_id"]: draft for draft in read_jsonl(output_folder / "drafts.jsonl")}
+    records = read_jsonl(output_folder / "current_applications.jsonl")
+    if set(drafts) != {record["application_id"] for record in records}:
+        raise OutputNotReady("drafts.jsonl and current_applications.jsonl name different applications")
     applications = {
         record["application_id"]: Application(record["application_id"], record, drafts[record["application_id"]])
-        for record in read_jsonl(output_folder / "current_applications.jsonl")
+        for record in records
     }
     for row in read_csv(output_folder / "rule_checks.csv"):
+        if row["application_id"] not in applications:
+            raise OutputNotReady("rule_checks.csv names an application that is not current")
         applications[row["application_id"]].checks.append(
             RuleCheck(row["area_id"], row["check"], row["result"], row["detail"])
         )
@@ -130,24 +149,32 @@ def read_rejected(output_folder: Path) -> list[dict]:
 
 
 def read_jsonl(path: Path) -> list[dict]:
-    with open(path, encoding="utf-8") as file:
-        return [json.loads(line) for line in file]
+    try:
+        with open(path, encoding="utf-8") as file:
+            return [json.loads(line) for line in file]
+    except (OSError, ValueError) as error:
+        raise OutputNotReady(f"{path.name}: {error}") from error
 
 
 def read_csv(path: Path) -> list[dict]:
-    with open(path, newline="", encoding="utf-8") as file:
-        return list(csv.DictReader(file))
+    try:
+        with open(path, newline="", encoding="utf-8") as file:
+            return list(csv.DictReader(file))
+    except (OSError, ValueError) as error:
+        raise OutputNotReady(f"{path.name}: {error}") from error
 
 
 def texts_in(value: object) -> list[str]:
-    """Every piece of text inside nested lists and objects."""
-    if isinstance(value, str):
-        return [value]
-    if isinstance(value, dict):
-        value = list(value.values())
-    if isinstance(value, list):
-        return [text for item in value for text in texts_in(item)]
-    return []
+    """Every piece of text inside nested lists and objects, in order, however deep they go."""
+    texts = []
+    waiting = [value]  # a stack rather than recursion, which typed data could nest past Python's limit
+    while waiting:
+        item = waiting.pop()
+        if isinstance(item, str):
+            texts.append(item)
+        elif isinstance(item, (dict, list)):
+            waiting += reversed(list(item.values()) if isinstance(item, dict) else item)
+    return texts
 
 
 def text_at(record: dict, *keys: str) -> str:

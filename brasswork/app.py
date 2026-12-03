@@ -10,7 +10,8 @@ from pathlib import Path
 from flask import Flask, Response, abort, render_template, request
 
 from brasswork.review import (
-    DECISION_STATES, DRAFTED_BY, OUTPUT_FILES, Filters, read_applications, read_rejected, read_superseded,
+    DECISION_STATES, DRAFTED_BY, OUTPUT_FILES, Filters, OutputNotReady, read_applications, read_rejected,
+    read_superseded, texts_in,
 )
 from brasswork.tags import TAG_WORDS
 
@@ -40,6 +41,7 @@ def create_app(output_folder: Path) -> Flask:
     """An app that shows the pipeline output in output_folder. Files are read on each request,
     so a new pipeline run shows without a restart."""
     app = Flask(__name__)
+    app.jinja_env.globals["texts_in"] = texts_in
 
     @app.after_request
     def forbid_scripts(response: Response) -> Response:
@@ -50,7 +52,14 @@ def create_app(output_folder: Path) -> Flask:
     @app.get("/")
     def application_list() -> str:
         applications = read_applications(output_folder)
-        filters = Filters(**{name: request.args.get(name, "") for name in Filters.__dataclass_fields__})
+        filters = Filters(
+            area=request.args.get("area", ""),
+            tag=request.args.get("tag", ""),
+            review=request.args.get("review", ""),
+            rule=request.args.get("rule", ""),
+            decision=request.args.get("decision", ""),
+            text=request.args.get("text", ""),
+        )
         return render_template(
             "list.html",
             applications=[a for a in applications if filters.keep(a)],
@@ -61,14 +70,16 @@ def create_app(output_folder: Path) -> Flask:
             decision_states=DECISION_STATES,
         )
 
-    @app.get("/applications/<path:application_id>")
-    def application_page(application_id: str) -> str:
+    # The id goes in the query, not the path: a browser would tidy an id such as ".." out of a path.
+    @app.get("/application")
+    def application_page() -> str:
+        application_id = request.args.get("id", "")
         found = [a for a in read_applications(output_folder) if a.application_id == application_id]
         if not found:
             abort(404)
-        replaced = [s for s in read_superseded(output_folder) if s.replaced_by == application_id]
+        earlier_submissions = [s for s in read_superseded(output_folder) if s.replaced_by == application_id]
         return render_template(
-            "application.html", application=found[0], replaced=replaced,
+            "application.html", application=found[0], earlier_submissions=earlier_submissions,
             decision_states=DECISION_STATES, drafted_by=DRAFTED_BY,
         )
 
@@ -86,6 +97,10 @@ def create_app(output_folder: Path) -> Flask:
         if not found:
             abort(404)
         return render_template("superseded_submission.html", submission=found[0])
+
+    @app.errorhandler(OutputNotReady)
+    def output_not_ready(error: OutputNotReady) -> tuple[str, int]:
+        return render_template("not_ready.html", problem=str(error)), 503
 
     return app
 

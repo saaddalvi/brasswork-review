@@ -52,11 +52,11 @@ problem: it only means an induction must be booked.</p>
   </tr>
   {% for application in applications %}
   <tr>
-    <td><a href="{{ url_for('application_page', application_id=application.application_id) }}">{{ application.application_id }}</a></td>
+    <td><a href="{{ url_for('application_page', id=application.application_id) }}">{{ application.application_id }}</a></td>
     <td>{{ application.name }}</td>
     <td>{{ application.areas | join(", ") }}</td>
-    <td>{{ application.draft.tags | join(", ") }}</td>
-    <td>{{ "Yes" if application.draft.needs_review else "No" }}</td>
+    <td>{{ application.tags | join(", ") }}</td>
+    <td>{{ "Yes" if application.needs_review else "No" }}</td>
     <td>
       {% for check in application.problems %}{{ check.area_id }} {{ check.check }}: {{ check.result }}{{ "; " if not loop.last }}{% else %}None{% endfor %}
     </td>

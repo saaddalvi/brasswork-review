@@ -5,9 +5,9 @@
 {% set draft = application.draft %}
 <h1>{{ application.application_id }}: {{ application.name or "(no name)" }}</h1>
 <p>Decision: {{ decision_states[application.decision] }}</p>
-{% if replaced %}
+{% if earlier_submissions %}
 <p>This replaced earlier submissions from the same person:
-  {% for earlier in replaced %}<a href="{{ url_for('superseded_page', line_number=earlier.line_number) }}">line {{ earlier.line_number }}</a>{{ ", " if not loop.last }}{% endfor %}.
+  {% for earlier in earlier_submissions %}<a href="{{ url_for('superseded_page', line_number=earlier.line_number) }}">line {{ earlier.line_number }}</a>{{ ", " if not loop.last }}{% endfor %}.
 </p>
 {% endif %}
 
