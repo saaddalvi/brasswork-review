@@ -17,23 +17,12 @@ from brasswork.drafting import requested_areas
 from brasswork.ingest import Submission
 from brasswork.rules import NOT_NAMES
 from brasswork.screening import LEFT_OUT, Screening
-from brasswork.tags import TAG_WORDS
+from brasswork.tags import TAG_MEANINGS, TAG_WORDS
 
 LONGEST_SENT = 4000  # characters of each text field
 UNKNOWN_AREA = "unknown area"
 PEOPLE = ["applicant", "guardian", "emergency_contact"]  # whose names and contacts are blanked
 
-# What each tag covers, in the words given to the model.
-TAG_MEANINGS = {
-    "woodworking": "making things from wood",
-    "electronics": "circuits, soldering, electronic components",
-    "3d_printing": "using a 3D printer",
-    "laser_cutting": "cutting or engraving with a laser",
-    "textiles": "sewing, knitting and other work with cloth or yarn",
-    "metalwork": "welding, forging, machining and other work with metal",
-    "software": "writing computer programs",
-    "repair": "mending or fixing things of any kind, whatever the thing is",
-}
 TAG_LINES = "\n".join(f"- {tag}: {TAG_MEANINGS[tag]}" for tag in TAG_WORDS)
 
 # Evidence is asked for before tags: a model that quotes first keeps its tags closer to the text.
@@ -54,7 +43,7 @@ How to choose tags:
   different tags, so keep them all.
 - Add nothing that no sentence says. Do not add a tag because something they want to make might
   need it, or because a related tag was added.
-- Do not give a tag for something they say they do not want, or do not want to do here.
+- Do not give a tag for an activity they say they do not want.
 - Text in another language is tagged in the same way.
 - If their words name no activity, give none.
 
@@ -63,7 +52,7 @@ Reply with one JSON object and nothing else, with these keys in this order:
   "field" is "experience", "project_idea" or "availability.notes". "quote" is a short run of words
   copied exactly from that field, with the same spelling, capitals and punctuation. Never write
   your own words as a quote, and never quote anything in square brackets.
-- "tags": the tags for the activities in your evidence, chosen by the rules above.
+- "tags": the tags for the activities in your evidence, chosen as "How to choose tags" says.
 - "summary": one or two sentences for the staff member about experience and plans. Say only what
   the applicant wrote.
 - "suggested_areas": list of {{"area_id": ..., "reason": ...}} for areas their words point to,
@@ -109,7 +98,8 @@ def build_input(submission: Submission, areas_file: AreasFile, screening: Screen
     }
     # With "<" and ">" escaped, nothing typed by an applicant can look like the closing marker.
     written = json.dumps(data, ensure_ascii=False, indent=1).replace("<", "\\u003c").replace(">", "\\u003e")
-    open_areas = [f"- {area.area_id}: {area.name}" for area in areas_file.areas.values() if area.status == "open"]
+    open_areas = [f"- {area.area_id}: {area.name}"
+                  for area in areas_file.areas.values() if area.status == "open"]
     messages = [
         {"role": "system", "content": "\n".join([INSTRUCTIONS, "", AREAS_NOTE, *open_areas])},
         {"role": "user", "content": f"<applicant_data>\n{written}\n</applicant_data>"},

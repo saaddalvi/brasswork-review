@@ -496,7 +496,8 @@ def test_the_areas_to_suggest_are_given_with_the_instructions_not_as_applicant_d
 
 @pytest.mark.parametrize("empty", ["", "N/A", "..."])
 def test_nothing_a_model_says_about_a_blank_application_is_kept(tmp_path, model, empty):
-    reply = {"evidence": [{"field": "experience", "quote": empty}] if empty else []}
+    reply = {"evidence": [{"field": "experience", "quote": empty}] if empty else [],
+             "needs_review": True, "review_reasons": ["Wants to weld a gate."]}
     draft = draft_for(tmp_path, model, reply, experience=empty, project_idea="")
 
     assert draft["drafted_by"] == "llm"
@@ -504,3 +505,4 @@ def test_nothing_a_model_says_about_a_blank_application_is_kept(tmp_path, model,
     assert draft["summary"] == "Asks for Woodshop; there is no usable text."
     assert GOOD_REPLY["questions_for_staff"][0] not in draft["questions_for_staff"]
     assert draft["needs_review"]
+    assert draft["review_reasons"] == ["There is no usable text in the experience or project idea."]
