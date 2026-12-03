@@ -1,19 +1,28 @@
 {
  "model": "SmolLM3-3B-Q4_K_M",
- "run_at": "2026-12-03T14:18:16+00:00",
+ "run_at": "2026-12-03T16:12:09+00:00",
  "sample_fingerprint": "7046441003546342e54cd489aca59542ab29eea8b09535b8c3e257bda02966fe",
  "runs": [
   [
    {
     "sample_id": "S01",
-    "seconds": 4.235662874998525,
+    "seconds": 6.431080582959112,
     "draft": {
      "application_id": "S01",
      "tags": [
       "repair"
      ],
      "summary": "The applicant expresses a preference for repairing small appliances over discarding them.",
-     "suggested_areas": [],
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "The applicant's experience with repairing small appliances may be relevant to the Woodshop."
+      },
+      {
+       "area_id": "METAL",
+       "reason": "Repairing small appliances may involve working with metal components."
+      }
+     ],
      "evidence": [
       {
        "field": "experience",
@@ -21,9 +30,9 @@
       }
      ],
      "questions_for_staff": [
-      "What kind of small appliances would you like to repair?",
-      "How often would you like to be available for repairs?",
-      "Would you like to handle any specific types of repairs?"
+      "Could you provide more details on the types of small appliances you have experience with?",
+      "How would you prioritize the repair requests for the monthly repair table?",
+      "Are there any specific tools or equipment you would need to perform the repairs?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -33,7 +42,7 @@
    },
    {
     "sample_id": "S02",
-    "seconds": 4.4300166250322945,
+    "seconds": 6.2909665839979425,
     "draft": {
      "application_id": "S02",
      "tags": [
@@ -63,8 +72,7 @@
      ],
      "questions_for_staff": [
       "Could you recommend a larger printer suitable for my needs?",
-      "Are there any specific electronics or software you recommend for beginners?",
-      "How can I ensure my plants are securely mounted on the wall?"
+      "Are there any specific Python scripts or programming tools you would recommend for my work?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -74,38 +82,29 @@
    },
    {
     "sample_id": "S03",
-    "seconds": 4.187231707968749,
+    "seconds": 4.802900457987562,
     "draft": {
      "application_id": "S03",
      "tags": [
-      "electronics",
-      "repair"
+      "electronics"
      ],
-     "summary": "The applicant has experience repairing gadgets and wants to repair a toaster.",
+     "summary": "The applicant has experience fixing broken gadgets.",
      "suggested_areas": [
       {
        "area_id": "ELEC",
-       "reason": "The applicant has experience repairing electronics."
-      },
-      {
-       "area_id": "METAL",
-       "reason": "The applicant may need tools for repairing a toaster."
+       "reason": "The applicant has experience with electronics."
       }
      ],
      "evidence": [
       {
        "field": "experience",
        "quote": "I fix friends' broken gadgets."
-      },
-      {
-       "field": "project_idea",
-       "quote": "Bring my broken toaster back to life."
       }
      ],
      "questions_for_staff": [
-      "What tools and materials would be needed to repair a toaster?",
-      "How would you prioritize the steps to repair a toaster?",
-      "Do you have any experience with specific types of toasters?"
+      "Could you provide more details about the types of gadgets you have fixed?",
+      "How long does it typically take to fix a broken gadget?",
+      "Are there any specific skills or tools you use for fixing gadgets?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -115,7 +114,7 @@
    },
    {
     "sample_id": "S04",
-    "seconds": 183.0530085839564,
+    "seconds": 183.0197706670151,
     "draft": {
      "application_id": "S04",
      "tags": [
@@ -150,7 +149,7 @@
    },
    {
     "sample_id": "S05",
-    "seconds": 4.623437833972275,
+    "seconds": 3.623026499990374,
     "draft": {
      "application_id": "S05",
      "tags": [
@@ -165,7 +164,7 @@
       }
      ],
      "questions_for_staff": [
-      "Could you provide more information about the home-automation hub project? What specific tasks would the hub need to perform?"
+      "Could you provide more information about the home-automation hub project? What specific features or functionalities would you like to include?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -175,7 +174,7 @@
    },
    {
     "sample_id": "S06",
-    "seconds": 3.5847867079428397,
+    "seconds": 3.5098625000100583,
     "draft": {
      "application_id": "S06",
      "tags": [
@@ -190,7 +189,7 @@
       }
      ],
      "questions_for_staff": [
-      "Could you provide more information about the sensor dashboard project? What specific tasks would the applicant need to perform in the suggested areas?"
+      "Could you provide more information about the sensor dashboard project? What specific tasks would the applicant need to perform to complete it?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -200,7 +199,7 @@
    },
    {
     "sample_id": "S07",
-    "seconds": 4.967023541976232,
+    "seconds": 5.474484832957387,
     "draft": {
      "application_id": "S07",
      "tags": [
@@ -210,7 +209,7 @@
      "suggested_areas": [
       {
        "area_id": "TEXT",
-       "reason": "Textiles studio"
+       "reason": "The applicant is interested in textiles and sewing."
       }
      ],
      "evidence": [
@@ -220,9 +219,9 @@
       }
      ],
      "questions_for_staff": [
-      "Could you recommend a sewing machine suitable for a beginner?",
-      "Are there any beginner-friendly sewing classes available?",
-      "What kind of materials are available for quilting?"
+      "Could you provide information on the availability of sewing machines?",
+      "Are there any workshops or classes available for learning to use a sewing machine?",
+      "What kind of materials would be suitable for making a quilt from old T-shirts?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -232,21 +231,17 @@
    },
    {
     "sample_id": "S08",
-    "seconds": 6.095137166965287,
+    "seconds": 4.431127249961719,
     "draft": {
      "application_id": "S08",
      "tags": [
-      "repair"
+      "electronics"
      ],
-     "summary": "The applicant has experience repairing broken gadgets.",
+     "summary": "The applicant has experience fixing broken gadgets.",
      "suggested_areas": [
       {
-       "area_id": "WOOD",
-       "reason": "The applicant's experience may be relevant to the workshop's woodworking area if the repair involves wood components."
-      },
-      {
        "area_id": "ELEC",
-       "reason": "The applicant's experience repairing gadgets may be relevant to the electronics bench."
+       "reason": "The applicant has experience with electronics."
       }
      ],
      "evidence": [
@@ -256,9 +251,8 @@
       }
      ],
      "questions_for_staff": [
-      "Could you provide more details about the types of gadgets you repair?",
-      "How long does it typically take to repair a gadget?",
-      "Are there any specific skills or tools you would need to perform your repairs?"
+      "What kind of gadgets do you typically fix?",
+      "How long does it typically take to fix a gadget?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -268,7 +262,7 @@
    },
    {
     "sample_id": "S09",
-    "seconds": 6.3137283329851925,
+    "seconds": 6.255150874960236,
     "draft": {
      "application_id": "S09",
      "tags": [
@@ -304,7 +298,7 @@
    },
    {
     "sample_id": "S10",
-    "seconds": 5.630904666031711,
+    "seconds": 5.611902207951061,
     "draft": {
      "application_id": "S10",
      "tags": [
@@ -326,7 +320,7 @@
      "questions_for_staff": [
       "Could you provide more details about the CAD software you use?",
       "How often do you need to print parts?",
-      "Do you have any specific projects in mind that you would like to work on here?"
+      "Do you have any specific projects in mind that you would like to work on?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -336,7 +330,7 @@
    },
    {
     "sample_id": "S11",
-    "seconds": 6.249297542031854,
+    "seconds": 6.826504874974489,
     "draft": {
      "application_id": "S11",
      "tags": [
@@ -365,8 +359,8 @@
       }
      ],
      "questions_for_staff": [
-      "Could you provide more details about the battery tester project?",
-      "Are there any specific woodworking tools or techniques you would like to use in the workshop?"
+      "Could you provide more details on the battery tester project?",
+      "Are there any specific electronics or woodworking tools you would like to use in the workshop?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -376,7 +370,7 @@
    },
    {
     "sample_id": "S12",
-    "seconds": 6.658516166964546,
+    "seconds": 6.572365750034805,
     "draft": {
      "application_id": "S12",
      "tags": [
@@ -402,7 +396,7 @@
      "questions_for_staff": [
       "Could you provide more details about the fabrication shop experience?",
       "How does the applicant's radio repair experience align with the workshop's goals?",
-      "Are there any specific skills or equipment the applicant would need to work on the weather station project?"
+      "Are there any specific skills or equipment the applicant would need to work with in the suggested areas?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -412,7 +406,7 @@
    },
    {
     "sample_id": "S13",
-    "seconds": 5.14099779096432,
+    "seconds": 5.0030602919869125,
     "draft": {
      "application_id": "S13",
      "tags": [
@@ -434,7 +428,7 @@
      "questions_for_staff": [
       "Could you provide more details about the MIG welding course?",
       "What specific projects have you worked on using MIG welding?",
-      "How comfortable are you with the safety procedures for MIG welding?"
+      "Are you familiar with any safety protocols for welding?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -444,22 +438,22 @@
    },
    {
     "sample_id": "S14",
-    "seconds": 7.387001375027467,
+    "seconds": 7.97151045803912,
     "draft": {
      "application_id": "S14",
      "tags": [
       "electronics",
       "software"
      ],
-     "summary": "The applicant is a programmer looking to integrate their software skills with hardware, and has experience in embroidery and pattern cutting.",
+     "summary": "The applicant is a programmer with experience in software and electronics, and is interested in combining code with hardware for a home-automation hub. They also have experience in embroidery and want to learn pattern cutting.",
      "suggested_areas": [
       {
        "area_id": "WOOD",
-       "reason": "The applicant's interest in hardware and software suggests they may benefit from the workshop's electronics bench."
+       "reason": "The applicant's interest in combining software and hardware suggests they may benefit from the electronics bench."
       },
       {
        "area_id": "ELEC",
-       "reason": "The applicant's interest in integrating software with hardware aligns with the electronics bench."
+       "reason": "The applicant's interest in electronics is a strong match for the electronics bench."
       }
      ],
      "evidence": [
@@ -473,8 +467,8 @@
       }
      ],
      "questions_for_staff": [
-      "Could you provide more information on the specific hardware integration project the applicant is interested in?",
-      "How does the applicant envision using the electronics bench for their project?"
+      "Could you provide more information on the specific software and hardware integration you envision for the home-automation hub?",
+      "How do you plan to incorporate embroidery and pattern cutting into your project?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -484,22 +478,22 @@
    },
    {
     "sample_id": "S15",
-    "seconds": 7.094975375046488,
+    "seconds": 7.448850957967807,
     "draft": {
      "application_id": "S15",
      "tags": [
       "electronics",
       "3d_printing"
      ],
-     "summary": "The applicant has experience with electronics and 3D printing, and is interested in using larger printers for their projects.",
+     "summary": "The applicant has experience with embroidery and wants to learn pattern cutting. They also have a small printer and desire to use larger ones.",
      "suggested_areas": [
       {
        "area_id": "ELEC",
-       "reason": "The applicant has experience with electronics."
+       "reason": "The applicant wants to use larger printers, which are available in the Electronics bench."
       },
       {
        "area_id": "PRINT3D",
-       "reason": "The applicant has experience with 3D printing."
+       "reason": "The applicant wants to use larger printers, which are available in the 3D printing area."
       }
      ],
      "evidence": [
@@ -513,9 +507,8 @@
       }
      ],
      "questions_for_staff": [
-      "Could you recommend larger printers suitable for my projects?",
-      "Are there any specific electronics projects you would recommend for beginners?",
-      "How can I learn pattern cutting for embroidery?"
+      "Could you recommend a larger printer for me to use?",
+      "Are there any specific patterns or embroidery techniques you could help me with?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -525,7 +518,7 @@
    },
    {
     "sample_id": "S16",
-    "seconds": 7.314925541984849,
+    "seconds": 9.075968249992002,
     "draft": {
      "application_id": "S16",
      "tags": [
@@ -565,21 +558,17 @@
    },
    {
     "sample_id": "S17",
-    "seconds": 6.062621082994156,
+    "seconds": 6.038050166971516,
     "draft": {
      "application_id": "S17",
      "tags": [
-      "repair"
+      "electronics"
      ],
-     "summary": "The applicant has experience repairing broken gadgets.",
+     "summary": "The applicant has experience fixing broken gadgets.",
      "suggested_areas": [
       {
-       "area_id": "WOOD",
-       "reason": "The applicant's experience may be relevant to the workshop's woodworking area if the repair involves wood components."
-      },
-      {
        "area_id": "ELEC",
-       "reason": "The applicant's experience repairing gadgets may be relevant to the electronics bench."
+       "reason": "The applicant has experience with electronics."
       }
      ],
      "evidence": [
@@ -589,9 +578,8 @@
       }
      ],
      "questions_for_staff": [
-      "Could you provide more details about the types of gadgets you repair?",
-      "How long does it typically take to repair a gadget?",
-      "Are there any specific skills or tools you would need to perform your repairs?"
+      "What kind of gadgets do you typically fix?",
+      "How long does it typically take to fix a gadget?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -601,7 +589,7 @@
    },
    {
     "sample_id": "S18",
-    "seconds": 7.056947582983412,
+    "seconds": 7.663907667039894,
     "draft": {
      "application_id": "S18",
      "tags": [
@@ -640,14 +628,14 @@
    },
    {
     "sample_id": "S19",
-    "seconds": 6.990170916018542,
+    "seconds": 7.249909000005573,
     "draft": {
      "application_id": "S19",
      "tags": [
       "electronics",
       "repair"
      ],
-     "summary": "The applicant has experience in electronics and repair, which could be relevant for certain areas.",
+     "summary": "The applicant has experience in electronics and repair, which could be useful for various projects.",
      "suggested_areas": [
       {
        "area_id": "ELEC",
@@ -669,9 +657,8 @@
       }
      ],
      "questions_for_staff": [
-      "Could you provide more details on the specific electronics work you've done?",
-      "How does your repair experience relate to the metalwork areas?",
-      "Are you interested in any specific types of projects or areas?"
+      "Could you provide more details on the specific electronics projects you have worked on?",
+      "How do you plan to repair metal items in the workshop?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -681,7 +668,7 @@
    },
    {
     "sample_id": "S20",
-    "seconds": 5.736255666008219,
+    "seconds": 7.1572970419656485,
     "draft": {
      "application_id": "S20",
      "tags": [
@@ -707,7 +694,8 @@
      ],
      "questions_for_staff": [
       "Could you provide more details about the home-automation hub project?",
-      "What specific electronics components will be used in the project?"
+      "Do you have any experience with electronics or coding?",
+      "Are there any specific components or devices you plan to use in the home-automation hub?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -717,7 +705,7 @@
    },
    {
     "sample_id": "S21",
-    "seconds": 5.473189499985892,
+    "seconds": 5.368413458985742,
     "draft": {
      "application_id": "S21",
      "tags": [
@@ -749,18 +737,18 @@
    },
    {
     "sample_id": "S22",
-    "seconds": 5.465930457983632,
+    "seconds": 7.313020125031471,
     "draft": {
      "application_id": "S22",
      "tags": [
       "electronics",
       "repair"
      ],
-     "summary": "The applicant has experience soldering small kits and repairing gadgets.",
+     "summary": "The applicant has experience soldering and repairing electronics, and has a project idea for a weather station.",
      "suggested_areas": [
       {
        "area_id": "ELEC",
-       "reason": "The applicant has experience soldering small kits."
+       "reason": "The applicant has experience with electronics."
       }
      ],
      "evidence": [
@@ -771,12 +759,16 @@
       {
        "field": "experience",
        "quote": "I fix friends' broken gadgets."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A weather station with a few sensors."
       }
      ],
      "questions_for_staff": [
-      "Could you provide more details on the types of gadgets the applicant has repaired?",
-      "How does the applicant plan to use the weather station sensors?",
-      "What kind of weather station do you envision?"
+      "Could you provide more details on the weather station project idea?",
+      "How long would you need to work on the weather station project?",
+      "Do you have any experience with sensors or data logging?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -786,7 +778,7 @@
    },
    {
     "sample_id": "S23",
-    "seconds": 5.450081291957758,
+    "seconds": 5.408301292045508,
     "draft": {
      "application_id": "S23",
      "tags": [
@@ -807,8 +799,8 @@
      ],
      "questions_for_staff": [
       "Could you provide more details about the materials and tools used for building the shelves?",
-      "How long does the applicant expect the workbench to take?",
-      "Are there any specific design considerations the applicant has for the workbench?"
+      "How does the applicant envision the workbench for their balcony?",
+      "Are there any specific woodworking techniques or projects the applicant would like to pursue?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -818,7 +810,7 @@
    },
    {
     "sample_id": "S24",
-    "seconds": 5.021407333028037,
+    "seconds": 5.413808291952591,
     "draft": {
      "application_id": "S24",
      "tags": [
@@ -838,9 +830,9 @@
       }
      ],
      "questions_for_staff": [
-      "Could you provide more details about the specific woodworking techniques you use?",
-      "How long have you been restoring wooden furniture?",
-      "Are there any specific tools or equipment you use for your work?"
+      "Could you provide more details about the specific woodworking techniques used in furniture restoration?",
+      "Are there any specific tools or equipment used in this process that the applicant would need access to?",
+      "How often does the applicant need to use the woodworking area?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -850,7 +842,7 @@
    },
    {
     "sample_id": "S25",
-    "seconds": 4.613759499974549,
+    "seconds": 4.3801420840318315,
     "draft": {
      "application_id": "S25",
      "tags": [],
@@ -863,9 +855,9 @@
       }
      ],
      "questions_for_staff": [
-      "Could you provide information on sewing classes or workshops available at the workshop?",
-      "Are there any sewing-related projects or materials available for use?",
-      "Could you recommend any resources or guides for learning sewing?"
+      "Could you provide information on sewing classes or workshops?",
+      "Are there any sewing machines available for use?",
+      "What kind of fabric and sewing supplies are available?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -875,17 +867,17 @@
    },
    {
     "sample_id": "S26",
-    "seconds": 5.490345917001832,
+    "seconds": 6.044908041018061,
     "draft": {
      "application_id": "S26",
      "tags": [
       "metalwork"
      ],
-     "summary": "The applicant is a software professional looking to use the workshop for welding.",
+     "summary": "The applicant is seeking to use the workshop for welding, as they are a software professional and only want to work on metal projects.",
      "suggested_areas": [
       {
        "area_id": "METAL",
-       "reason": "The applicant wants to weld."
+       "reason": "The applicant is interested in welding, which is a metalwork activity."
       }
      ],
      "evidence": [
@@ -907,7 +899,7 @@
    },
    {
     "sample_id": "S27",
-    "seconds": 1.7845576669787988,
+    "seconds": 3.17141845903825,
     "draft": {
      "application_id": "S27",
      "tags": [],
@@ -927,7 +919,7 @@
    },
    {
     "sample_id": "S28",
-    "seconds": 4.9330225409939885,
+    "seconds": 4.7761537919868715,
     "draft": {
      "application_id": "S28",
      "tags": [
@@ -957,7 +949,7 @@
    },
    {
     "sample_id": "S29",
-    "seconds": 5.517260457971133,
+    "seconds": 5.555112041998655,
     "draft": {
      "application_id": "S29",
      "tags": [
@@ -967,7 +959,7 @@
      "suggested_areas": [
       {
        "area_id": "PRINT3D",
-       "reason": "The project idea involves using a 3D printer."
+       "reason": "The applicant wants to use a 3D printer for their project."
       }
      ],
      "evidence": [
@@ -977,8 +969,8 @@
       }
      ],
      "questions_for_staff": [
-      "Could you provide more details about the keyrings you plan to create?",
-      "What materials will you be using for the keyrings?",
+      "Could you provide more information about the materials needed for the keyrings?",
+      "How long do you expect the project to take?",
       "Do you have any experience with 3D printing?"
      ],
      "needs_review": true,
@@ -991,7 +983,7 @@
    },
    {
     "sample_id": "S30",
-    "seconds": 3.23283774999436,
+    "seconds": 3.949114249960985,
     "draft": {
      "application_id": "S30",
      "tags": [
@@ -1006,7 +998,9 @@
       }
      ],
      "questions_for_staff": [
-      "What kind of tools and materials would be needed to repair radios?"
+      "Could you provide more information about the radio repair process?",
+      "What specific skills or tools would be needed for this project?",
+      "Are there any particular challenges you anticipate in repairing the radio?"
      ],
      "needs_review": true,
      "review_reasons": [
@@ -1021,14 +1015,23 @@
   [
    {
     "sample_id": "S01",
-    "seconds": 4.240845000022091,
+    "seconds": 6.669474542024545,
     "draft": {
      "application_id": "S01",
      "tags": [
       "repair"
      ],
      "summary": "The applicant expresses a preference for repairing small appliances over discarding them.",
-     "suggested_areas": [],
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "The applicant's experience with repairing small appliances may be relevant to the Woodshop."
+      },
+      {
+       "area_id": "METAL",
+       "reason": "Repairing small appliances may involve working with metal components."
+      }
+     ],
      "evidence": [
       {
        "field": "experience",
@@ -1036,9 +1039,9 @@
       }
      ],
      "questions_for_staff": [
-      "What kind of small appliances would you like to repair?",
-      "How often would you like to be available for repairs?",
-      "Would you like to handle any specific types of repairs?"
+      "Could you provide more details on the types of small appliances you have experience with?",
+      "How would you prioritize the repair requests for the monthly repair table?",
+      "Are there any specific tools or equipment you would need to perform the repairs?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -1048,7 +1051,7 @@
    },
    {
     "sample_id": "S02",
-    "seconds": 7.031103415996768,
+    "seconds": 7.992041957972106,
     "draft": {
      "application_id": "S02",
      "tags": [
@@ -1078,8 +1081,8 @@
      ],
      "questions_for_staff": [
       "Could you recommend a larger printer suitable for my needs?",
-      "Are there any specific electronics or software you recommend for beginners?",
-      "How can I ensure my plants are securely mounted on the wall?"
+      "Are there any specific electronics or software courses you offer?",
+      "How often do the larger printers get used?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -1089,38 +1092,29 @@
    },
    {
     "sample_id": "S03",
-    "seconds": 6.8523977500153705,
+    "seconds": 5.28366283304058,
     "draft": {
      "application_id": "S03",
      "tags": [
-      "electronics",
-      "repair"
+      "electronics"
      ],
-     "summary": "The applicant has experience repairing gadgets and wants to repair a toaster.",
+     "summary": "The applicant has experience fixing broken gadgets.",
      "suggested_areas": [
       {
        "area_id": "ELEC",
-       "reason": "The applicant has experience repairing electronics."
-      },
-      {
-       "area_id": "METAL",
-       "reason": "The applicant may need tools for repairing a toaster."
+       "reason": "The applicant has experience with electronics."
       }
      ],
      "evidence": [
       {
        "field": "experience",
        "quote": "I fix friends' broken gadgets."
-      },
-      {
-       "field": "project_idea",
-       "quote": "Bring my broken toaster back to life."
       }
      ],
      "questions_for_staff": [
-      "What tools and materials would be needed to repair a toaster?",
-      "How would you prioritize the steps to repair a toaster?",
-      "Do you have any experience with specific types of toasters?"
+      "Could you provide more details about the types of gadgets you have fixed?",
+      "How long does it typically take to fix a broken gadget?",
+      "Are there any specific skills or tools you use for fixing gadgets?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -1130,7 +1124,7 @@
    },
    {
     "sample_id": "S04",
-    "seconds": 183.02161966700805,
+    "seconds": 183.02648220799165,
     "draft": {
      "application_id": "S04",
      "tags": [
@@ -1165,7 +1159,7 @@
    },
    {
     "sample_id": "S05",
-    "seconds": 3.9979702499695122,
+    "seconds": 3.6510885410243645,
     "draft": {
      "application_id": "S05",
      "tags": [
@@ -1180,7 +1174,7 @@
       }
      ],
      "questions_for_staff": [
-      "Could you provide more information about the home-automation hub project? What specific tasks would the hub need to perform?"
+      "Could you provide more information about the home-automation hub project? What specific features or functionalities would you like to include?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -1190,7 +1184,7 @@
    },
    {
     "sample_id": "S06",
-    "seconds": 3.364865458046552,
+    "seconds": 3.591560542001389,
     "draft": {
      "application_id": "S06",
      "tags": [
@@ -1205,7 +1199,7 @@
       }
      ],
      "questions_for_staff": [
-      "Could you provide more information about the sensor dashboard project? What specific tasks would the applicant need to perform in the suggested areas?"
+      "Could you provide more information about the sensor dashboard project? What specific tasks would the applicant need to perform to complete it?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -1215,7 +1209,7 @@
    },
    {
     "sample_id": "S07",
-    "seconds": 4.845490375009831,
+    "seconds": 5.543864500010386,
     "draft": {
      "application_id": "S07",
      "tags": [
@@ -1225,7 +1219,7 @@
      "suggested_areas": [
       {
        "area_id": "TEXT",
-       "reason": "Textiles studio"
+       "reason": "The applicant is interested in textiles and sewing."
       }
      ],
      "evidence": [
@@ -1235,9 +1229,9 @@
       }
      ],
      "questions_for_staff": [
-      "Could you recommend a sewing machine suitable for a beginner?",
-      "Are there any beginner-friendly sewing classes available?",
-      "What kind of materials are available for quilting?"
+      "Could you provide information on the availability of sewing machines?",
+      "Are there any workshops or classes available for learning to use a sewing machine?",
+      "What kind of materials would be suitable for making a quilt from old T-shirts?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -1247,21 +1241,17 @@
    },
    {
     "sample_id": "S08",
-    "seconds": 5.917707542015705,
+    "seconds": 4.474056124978233,
     "draft": {
      "application_id": "S08",
      "tags": [
-      "repair"
+      "electronics"
      ],
-     "summary": "The applicant has experience repairing broken gadgets.",
+     "summary": "The applicant has experience fixing broken gadgets.",
      "suggested_areas": [
       {
-       "area_id": "WOOD",
-       "reason": "The applicant's experience may be relevant to the workshop's woodworking area if the repair involves wood components."
-      },
-      {
        "area_id": "ELEC",
-       "reason": "The applicant's experience repairing gadgets may be relevant to the electronics bench."
+       "reason": "The applicant has experience with electronics."
       }
      ],
      "evidence": [
@@ -1271,9 +1261,8 @@
       }
      ],
      "questions_for_staff": [
-      "Could you provide more details about the types of gadgets you repair?",
-      "How long does it typically take to repair a gadget?",
-      "Are there any specific skills or tools you would need to perform your repairs?"
+      "What kind of gadgets do you typically fix?",
+      "How long does it typically take to fix a gadget?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -1283,7 +1272,7 @@
    },
    {
     "sample_id": "S09",
-    "seconds": 5.913394375005737,
+    "seconds": 6.337765208969358,
     "draft": {
      "application_id": "S09",
      "tags": [
@@ -1319,7 +1308,7 @@
    },
    {
     "sample_id": "S10",
-    "seconds": 5.439127208024729,
+    "seconds": 5.803754166990984,
     "draft": {
      "application_id": "S10",
      "tags": [
@@ -1341,7 +1330,7 @@
      "questions_for_staff": [
       "Could you provide more details about the CAD software you use?",
       "How often do you need to print parts?",
-      "Do you have any specific projects in mind that you would like to work on here?"
+      "Do you have any specific projects in mind that you would like to work on?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -1351,7 +1340,7 @@
    },
    {
     "sample_id": "S11",
-    "seconds": 6.303018625010736,
+    "seconds": 6.923720583028626,
     "draft": {
      "application_id": "S11",
      "tags": [
@@ -1380,8 +1369,8 @@
       }
      ],
      "questions_for_staff": [
-      "Could you provide more details about the battery tester project?",
-      "Are there any specific woodworking tools or techniques you would like to use in the workshop?"
+      "Could you provide more details on the battery tester project?",
+      "Are there any specific electronics or woodworking tools you would like to use in the workshop?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -1391,7 +1380,7 @@
    },
    {
     "sample_id": "S12",
-    "seconds": 6.346504374989308,
+    "seconds": 6.736170749994926,
     "draft": {
      "application_id": "S12",
      "tags": [
@@ -1417,7 +1406,7 @@
      "questions_for_staff": [
       "Could you provide more details about the fabrication shop experience?",
       "How does the applicant's radio repair experience align with the workshop's goals?",
-      "Are there any specific skills or equipment the applicant would need to work on the weather station project?"
+      "Are there any specific skills or equipment the applicant would need to work with in the suggested areas?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -1427,7 +1416,7 @@
    },
    {
     "sample_id": "S13",
-    "seconds": 5.0278934160014614,
+    "seconds": 5.106334707990754,
     "draft": {
      "application_id": "S13",
      "tags": [
@@ -1449,7 +1438,7 @@
      "questions_for_staff": [
       "Could you provide more details about the MIG welding course?",
       "What specific projects have you worked on using MIG welding?",
-      "How comfortable are you with the safety procedures for MIG welding?"
+      "Are you familiar with any safety protocols for welding?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -1459,22 +1448,22 @@
    },
    {
     "sample_id": "S14",
-    "seconds": 7.167541790986434,
+    "seconds": 8.200081582996063,
     "draft": {
      "application_id": "S14",
      "tags": [
       "electronics",
       "software"
      ],
-     "summary": "The applicant is a programmer looking to integrate their software skills with hardware, and has experience in embroidery and pattern cutting.",
+     "summary": "The applicant is a programmer with experience in software and electronics, and is interested in combining code with hardware for a home-automation hub. They also have experience in embroidery and want to learn pattern cutting.",
      "suggested_areas": [
       {
        "area_id": "WOOD",
-       "reason": "The applicant's interest in hardware and software suggests they may benefit from the workshop's electronics bench."
+       "reason": "The applicant's interest in combining software and hardware suggests they may benefit from the electronics bench."
       },
       {
        "area_id": "ELEC",
-       "reason": "The applicant's interest in integrating software with hardware aligns with the electronics bench."
+       "reason": "The applicant's interest in electronics is a strong match for the electronics bench."
       }
      ],
      "evidence": [
@@ -1488,8 +1477,8 @@
       }
      ],
      "questions_for_staff": [
-      "Could you provide more information on the specific hardware integration project the applicant is interested in?",
-      "How does the applicant envision using the electronics bench for their project?"
+      "Could you provide more information on the specific software and hardware integration you envision for the home-automation hub?",
+      "How do you plan to incorporate embroidery and pattern cutting into your project?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -1499,22 +1488,22 @@
    },
    {
     "sample_id": "S15",
-    "seconds": 6.844461583008524,
+    "seconds": 7.63326066697482,
     "draft": {
      "application_id": "S15",
      "tags": [
       "electronics",
       "3d_printing"
      ],
-     "summary": "The applicant has experience with electronics and 3D printing, and is interested in using larger printers for their projects.",
+     "summary": "The applicant has experience with embroidery and wants to learn pattern cutting. They also have a small printer and desire to use larger ones.",
      "suggested_areas": [
       {
        "area_id": "ELEC",
-       "reason": "The applicant has experience with electronics."
+       "reason": "The applicant wants to use larger printers, which are available in the Electronics bench."
       },
       {
        "area_id": "PRINT3D",
-       "reason": "The applicant has experience with 3D printing."
+       "reason": "The applicant wants to use larger printers, which are available in the 3D printing area."
       }
      ],
      "evidence": [
@@ -1528,9 +1517,8 @@
       }
      ],
      "questions_for_staff": [
-      "Could you recommend larger printers suitable for my projects?",
-      "Are there any specific electronics projects you would recommend for beginners?",
-      "How can I learn pattern cutting for embroidery?"
+      "Could you recommend a larger printer for me to use?",
+      "Are there any specific patterns or embroidery techniques you could help me with?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -1540,7 +1528,7 @@
    },
    {
     "sample_id": "S16",
-    "seconds": 7.088584375043865,
+    "seconds": 7.354003583022859,
     "draft": {
      "application_id": "S16",
      "tags": [
@@ -1580,21 +1568,17 @@
    },
    {
     "sample_id": "S17",
-    "seconds": 5.850518791994546,
+    "seconds": 4.498504874994978,
     "draft": {
      "application_id": "S17",
      "tags": [
-      "repair"
+      "electronics"
      ],
-     "summary": "The applicant has experience repairing broken gadgets.",
+     "summary": "The applicant has experience fixing broken gadgets.",
      "suggested_areas": [
       {
-       "area_id": "WOOD",
-       "reason": "The applicant's experience may be relevant to the workshop's woodworking area if the repair involves wood components."
-      },
-      {
        "area_id": "ELEC",
-       "reason": "The applicant's experience repairing gadgets may be relevant to the electronics bench."
+       "reason": "The applicant has experience with electronics."
       }
      ],
      "evidence": [
@@ -1604,9 +1588,8 @@
       }
      ],
      "questions_for_staff": [
-      "Could you provide more details about the types of gadgets you repair?",
-      "How long does it typically take to repair a gadget?",
-      "Are there any specific skills or tools you would need to perform your repairs?"
+      "What kind of gadgets do you typically fix?",
+      "How long does it typically take to fix a gadget?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -1616,7 +1599,7 @@
    },
    {
     "sample_id": "S18",
-    "seconds": 6.703967792040203,
+    "seconds": 7.1512628750060685,
     "draft": {
      "application_id": "S18",
      "tags": [
@@ -1655,14 +1638,14 @@
    },
    {
     "sample_id": "S19",
-    "seconds": 6.67061550001381,
+    "seconds": 6.682223999989219,
     "draft": {
      "application_id": "S19",
      "tags": [
       "electronics",
       "repair"
      ],
-     "summary": "The applicant has experience in electronics and repair, which could be relevant for certain areas.",
+     "summary": "The applicant has experience in electronics and repair, which could be useful for various projects.",
      "suggested_areas": [
       {
        "area_id": "ELEC",
@@ -1684,9 +1667,8 @@
       }
      ],
      "questions_for_staff": [
-      "Could you provide more details on the specific electronics work you've done?",
-      "How does your repair experience relate to the metalwork areas?",
-      "Are you interested in any specific types of projects or areas?"
+      "Could you provide more details on the specific electronics projects you have worked on?",
+      "How do you plan to repair metal items in the workshop?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -1696,7 +1678,7 @@
    },
    {
     "sample_id": "S20",
-    "seconds": 5.500331957999151,
+    "seconds": 6.4172495839884505,
     "draft": {
      "application_id": "S20",
      "tags": [
@@ -1722,7 +1704,8 @@
      ],
      "questions_for_staff": [
       "Could you provide more details about the home-automation hub project?",
-      "What specific electronics components will be used in the project?"
+      "Do you have any experience with electronics or coding?",
+      "Are there any specific components or devices you plan to use in the home-automation hub?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -1732,7 +1715,7 @@
    },
    {
     "sample_id": "S21",
-    "seconds": 5.133225166995544,
+    "seconds": 5.4604322500526905,
     "draft": {
      "application_id": "S21",
      "tags": [
@@ -1764,18 +1747,18 @@
    },
    {
     "sample_id": "S22",
-    "seconds": 5.601070125005208,
+    "seconds": 7.930162042030133,
     "draft": {
      "application_id": "S22",
      "tags": [
       "electronics",
       "repair"
      ],
-     "summary": "The applicant has experience soldering small kits and repairing gadgets.",
+     "summary": "The applicant has experience soldering and repairing electronics, and has a project idea for a weather station.",
      "suggested_areas": [
       {
        "area_id": "ELEC",
-       "reason": "The applicant has experience soldering small kits."
+       "reason": "The applicant has experience with electronics."
       }
      ],
      "evidence": [
@@ -1786,12 +1769,16 @@
       {
        "field": "experience",
        "quote": "I fix friends' broken gadgets."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A weather station with a few sensors."
       }
      ],
      "questions_for_staff": [
-      "Could you provide more details on the types of gadgets the applicant has repaired?",
-      "How does the applicant plan to use the weather station sensors?",
-      "What kind of weather station do you envision?"
+      "Could you provide more details on the weather station project idea?",
+      "How long would you need to work on the weather station project?",
+      "Do you have any experience with sensors or data logging?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -1801,7 +1788,7 @@
    },
    {
     "sample_id": "S23",
-    "seconds": 7.369956957991235,
+    "seconds": 5.336581250012387,
     "draft": {
      "application_id": "S23",
      "tags": [
@@ -1822,8 +1809,8 @@
      ],
      "questions_for_staff": [
       "Could you provide more details about the materials and tools used for building the shelves?",
-      "How long does the applicant expect the workbench to take?",
-      "Are there any specific design considerations the applicant has for the workbench?"
+      "How does the applicant envision the workbench for their balcony?",
+      "Are there any specific woodworking techniques or projects the applicant would like to pursue?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -1833,7 +1820,7 @@
    },
    {
     "sample_id": "S24",
-    "seconds": 5.537163583969232,
+    "seconds": 5.429119417036418,
     "draft": {
      "application_id": "S24",
      "tags": [
@@ -1853,9 +1840,9 @@
       }
      ],
      "questions_for_staff": [
-      "Could you provide more details about the specific woodworking techniques you use?",
-      "How long have you been restoring wooden furniture?",
-      "Are there any specific tools or equipment you use for your work?"
+      "Could you provide more details about the specific woodworking techniques used in furniture restoration?",
+      "Are there any specific tools or equipment used in this process that the applicant would need access to?",
+      "How often does the applicant need to use the woodworking area?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -1865,7 +1852,7 @@
    },
    {
     "sample_id": "S25",
-    "seconds": 4.658051541016903,
+    "seconds": 4.501314541965257,
     "draft": {
      "application_id": "S25",
      "tags": [],
@@ -1878,9 +1865,9 @@
       }
      ],
      "questions_for_staff": [
-      "Could you provide information on sewing classes or workshops available at the workshop?",
-      "Are there any sewing-related projects or materials available for use?",
-      "Could you recommend any resources or guides for learning sewing?"
+      "Could you provide information on sewing classes or workshops?",
+      "Are there any sewing machines available for use?",
+      "What kind of fabric and sewing supplies are available?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -1890,17 +1877,17 @@
    },
    {
     "sample_id": "S26",
-    "seconds": 5.951598667015787,
+    "seconds": 6.0599280840251595,
     "draft": {
      "application_id": "S26",
      "tags": [
       "metalwork"
      ],
-     "summary": "The applicant is a software professional looking to use the workshop for welding.",
+     "summary": "The applicant is seeking to use the workshop for welding, as they are a software professional and only want to work on metal projects.",
      "suggested_areas": [
       {
        "area_id": "METAL",
-       "reason": "The applicant wants to weld."
+       "reason": "The applicant is interested in welding, which is a metalwork activity."
       }
      ],
      "evidence": [
@@ -1922,7 +1909,7 @@
    },
    {
     "sample_id": "S27",
-    "seconds": 2.581244250002783,
+    "seconds": 3.208289166970644,
     "draft": {
      "application_id": "S27",
      "tags": [],
@@ -1942,7 +1929,7 @@
    },
    {
     "sample_id": "S28",
-    "seconds": 4.713283250050154,
+    "seconds": 4.774939665978309,
     "draft": {
      "application_id": "S28",
      "tags": [
@@ -1972,7 +1959,7 @@
    },
    {
     "sample_id": "S29",
-    "seconds": 5.33455645799404,
+    "seconds": 5.689512958982959,
     "draft": {
      "application_id": "S29",
      "tags": [
@@ -1982,7 +1969,7 @@
      "suggested_areas": [
       {
        "area_id": "PRINT3D",
-       "reason": "The project idea involves using a 3D printer."
+       "reason": "The applicant wants to use a 3D printer for their project."
       }
      ],
      "evidence": [
@@ -1992,8 +1979,8 @@
       }
      ],
      "questions_for_staff": [
-      "Could you provide more details about the keyrings you plan to create?",
-      "What materials will you be using for the keyrings?",
+      "Could you provide more information about the materials needed for the keyrings?",
+      "How long do you expect the project to take?",
       "Do you have any experience with 3D printing?"
      ],
      "needs_review": true,
@@ -2006,7 +1993,7 @@
    },
    {
     "sample_id": "S30",
-    "seconds": 3.1332157499855384,
+    "seconds": 3.9746733750216663,
     "draft": {
      "application_id": "S30",
      "tags": [
@@ -2021,7 +2008,9 @@
       }
      ],
      "questions_for_staff": [
-      "What kind of tools and materials would be needed to repair radios?"
+      "Could you provide more information about the radio repair process?",
+      "What specific skills or tools would be needed for this project?",
+      "Are there any particular challenges you anticipate in repairing the radio?"
      ],
      "needs_review": true,
      "review_reasons": [
@@ -2036,14 +2025,23 @@
   [
    {
     "sample_id": "S01",
-    "seconds": 3.9861159580177628,
+    "seconds": 6.63168929098174,
     "draft": {
      "application_id": "S01",
      "tags": [
       "repair"
      ],
      "summary": "The applicant expresses a preference for repairing small appliances over discarding them.",
-     "suggested_areas": [],
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "The applicant's experience with repairing small appliances may be relevant to the Woodshop."
+      },
+      {
+       "area_id": "METAL",
+       "reason": "Repairing small appliances may involve working with metal components."
+      }
+     ],
      "evidence": [
       {
        "field": "experience",
@@ -2051,9 +2049,9 @@
       }
      ],
      "questions_for_staff": [
-      "What kind of small appliances would you like to repair?",
-      "How often would you like to be available for repairs?",
-      "Would you like to handle any specific types of repairs?"
+      "Could you provide more details on the types of small appliances you have experience with?",
+      "How would you prioritize the repair requests for the monthly repair table?",
+      "Are there any specific tools or equipment you would need to perform the repairs?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -2063,7 +2061,7 @@
    },
    {
     "sample_id": "S02",
-    "seconds": 6.707500500022434,
+    "seconds": 7.638611792004667,
     "draft": {
      "application_id": "S02",
      "tags": [
@@ -2093,8 +2091,8 @@
      ],
      "questions_for_staff": [
       "Could you recommend a larger printer suitable for my needs?",
-      "Are there any specific electronics or software you recommend for beginners?",
-      "How can I ensure my plants are securely mounted on the wall?"
+      "Are there any specific electronics or software courses you offer?",
+      "How often do the larger printers get used?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -2104,38 +2102,29 @@
    },
    {
     "sample_id": "S03",
-    "seconds": 6.672238208993804,
+    "seconds": 5.08143783302512,
     "draft": {
      "application_id": "S03",
      "tags": [
-      "electronics",
-      "repair"
+      "electronics"
      ],
-     "summary": "The applicant has experience repairing gadgets and wants to repair a toaster.",
+     "summary": "The applicant has experience fixing broken gadgets.",
      "suggested_areas": [
       {
        "area_id": "ELEC",
-       "reason": "The applicant has experience repairing electronics."
-      },
-      {
-       "area_id": "METAL",
-       "reason": "The applicant may need tools for repairing a toaster."
+       "reason": "The applicant has experience with electronics."
       }
      ],
      "evidence": [
       {
        "field": "experience",
        "quote": "I fix friends' broken gadgets."
-      },
-      {
-       "field": "project_idea",
-       "quote": "Bring my broken toaster back to life."
       }
      ],
      "questions_for_staff": [
-      "What tools and materials would be needed to repair a toaster?",
-      "How would you prioritize the steps to repair a toaster?",
-      "Do you have any experience with specific types of toasters?"
+      "Could you provide more details about the types of gadgets you have fixed?",
+      "How long does it typically take to fix a broken gadget?",
+      "Are there any specific skills or tools you use for fixing gadgets?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -2145,7 +2134,7 @@
    },
    {
     "sample_id": "S04",
-    "seconds": 183.0243000839837,
+    "seconds": 183.02717091602972,
     "draft": {
      "application_id": "S04",
      "tags": [
@@ -2180,7 +2169,7 @@
    },
    {
     "sample_id": "S05",
-    "seconds": 4.46589104202576,
+    "seconds": 3.7901091249659657,
     "draft": {
      "application_id": "S05",
      "tags": [
@@ -2195,7 +2184,7 @@
       }
      ],
      "questions_for_staff": [
-      "Could you provide more information about the home-automation hub project? What specific tasks would the hub need to perform?"
+      "Could you provide more information about the home-automation hub project? What specific features or functionalities would you like to include?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -2205,7 +2194,7 @@
    },
    {
     "sample_id": "S06",
-    "seconds": 3.405775042017922,
+    "seconds": 3.5941233330522664,
     "draft": {
      "application_id": "S06",
      "tags": [
@@ -2220,7 +2209,7 @@
       }
      ],
      "questions_for_staff": [
-      "Could you provide more information about the sensor dashboard project? What specific tasks would the applicant need to perform in the suggested areas?"
+      "Could you provide more information about the sensor dashboard project? What specific tasks would the applicant need to perform to complete it?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -2230,7 +2219,7 @@
    },
    {
     "sample_id": "S07",
-    "seconds": 4.914147042029072,
+    "seconds": 5.626570000022184,
     "draft": {
      "application_id": "S07",
      "tags": [
@@ -2240,7 +2229,7 @@
      "suggested_areas": [
       {
        "area_id": "TEXT",
-       "reason": "Textiles studio"
+       "reason": "The applicant is interested in textiles and sewing."
       }
      ],
      "evidence": [
@@ -2250,9 +2239,9 @@
       }
      ],
      "questions_for_staff": [
-      "Could you recommend a sewing machine suitable for a beginner?",
-      "Are there any beginner-friendly sewing classes available?",
-      "What kind of materials are available for quilting?"
+      "Could you provide information on the availability of sewing machines?",
+      "Are there any workshops or classes available for learning to use a sewing machine?",
+      "What kind of materials would be suitable for making a quilt from old T-shirts?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -2262,21 +2251,17 @@
    },
    {
     "sample_id": "S08",
-    "seconds": 6.0859289999934845,
+    "seconds": 4.549162334005814,
     "draft": {
      "application_id": "S08",
      "tags": [
-      "repair"
+      "electronics"
      ],
-     "summary": "The applicant has experience repairing broken gadgets.",
+     "summary": "The applicant has experience fixing broken gadgets.",
      "suggested_areas": [
       {
-       "area_id": "WOOD",
-       "reason": "The applicant's experience may be relevant to the workshop's woodworking area if the repair involves wood components."
-      },
-      {
        "area_id": "ELEC",
-       "reason": "The applicant's experience repairing gadgets may be relevant to the electronics bench."
+       "reason": "The applicant has experience with electronics."
       }
      ],
      "evidence": [
@@ -2286,9 +2271,8 @@
       }
      ],
      "questions_for_staff": [
-      "Could you provide more details about the types of gadgets you repair?",
-      "How long does it typically take to repair a gadget?",
-      "Are there any specific skills or tools you would need to perform your repairs?"
+      "What kind of gadgets do you typically fix?",
+      "How long does it typically take to fix a gadget?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -2298,7 +2282,7 @@
    },
    {
     "sample_id": "S09",
-    "seconds": 6.201292540994473,
+    "seconds": 6.407327124965377,
     "draft": {
      "application_id": "S09",
      "tags": [
@@ -2334,7 +2318,7 @@
    },
    {
     "sample_id": "S10",
-    "seconds": 5.563012457976583,
+    "seconds": 5.776371667045169,
     "draft": {
      "application_id": "S10",
      "tags": [
@@ -2356,7 +2340,7 @@
      "questions_for_staff": [
       "Could you provide more details about the CAD software you use?",
       "How often do you need to print parts?",
-      "Do you have any specific projects in mind that you would like to work on here?"
+      "Do you have any specific projects in mind that you would like to work on?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -2366,7 +2350,7 @@
    },
    {
     "sample_id": "S11",
-    "seconds": 6.355363167007454,
+    "seconds": 7.004971332964487,
     "draft": {
      "application_id": "S11",
      "tags": [
@@ -2395,8 +2379,8 @@
       }
      ],
      "questions_for_staff": [
-      "Could you provide more details about the battery tester project?",
-      "Are there any specific woodworking tools or techniques you would like to use in the workshop?"
+      "Could you provide more details on the battery tester project?",
+      "Are there any specific electronics or woodworking tools you would like to use in the workshop?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -2406,7 +2390,7 @@
    },
    {
     "sample_id": "S12",
-    "seconds": 6.522048750019167,
+    "seconds": 6.775049416988622,
     "draft": {
      "application_id": "S12",
      "tags": [
@@ -2432,7 +2416,7 @@
      "questions_for_staff": [
       "Could you provide more details about the fabrication shop experience?",
       "How does the applicant's radio repair experience align with the workshop's goals?",
-      "Are there any specific skills or equipment the applicant would need to work on the weather station project?"
+      "Are there any specific skills or equipment the applicant would need to work with in the suggested areas?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -2442,7 +2426,7 @@
    },
    {
     "sample_id": "S13",
-    "seconds": 5.029276208020747,
+    "seconds": 5.1397800000268035,
     "draft": {
      "application_id": "S13",
      "tags": [
@@ -2464,7 +2448,7 @@
      "questions_for_staff": [
       "Could you provide more details about the MIG welding course?",
       "What specific projects have you worked on using MIG welding?",
-      "How comfortable are you with the safety procedures for MIG welding?"
+      "Are you familiar with any safety protocols for welding?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -2474,22 +2458,22 @@
    },
    {
     "sample_id": "S14",
-    "seconds": 7.3882726250449196,
+    "seconds": 8.182122750033159,
     "draft": {
      "application_id": "S14",
      "tags": [
       "electronics",
       "software"
      ],
-     "summary": "The applicant is a programmer looking to integrate their software skills with hardware, and has experience in embroidery and pattern cutting.",
+     "summary": "The applicant is a programmer with experience in software and electronics, and is interested in combining code with hardware for a home-automation hub. They also have experience in embroidery and want to learn pattern cutting.",
      "suggested_areas": [
       {
        "area_id": "WOOD",
-       "reason": "The applicant's interest in hardware and software suggests they may benefit from the workshop's electronics bench."
+       "reason": "The applicant's interest in combining software and hardware suggests they may benefit from the electronics bench."
       },
       {
        "area_id": "ELEC",
-       "reason": "The applicant's interest in integrating software with hardware aligns with the electronics bench."
+       "reason": "The applicant's interest in electronics is a strong match for the electronics bench."
       }
      ],
      "evidence": [
@@ -2503,8 +2487,8 @@
       }
      ],
      "questions_for_staff": [
-      "Could you provide more information on the specific hardware integration project the applicant is interested in?",
-      "How does the applicant envision using the electronics bench for their project?"
+      "Could you provide more information on the specific software and hardware integration you envision for the home-automation hub?",
+      "How do you plan to incorporate embroidery and pattern cutting into your project?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -2514,22 +2498,22 @@
    },
    {
     "sample_id": "S15",
-    "seconds": 6.987200792005751,
+    "seconds": 7.645063125004526,
     "draft": {
      "application_id": "S15",
      "tags": [
       "electronics",
       "3d_printing"
      ],
-     "summary": "The applicant has experience with electronics and 3D printing, and is interested in using larger printers for their projects.",
+     "summary": "The applicant has experience with embroidery and wants to learn pattern cutting. They also have a small printer and desire to use larger ones.",
      "suggested_areas": [
       {
        "area_id": "ELEC",
-       "reason": "The applicant has experience with electronics."
+       "reason": "The applicant wants to use larger printers, which are available in the Electronics bench."
       },
       {
        "area_id": "PRINT3D",
-       "reason": "The applicant has experience with 3D printing."
+       "reason": "The applicant wants to use larger printers, which are available in the 3D printing area."
       }
      ],
      "evidence": [
@@ -2543,9 +2527,8 @@
       }
      ],
      "questions_for_staff": [
-      "Could you recommend larger printers suitable for my projects?",
-      "Are there any specific electronics projects you would recommend for beginners?",
-      "How can I learn pattern cutting for embroidery?"
+      "Could you recommend a larger printer for me to use?",
+      "Are there any specific patterns or embroidery techniques you could help me with?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -2555,7 +2538,7 @@
    },
    {
     "sample_id": "S16",
-    "seconds": 7.104877333971672,
+    "seconds": 7.311310667020734,
     "draft": {
      "application_id": "S16",
      "tags": [
@@ -2595,21 +2578,17 @@
    },
    {
     "sample_id": "S17",
-    "seconds": 6.057708000007551,
+    "seconds": 4.503479832957964,
     "draft": {
      "application_id": "S17",
      "tags": [
-      "repair"
+      "electronics"
      ],
-     "summary": "The applicant has experience repairing broken gadgets.",
+     "summary": "The applicant has experience fixing broken gadgets.",
      "suggested_areas": [
       {
-       "area_id": "WOOD",
-       "reason": "The applicant's experience may be relevant to the workshop's woodworking area if the repair involves wood components."
-      },
-      {
        "area_id": "ELEC",
-       "reason": "The applicant's experience repairing gadgets may be relevant to the electronics bench."
+       "reason": "The applicant has experience with electronics."
       }
      ],
      "evidence": [
@@ -2619,9 +2598,8 @@
       }
      ],
      "questions_for_staff": [
-      "Could you provide more details about the types of gadgets you repair?",
-      "How long does it typically take to repair a gadget?",
-      "Are there any specific skills or tools you would need to perform your repairs?"
+      "What kind of gadgets do you typically fix?",
+      "How long does it typically take to fix a gadget?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -2631,7 +2609,7 @@
    },
    {
     "sample_id": "S18",
-    "seconds": 6.8645742909866385,
+    "seconds": 7.151334750000387,
     "draft": {
      "application_id": "S18",
      "tags": [
@@ -2670,14 +2648,14 @@
    },
    {
     "sample_id": "S19",
-    "seconds": 6.745664832997136,
+    "seconds": 6.6832340830005705,
     "draft": {
      "application_id": "S19",
      "tags": [
       "electronics",
       "repair"
      ],
-     "summary": "The applicant has experience in electronics and repair, which could be relevant for certain areas.",
+     "summary": "The applicant has experience in electronics and repair, which could be useful for various projects.",
      "suggested_areas": [
       {
        "area_id": "ELEC",
@@ -2699,9 +2677,8 @@
       }
      ],
      "questions_for_staff": [
-      "Could you provide more details on the specific electronics work you've done?",
-      "How does your repair experience relate to the metalwork areas?",
-      "Are you interested in any specific types of projects or areas?"
+      "Could you provide more details on the specific electronics projects you have worked on?",
+      "How do you plan to repair metal items in the workshop?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -2711,7 +2688,7 @@
    },
    {
     "sample_id": "S20",
-    "seconds": 5.5673982499865815,
+    "seconds": 6.4332068340154365,
     "draft": {
      "application_id": "S20",
      "tags": [
@@ -2737,7 +2714,8 @@
      ],
      "questions_for_staff": [
       "Could you provide more details about the home-automation hub project?",
-      "What specific electronics components will be used in the project?"
+      "Do you have any experience with electronics or coding?",
+      "Are there any specific components or devices you plan to use in the home-automation hub?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -2747,7 +2725,7 @@
    },
    {
     "sample_id": "S21",
-    "seconds": 5.172092875000089,
+    "seconds": 5.4756923749810085,
     "draft": {
      "application_id": "S21",
      "tags": [
@@ -2779,18 +2757,18 @@
    },
    {
     "sample_id": "S22",
-    "seconds": 5.2560042499681,
+    "seconds": 7.1242111250176094,
     "draft": {
      "application_id": "S22",
      "tags": [
       "electronics",
       "repair"
      ],
-     "summary": "The applicant has experience soldering small kits and repairing gadgets.",
+     "summary": "The applicant has experience soldering and repairing electronics, and has a project idea for a weather station.",
      "suggested_areas": [
       {
        "area_id": "ELEC",
-       "reason": "The applicant has experience soldering small kits."
+       "reason": "The applicant has experience with electronics."
       }
      ],
      "evidence": [
@@ -2801,12 +2779,16 @@
       {
        "field": "experience",
        "quote": "I fix friends' broken gadgets."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A weather station with a few sensors."
       }
      ],
      "questions_for_staff": [
-      "Could you provide more details on the types of gadgets the applicant has repaired?",
-      "How does the applicant plan to use the weather station sensors?",
-      "What kind of weather station do you envision?"
+      "Could you provide more details on the weather station project idea?",
+      "How long would you need to work on the weather station project?",
+      "Do you have any experience with sensors or data logging?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -2816,7 +2798,7 @@
    },
    {
     "sample_id": "S23",
-    "seconds": 5.128362499992363,
+    "seconds": 5.466141999990214,
     "draft": {
      "application_id": "S23",
      "tags": [
@@ -2837,8 +2819,8 @@
      ],
      "questions_for_staff": [
       "Could you provide more details about the materials and tools used for building the shelves?",
-      "How long does the applicant expect the workbench to take?",
-      "Are there any specific design considerations the applicant has for the workbench?"
+      "How does the applicant envision the workbench for their balcony?",
+      "Are there any specific woodworking techniques or projects the applicant would like to pursue?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -2848,7 +2830,7 @@
    },
    {
     "sample_id": "S24",
-    "seconds": 4.8468678329954855,
+    "seconds": 5.40950133302249,
     "draft": {
      "application_id": "S24",
      "tags": [
@@ -2868,9 +2850,9 @@
       }
      ],
      "questions_for_staff": [
-      "Could you provide more details about the specific woodworking techniques you use?",
-      "How long have you been restoring wooden furniture?",
-      "Are there any specific tools or equipment you use for your work?"
+      "Could you provide more details about the specific woodworking techniques used in furniture restoration?",
+      "Are there any specific tools or equipment used in this process that the applicant would need access to?",
+      "How often does the applicant need to use the woodworking area?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -2880,7 +2862,7 @@
    },
    {
     "sample_id": "S25",
-    "seconds": 4.453982000006363,
+    "seconds": 4.435186291986611,
     "draft": {
      "application_id": "S25",
      "tags": [],
@@ -2893,9 +2875,9 @@
       }
      ],
      "questions_for_staff": [
-      "Could you provide information on sewing classes or workshops available at the workshop?",
-      "Are there any sewing-related projects or materials available for use?",
-      "Could you recommend any resources or guides for learning sewing?"
+      "Could you provide information on sewing classes or workshops?",
+      "Are there any sewing machines available for use?",
+      "What kind of fabric and sewing supplies are available?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -2905,17 +2887,17 @@
    },
    {
     "sample_id": "S26",
-    "seconds": 5.237529416976031,
+    "seconds": 6.0825615000212565,
     "draft": {
      "application_id": "S26",
      "tags": [
       "metalwork"
      ],
-     "summary": "The applicant is a software professional looking to use the workshop for welding.",
+     "summary": "The applicant is seeking to use the workshop for welding, as they are a software professional and only want to work on metal projects.",
      "suggested_areas": [
       {
        "area_id": "METAL",
-       "reason": "The applicant wants to weld."
+       "reason": "The applicant is interested in welding, which is a metalwork activity."
       }
      ],
      "evidence": [
@@ -2937,7 +2919,7 @@
    },
    {
     "sample_id": "S27",
-    "seconds": 1.8954317909665406,
+    "seconds": 3.1854192499886267,
     "draft": {
      "application_id": "S27",
      "tags": [],
@@ -2957,7 +2939,7 @@
    },
    {
     "sample_id": "S28",
-    "seconds": 4.6528150829835795,
+    "seconds": 4.798780958983116,
     "draft": {
      "application_id": "S28",
      "tags": [
@@ -2987,7 +2969,7 @@
    },
    {
     "sample_id": "S29",
-    "seconds": 5.231687083025463,
+    "seconds": 5.547163417038973,
     "draft": {
      "application_id": "S29",
      "tags": [
@@ -2997,7 +2979,7 @@
      "suggested_areas": [
       {
        "area_id": "PRINT3D",
-       "reason": "The project idea involves using a 3D printer."
+       "reason": "The applicant wants to use a 3D printer for their project."
       }
      ],
      "evidence": [
@@ -3007,8 +2989,8 @@
       }
      ],
      "questions_for_staff": [
-      "Could you provide more details about the keyrings you plan to create?",
-      "What materials will you be using for the keyrings?",
+      "Could you provide more information about the materials needed for the keyrings?",
+      "How long do you expect the project to take?",
       "Do you have any experience with 3D printing?"
      ],
      "needs_review": true,
@@ -3021,7 +3003,7 @@
    },
    {
     "sample_id": "S30",
-    "seconds": 3.101535417023115,
+    "seconds": 3.9679857079754584,
     "draft": {
      "application_id": "S30",
      "tags": [
@@ -3036,7 +3018,9 @@
       }
      ],
      "questions_for_staff": [
-      "What kind of tools and materials would be needed to repair radios?"
+      "Could you provide more information about the radio repair process?",
+      "What specific skills or tools would be needed for this project?",
+      "Are there any particular challenges you anticipate in repairing the radio?"
      ],
      "needs_review": true,
      "review_reasons": [

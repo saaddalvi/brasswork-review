@@ -211,32 +211,40 @@ Results are kept by `LLM_MODEL`, so give each model, and each quantisation of it
 
 ## Models used
 
-Three local models and one hosted model were run on the labelled sample with the same code and
-prompt. The figures below are from `output/eval.md`, which `python3 -m brasswork.evaluate`
-wrote. They come from 3 runs of the 30 samples each.
+Three local models and one hosted model were run on the labelled sample with the same code. The
+figures below are from `output/eval.md`, which `python3 -m brasswork.evaluate` wrote, and come
+from 3 runs of the 30 samples each. The offline drafter is included for comparison.
 
-| | Qwen2.5-3B (local) | SmolLM3-3B (local) | Llama-3.2-3B (local) | Gemini 3.5 Flash-Lite (hosted) |
-| --- | --- | --- | --- | --- |
-| Tag exact match | 67% (60 of 90) | 67% (60 of 90) | 53% (48 of 90) | 79% (71 of 90) |
-| Needs review agreement | 100% (90 of 90) | 97% (87 of 90) | 20% (18 of 90) | 98% (88 of 90) |
-| Needs review missed | 0 of 12 | 0 of 12 | 0 of 12 | 0 of 12 |
-| Offline fallback drafts | 0 | 3 | 0 | 2 |
-| Samples whose tags changed between runs | 0 of 30 | 0 of 29 | 0 of 30 | 3 of 29 |
-| Seconds per draft, median | 6.33 | 5.50 | 4.92 | 2.22 |
+| | Offline drafter | Qwen2.5-3B (local) | SmolLM3-3B (local) | Llama-3.2-3B (local) | Gemini 3.5 Flash-Lite (hosted) |
+| --- | --- | --- | --- | --- | --- |
+| Tag exact match | 93% (84 of 90) | 63% (57 of 90) | 60% (54 of 90) | 53% (48 of 90) | 79% (71 of 90) |
+| Needs review agreement | 100% (90 of 90) | 100% (90 of 90) | 97% (87 of 90) | 30% (27 of 90) | 98% (88 of 90) |
+| Needs review missed | 0 of 12 | 0 of 12 | 0 of 12 | 0 of 12 | 0 of 12 |
+| Offline fallback drafts | – | 0 | 3 | 0 | 2 |
+| Samples whose tags changed between runs | 0 of 30 | 0 of 30 | 0 of 29 | 0 of 30 | 3 of 29 |
+| Seconds per draft, median | under 0.01 | 4.26 | 5.63 | 5.10 | 2.22 |
 
-- **Qwen2.5-3B** is the local model to use. It ties SmolLM3 on tags, agrees with every needs
-  review mark, and never needed a fallback. Its most common mistake is adding `electronics`.
+- **The offline drafter** scores highest, but its word lists were written with this sample in
+  view, and the sample's wording is short and repetitive. It is likely to do worse on other
+  applications, more so than a model.
+- **Qwen2.5-3B** is the local model to use. It agrees with every needs review mark and never
+  needed a fallback. It misses a tag more often than it adds a wrong one; the one it adds most
+  is `software`.
 - **SmolLM3-3B** gets stuck on one sample in every run, repeating a tag until the request times
   out after 60 seconds, three times over, so that sample takes about 3 minutes and falls back.
   The table's times leave fallbacks out.
 - **Llama-3.2-3B** rarely copies its quotes word for word. The guard drops each such quote and
-  marks the draft for review, so 72 of 78 drafts that need no review were marked.
-- **Gemini 3.5 Flash-Lite** tags best, but adds `repair` too often. Its fallbacks came from
-  Gemini being busy (HTTP 503) and one reply that could not be read.
+  marks the draft for review, so 63 of 78 drafts that need no review were marked.
+- **Gemini 3.5 Flash-Lite** tags best of the models, but adds `repair` too often. Its fallbacks
+  came from Gemini being busy (HTTP 503) and one reply that could not be read. Its figures are
+  from the prompt before its last rewording, and it is to be evaluated again.
 
 The prompt was improved using what went wrong on this sample, so every model's score on it is
 likely to be higher than on other applications. Its wording was also checked on twelve
-separately invented cases. No sentence of the sample is in the prompt.
+separately invented cases, and phrases that echoed particular samples were reworded. No sentence
+of the sample is in the prompt.
+
+Which run's output is committed in `output/` is still to be decided.
 
 ### The local model
 
@@ -248,7 +256,7 @@ separately invented cases. No sentence of the sample is in the prompt.
 | Runtime | llama.cpp `llama-server` version 1.0.0 (build 12359, commit `b1b770d90`), installed with Homebrew |
 | Settings | Temperature 0 and a JSON reply format, sent by the pipeline. Everything else is llama-server's default |
 | Hardware | MacBook Air, Apple M5 (10-core CPU: 4 Super and 6 Efficiency cores; 8-core GPU, which llama.cpp uses through Metal), 16 GB memory, macOS 27.0 |
-| Time per draft | Median 6.33 seconds, mean 6.20, slowest 11.93, over 90 drafts |
+| Time per draft | Median 4.26 seconds, mean 4.32, slowest 6.91, over 90 drafts |
 
 To run it:
 
@@ -271,7 +279,8 @@ python3 -m brasswork --input data --output output
 Google Gemini, free tier, through its OpenAI-compatible endpoint:
 `LLM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/`,
 `LLM_MODEL=gemini-3.5-flash-lite`, and a key from Google AI Studio in `LLM_API_KEY`. In December
-2026 the free tier allowed this model 15 requests a minute and 500 a day, and the pipeline makes about one per current
+2026, the account's limits page in Google AI Studio showed 15 requests a minute and 500
+a day for this model on the free tier, and the pipeline makes about one per current
 application. The code waits and asks again when the limit is reached.
 
 ## Tests and type check

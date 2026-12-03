@@ -1,12 +1,12 @@
 {
  "model": "Llama-3.2-3B-Instruct-Q4_K_M",
- "run_at": "2026-12-03T15:42:11+00:00",
+ "run_at": "2026-12-03T16:29:47+00:00",
  "sample_fingerprint": "7046441003546342e54cd489aca59542ab29eea8b09535b8c3e257bda02966fe",
  "runs": [
   [
    {
     "sample_id": "S01",
-    "seconds": 3.1820853340323083,
+    "seconds": 4.204747500014491,
     "draft": {
      "application_id": "S01",
      "tags": [
@@ -33,7 +33,7 @@
    },
    {
     "sample_id": "S02",
-    "seconds": 5.313344833033625,
+    "seconds": 5.551702124997973,
     "draft": {
      "application_id": "S02",
      "tags": [
@@ -53,9 +53,9 @@
       }
      ],
      "questions_for_staff": [
-      "What kind of brackets are they planning to make?",
-      "How do they plan to use the bigger printers?",
-      "What is the material they plan to use for the brackets?"
+      "What kind of bigger printers do they want to use?",
+      "What kind of brackets do they want to make?",
+      "Can they use the bigger printers in the workshop?"
      ],
      "needs_review": true,
      "review_reasons": [
@@ -67,13 +67,13 @@
    },
    {
     "sample_id": "S03",
-    "seconds": 3.4459342500194907,
+    "seconds": 4.9969883330049925,
     "draft": {
      "application_id": "S03",
      "tags": [
       "repair"
      ],
-     "summary": "Applicant fixes friends' broken gadgets and wants to bring a broken toaster back to life.",
+     "summary": "Applicant has experience fixing gadgets and wants to bring a broken toaster back to life.",
      "suggested_areas": [],
      "evidence": [
       {
@@ -86,9 +86,9 @@
       }
      ],
      "questions_for_staff": [
-      "What kind of gadgets does the applicant fix?",
-      "How does the applicant plan to bring the toaster back to life?",
-      "What kind of materials or tools will the applicant need for the project?"
+      "What kind of gadgets have they fixed?",
+      "How do they plan to bring the toaster back to life?",
+      "What kind of tools do they have access to?"
      ],
      "needs_review": true,
      "review_reasons": [
@@ -100,40 +100,34 @@
    },
    {
     "sample_id": "S04",
-    "seconds": 4.107994832971599,
+    "seconds": 3.744066583982203,
     "draft": {
      "application_id": "S04",
      "tags": [
       "electronics"
      ],
-     "summary": "The applicant has experience with soldering and Arduino boards, and wants to make an LED lamp that reacts to music.",
+     "summary": "The applicant has experience with soldering and Arduino boards, and wants to fix broken gadgets.",
      "suggested_areas": [],
      "evidence": [
       {
        "field": "experience",
-       "quote": "solder small kits and play with Arduino boards."
-      },
-      {
-       "field": "project_idea",
-       "quote": "An LED lamp that reacts to music."
+       "quote": "solder small kits and play with Arduino boards"
       }
      ],
      "questions_for_staff": [
-      "What kind of components will they use for the LED lamp?",
-      "How do they plan to make the lamp react to music?",
-      "What is the expected outcome of the project?"
+      "What kind of projects can they work on in the electronics bench?",
+      "How do they plan to implement their music-reactive LED lamp?",
+      "Can they show examples of their soldering and Arduino work?"
      ],
-     "needs_review": true,
-     "review_reasons": [
-      "A quote from the model is not word for word in the field it named, so it was dropped."
-     ],
+     "needs_review": false,
+     "review_reasons": [],
      "drafted_by": "llm",
      "model": "Llama-3.2-3B-Instruct-Q4_K_M"
     }
    },
    {
     "sample_id": "S05",
-    "seconds": 3.9109292090288363,
+    "seconds": 4.888650792010594,
     "draft": {
      "application_id": "S05",
      "tags": [
@@ -166,13 +160,13 @@
    },
    {
     "sample_id": "S06",
-    "seconds": 4.0870144159998745,
+    "seconds": 4.645931458042469,
     "draft": {
      "application_id": "S06",
      "tags": [
       "software"
      ],
-     "summary": "Applicant writes Python scripts at work and plans to make a sensor dashboard.",
+     "summary": "The applicant writes Python scripts at work and wants to make a sensor dashboard.",
      "suggested_areas": [],
      "evidence": [
       {
@@ -195,7 +189,7 @@
    },
    {
     "sample_id": "S07",
-    "seconds": 4.947069708025083,
+    "seconds": 5.208680208015721,
     "draft": {
      "application_id": "S07",
      "tags": [
@@ -229,7 +223,7 @@
    },
    {
     "sample_id": "S08",
-    "seconds": 3.567761167010758,
+    "seconds": 4.780259124992881,
     "draft": {
      "application_id": "S08",
      "tags": [
@@ -262,28 +256,29 @@
    },
    {
     "sample_id": "S09",
-    "seconds": 4.3039630420389585,
+    "seconds": 4.755589000007603,
     "draft": {
      "application_id": "S09",
      "tags": [
-      "metalwork"
+      "metalwork",
+      "repair"
      ],
      "summary": "Applicant has experience with MIG welding and wants to make a metal frame for a garden bench.",
      "suggested_areas": [],
      "evidence": [
       {
        "field": "experience",
-       "quote": "I've done some MIG welding on a short course."
+       "quote": "I've done some MIG welding on a short course"
       },
       {
        "field": "project_idea",
-       "quote": "A metal frame for a garden bench."
+       "quote": "A metal frame for a garden bench"
       }
      ],
      "questions_for_staff": [
-      "What type of metal will they be using?",
-      "What is the size of the metal frame?",
-      "What kind of support will they need for the project?"
+      "What kind of metal will they be using?",
+      "How long will the project take?",
+      "What kind of tools will they need?"
      ],
      "needs_review": true,
      "review_reasons": [
@@ -295,7 +290,7 @@
    },
    {
     "sample_id": "S10",
-    "seconds": 4.1018494999734685,
+    "seconds": 5.060463250032626,
     "draft": {
      "application_id": "S10",
      "tags": [
@@ -329,7 +324,7 @@
    },
    {
     "sample_id": "S11",
-    "seconds": 5.00498729100218,
+    "seconds": 5.965857292001601,
     "draft": {
      "application_id": "S11",
      "tags": [
@@ -363,7 +358,7 @@
    },
    {
     "sample_id": "S12",
-    "seconds": 6.557747459039092,
+    "seconds": 5.722686666995287,
     "draft": {
      "application_id": "S12",
      "tags": [
@@ -371,29 +366,8 @@
       "electronics",
       "repair"
      ],
-     "summary": "Applicant repairs old radios as a hobby and worked in a fabrication shop. They want to build a weather station with sensors.",
-     "suggested_areas": [
-      {
-       "area_id": "WOOD",
-       "reason": "Woodshop"
-      },
-      {
-       "area_id": "ELEC",
-       "reason": "Electronics bench"
-      },
-      {
-       "area_id": "PRINT3D",
-       "reason": "3D printers"
-      },
-      {
-       "area_id": "TEXT",
-       "reason": "Textiles studio"
-      },
-      {
-       "area_id": "METAL",
-       "reason": "Metal shop"
-      }
-     ],
+     "summary": "Applicant repairs old radios as a hobby and worked in a fabrication shop years ago. They want to build a weather station with a few sensors.",
+     "suggested_areas": [],
      "evidence": [
       {
        "field": "experience",
@@ -410,8 +384,8 @@
      ],
      "questions_for_staff": [
       "What kind of sensors do they plan to use?",
-      "How do they plan to power the weather station?",
-      "What is the expected lifespan of the weather station?"
+      "What is the fabrication shop experience?",
+      "How will they power the weather station?"
      ],
      "needs_review": true,
      "review_reasons": [
@@ -423,11 +397,12 @@
    },
    {
     "sample_id": "S13",
-    "seconds": 3.800900917034596,
+    "seconds": 4.300325833959505,
     "draft": {
      "application_id": "S13",
      "tags": [
-      "metalwork"
+      "metalwork",
+      "repair"
      ],
      "summary": "The applicant has experience with MIG welding and wants to make a small barbecue grill.",
      "suggested_areas": [],
@@ -438,13 +413,13 @@
       },
       {
        "field": "project_idea",
-       "quote": "A small barbecue grill"
+       "quote": "A small barbecue grill."
       }
      ],
      "questions_for_staff": [
       "What type of metal will they be using?",
       "What is the expected outcome of the project?",
-      "Are there any specific safety protocols they need to follow?"
+      "Are there any specific safety precautions they need to take?"
      ],
      "needs_review": true,
      "review_reasons": [
@@ -456,20 +431,19 @@
    },
    {
     "sample_id": "S14",
-    "seconds": 5.118331208010204,
+    "seconds": 5.6686803749762475,
     "draft": {
      "application_id": "S14",
      "tags": [
-      "woodworking",
       "textiles",
       "software"
      ],
-     "summary": "The applicant is a programmer looking to pair their code with hardware and has experience with embroidery and pattern cutting. They want to learn pattern cutting and have a project idea for a small home-automation hub.",
+     "summary": "The applicant is a programmer who wants to pair their code with hardware and has experience with embroidery and wants to learn pattern cutting. They also have a project idea for a small home-automation hub.",
      "suggested_areas": [],
      "evidence": [
       {
        "field": "experience",
-       "quote": "I'm a programmer and want to pair my code with hardware."
+       "quote": "I do embroidery and want to learn pattern cutting."
       },
       {
        "field": "project_idea",
@@ -477,8 +451,8 @@
       }
      ],
      "questions_for_staff": [
-      "What kind of hardware are they planning to pair with their code?",
-      "What kind of pattern cutting experience do they have?",
+      "What kind of hardware do they plan to pair with their code?",
+      "What kind of pattern cutting do they want to learn?",
       "Can they show examples of their embroidery work?"
      ],
      "needs_review": true,
@@ -491,15 +465,15 @@
    },
    {
     "sample_id": "S15",
-    "seconds": 5.231353042006958,
+    "seconds": 5.928509708028287,
     "draft": {
      "application_id": "S15",
      "tags": [
-      "woodworking",
       "3d_printing",
+      "textiles",
       "repair"
      ],
-     "summary": "The applicant owns a small printer and wants to use bigger ones, and wants to learn pattern cutting. They also want to make replacement parts for their bicycle.",
+     "summary": "The applicant owns a small printer and wants to use bigger ones, and they do embroidery and want to learn pattern cutting. They have a project idea for replacement parts for their bicycle.",
      "suggested_areas": [],
      "evidence": [
       {
@@ -507,39 +481,48 @@
        "quote": "I own a small printer but want to use bigger ones."
       },
       {
+       "field": "experience",
+       "quote": "I do embroidery and want to learn pattern cutting."
+      },
+      {
        "field": "project_idea",
        "quote": "Replacement parts for my bicycle."
       }
      ],
      "questions_for_staff": [
-      "What kind of experience do you have with woodworking?",
-      "Can you show us your small printer?",
-      "How do you plan to use the bigger printers?"
+      "What kind of bigger printers do they want to use?",
+      "What kind of pattern cutting do they want to learn?",
+      "What kind of replacement parts do they plan to make for their bicycle?"
      ],
-     "needs_review": true,
-     "review_reasons": [
-      "A quote from the model is not word for word in the field it named, so it was dropped."
-     ],
+     "needs_review": false,
+     "review_reasons": [],
      "drafted_by": "llm",
      "model": "Llama-3.2-3B-Instruct-Q4_K_M"
     }
    },
    {
     "sample_id": "S16",
-    "seconds": 5.624833125039004,
+    "seconds": 5.986560166988056,
     "draft": {
      "application_id": "S16",
      "tags": [
       "electronics",
-      "3d_printing",
-      "repair"
+      "3d_printing"
      ],
-     "summary": "The applicant has watched tutorials on printing and has experience with soldering and Arduino boards. They want to make brackets to mount plants on their wall.",
+     "summary": "The applicant has watched tutorials on printing and soldered small kits, and wants to make brackets to mount plants on their wall.",
      "suggested_areas": [],
      "evidence": [
       {
        "field": "experience",
        "quote": "watched lots of tutorials on printing"
+      },
+      {
+       "field": "experience",
+       "quote": "solder small kits"
+      },
+      {
+       "field": "experience",
+       "quote": "play with Arduino boards"
       },
       {
        "field": "project_idea",
@@ -561,7 +544,7 @@
    },
    {
     "sample_id": "S17",
-    "seconds": 6.777150624955539,
+    "seconds": 4.470777624985203,
     "draft": {
      "application_id": "S17",
      "tags": [
@@ -594,23 +577,23 @@
    },
    {
     "sample_id": "S18",
-    "seconds": 8.201437291980255,
+    "seconds": 5.693450208986178,
     "draft": {
      "application_id": "S18",
      "tags": [
       "3d_printing",
       "metalwork"
      ],
-     "summary": "The applicant has watched tutorials on printing and done some MIG welding. They want to make custom chess pieces.",
+     "summary": "The applicant has no experience with woodworking or electronics, but has watched tutorials on printing and done some welding. They want to make custom chess pieces.",
      "suggested_areas": [],
      "evidence": [
       {
        "field": "experience",
-       "quote": "watched lots of tutorials on printing"
+       "quote": "Total beginner, but I've watched lots of tutorials on printing."
       },
       {
        "field": "experience",
-       "quote": "done some MIG welding on a short course"
+       "quote": "I've done some MIG welding on a short course."
       },
       {
        "field": "project_idea",
@@ -618,9 +601,9 @@
       }
      ],
      "questions_for_staff": [
-      "What kind of MIG welding experience do they have?",
-      "Can they make the chess pieces using 3D printing?",
-      "What kind of materials will they be using for the chess pieces?"
+      "What kind of materials will they be using for the chess pieces?",
+      "How will they be assembling the pieces?",
+      "What is the expected outcome of the project?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -630,10 +613,11 @@
    },
    {
     "sample_id": "S19",
-    "seconds": 6.175850708968937,
+    "seconds": 4.331671874970198,
     "draft": {
      "application_id": "S19",
      "tags": [
+      "woodworking",
       "repair"
      ],
      "summary": "The applicant has experience fixing broken gadgets and wants to make a small barbecue grill.",
@@ -641,7 +625,7 @@
      "evidence": [
       {
        "field": "experience",
-       "quote": "fix friends' broken gadgets"
+       "quote": "fix friends"
       },
       {
        "field": "project_idea",
@@ -649,9 +633,9 @@
       }
      ],
      "questions_for_staff": [
-      "What kind of materials will they use for the grill?",
-      "How do they plan to assemble the grill?",
-      "What safety precautions will they take when working with power tools?"
+      "What type of materials will they use for the grill?",
+      "How will they ensure the grill is safe to use?",
+      "What is their experience with welding or metalworking?"
      ],
      "needs_review": true,
      "review_reasons": [
@@ -663,19 +647,24 @@
    },
    {
     "sample_id": "S20",
-    "seconds": 10.908518499985803,
+    "seconds": 5.9841922499472275,
     "draft": {
      "application_id": "S20",
      "tags": [
       "textiles",
-      "software"
+      "software",
+      "repair"
      ],
      "summary": "Applicant writes Python scripts at work and wants to try sewing. They have a project idea for a home-automation hub.",
      "suggested_areas": [],
      "evidence": [
       {
        "field": "experience",
-       "quote": "I write Python scripts at work."
+       "quote": "I write Python scripts at work"
+      },
+      {
+       "field": "experience",
+       "quote": "I knit and want to try a proper sewing machine"
       },
       {
        "field": "project_idea",
@@ -684,8 +673,8 @@
      ],
      "questions_for_staff": [
       "What kind of sewing machine are they interested in trying?",
-      "Can they use the sewing machine in the Textiles studio?",
-      "How does their home-automation hub project relate to the workshop's activities?"
+      "Can they provide more details about their home-automation hub project?",
+      "Are there any specific sewing or knitting projects they plan to work on?"
      ],
      "needs_review": true,
      "review_reasons": [
@@ -697,7 +686,7 @@
    },
    {
     "sample_id": "S21",
-    "seconds": 5.902763416990638,
+    "seconds": 4.488039166026283,
     "draft": {
      "application_id": "S21",
      "tags": [
@@ -717,8 +706,8 @@
      ],
      "questions_for_staff": [
       "What type of wood would they like to use?",
-      "What is the expected size of the bookshelf?",
-      "Are there any specific design requirements?"
+      "What is the approximate size of the bookshelf?",
+      "Do they have any experience with power tools?"
      ],
      "needs_review": true,
      "review_reasons": [
@@ -730,44 +719,39 @@
    },
    {
     "sample_id": "S22",
-    "seconds": 9.63176925003063,
+    "seconds": 3.761758416017983,
     "draft": {
      "application_id": "S22",
      "tags": [
       "electronics"
      ],
-     "summary": "The applicant has experience with soldering and Arduino, and wants to build a weather station.",
+     "summary": "The applicant has experience with soldering and playing with Arduino boards. They also fix friends' broken gadgets.",
      "suggested_areas": [],
      "evidence": [
       {
        "field": "experience",
-       "quote": "solder small kits and play with Arduino boards."
-      },
-      {
-       "field": "project_idea",
-       "quote": "A weather station with a few sensors."
+       "quote": "solder small kits and play with Arduino boards"
       }
      ],
      "questions_for_staff": [
-      "What kind of sensors does the applicant plan to use?",
-      "How does the applicant plan to power the weather station?",
-      "What is the expected outcome of the weather station?"
+      "What kind of sensors will the applicant use for the weather station?",
+      "How does the applicant plan to assemble the weather station?",
+      "What is the applicant's experience with programming Arduino boards?"
      ],
-     "needs_review": true,
-     "review_reasons": [
-      "A quote from the model is not word for word in the field it named, so it was dropped."
-     ],
+     "needs_review": false,
+     "review_reasons": [],
      "drafted_by": "llm",
      "model": "Llama-3.2-3B-Instruct-Q4_K_M"
     }
    },
    {
     "sample_id": "S23",
-    "seconds": 6.280948499974329,
+    "seconds": 6.500972709036432,
     "draft": {
      "application_id": "S23",
      "tags": [
-      "woodworking"
+      "woodworking",
+      "repair"
      ],
      "summary": "The applicant has experience with building shelves at home and wants to build a workbench.",
      "suggested_areas": [],
@@ -782,9 +766,9 @@
       }
      ],
      "questions_for_staff": [
-      "What type of wood will they be using?",
-      "What tools do they plan to use for the workbench?",
-      "How will they ensure the workbench is stable and secure?"
+      "What type of wood will they be using for the workbench?",
+      "How will they be building the workbench?",
+      "What tools will they be using?"
      ],
      "needs_review": true,
      "review_reasons": [
@@ -796,13 +780,14 @@
    },
    {
     "sample_id": "S24",
-    "seconds": 4.90381091699237,
+    "seconds": 4.9940860840142705,
     "draft": {
      "application_id": "S24",
      "tags": [
-      "woodworking"
+      "woodworking",
+      "textiles"
      ],
-     "summary": "Restoring old wooden furniture on weekends and making a wooden toy chest for their nephew.",
+     "summary": "Applicant restores old wooden furniture on weekends and wants to make a wooden toy chest for their nephew.",
      "suggested_areas": [],
      "evidence": [
       {
@@ -815,9 +800,9 @@
       }
      ],
      "questions_for_staff": [
-      "What type of wood will they be using for the toy chest?",
+      "What type of wood will they use for the toy chest?",
       "How long does the restoration process take?",
-      "Are they familiar with safety protocols when working with power tools?"
+      "Do they have experience with different types of wood?"
      ],
      "needs_review": true,
      "review_reasons": [
@@ -829,13 +814,14 @@
    },
    {
     "sample_id": "S25",
-    "seconds": 5.98382008401677,
+    "seconds": 5.013045291998424,
     "draft": {
      "application_id": "S25",
      "tags": [
-      "textiles"
+      "textiles",
+      "repair"
      ],
-     "summary": "The applicant does not want to do woodwork and wants to learn to sew.",
+     "summary": "The applicant does not want to do woodwork and wants to learn to sew properly. They have a project idea for a jacket.",
      "suggested_areas": [],
      "evidence": [
       {
@@ -848,9 +834,9 @@
       }
      ],
      "questions_for_staff": [
-      "What type of sewing experience does the applicant have?",
-      "What kind of jacket does the applicant want to make?",
-      "Is the applicant familiar with any sewing tools or equipment?"
+      "What kind of sewing experience do they have?",
+      "What materials will they need for the jacket?",
+      "Can they use the workshop's sewing machines?"
      ],
      "needs_review": true,
      "review_reasons": [
@@ -862,7 +848,7 @@
    },
    {
     "sample_id": "S26",
-    "seconds": 7.2017794999992475,
+    "seconds": 7.564901334000751,
     "draft": {
      "application_id": "S26",
      "tags": [
@@ -883,8 +869,8 @@
      ],
      "questions_for_staff": [
       "What kind of welding experience does the applicant have?",
-      "What materials will they be working with for the side table?",
-      "Can they provide more details about the design of the side table?"
+      "What kind of tools and equipment will be available for the applicant to use?",
+      "How will the applicant's day job in software affect their ability to work in the metal shop?"
      ],
      "needs_review": true,
      "review_reasons": [
@@ -896,7 +882,7 @@
    },
    {
     "sample_id": "S27",
-    "seconds": 3.106680958007928,
+    "seconds": 2.901337042043451,
     "draft": {
      "application_id": "S27",
      "tags": [],
@@ -908,8 +894,7 @@
      ],
      "needs_review": true,
      "review_reasons": [
-      "There is no usable text in the experience or project idea.",
-      "A quote from the model is not word for word in the field it named, so it was dropped."
+      "There is no usable text in the experience or project idea."
      ],
      "drafted_by": "llm",
      "model": "Llama-3.2-3B-Instruct-Q4_K_M"
@@ -917,11 +902,13 @@
    },
    {
     "sample_id": "S28",
-    "seconds": 4.910749584028963,
+    "seconds": 5.41799979202915,
     "draft": {
      "application_id": "S28",
-     "tags": [],
-     "summary": "Asks for no area; no tag was found in the text. A personal matter is mentioned.",
+     "tags": [
+      "woodworking"
+     ],
+     "summary": "Asks for no area; the text points to woodworking. A personal matter is mentioned.",
      "suggested_areas": [],
      "evidence": [
       {
@@ -941,11 +928,13 @@
    },
    {
     "sample_id": "S29",
-    "seconds": 5.894047458015848,
+    "seconds": 5.669931500044186,
     "draft": {
      "application_id": "S29",
-     "tags": [],
-     "summary": "The applicant wants to make keyrings on the 3D printer.",
+     "tags": [
+      "3d_printing"
+     ],
+     "summary": "The applicant has experience and wants to make keyrings on the 3D printer.",
      "suggested_areas": [],
      "evidence": [
       {
@@ -955,7 +944,7 @@
      ],
      "questions_for_staff": [
       "What kind of materials will they use for the keyrings?",
-      "How will they design the keyrings?",
+      "How will they ensure the keyrings are secure?",
       "What is the expected outcome of the project?"
      ],
      "needs_review": true,
@@ -969,7 +958,7 @@
    },
    {
     "sample_id": "S30",
-    "seconds": 4.79920804098947,
+    "seconds": 5.275033415993676,
     "draft": {
      "application_id": "S30",
      "tags": [
@@ -1006,7 +995,7 @@
   [
    {
     "sample_id": "S01",
-    "seconds": 4.057277125015389,
+    "seconds": 4.005742791981902,
     "draft": {
      "application_id": "S01",
      "tags": [
@@ -1033,7 +1022,7 @@
    },
    {
     "sample_id": "S02",
-    "seconds": 6.138743165996857,
+    "seconds": 5.866109957976732,
     "draft": {
      "application_id": "S02",
      "tags": [
@@ -1053,9 +1042,9 @@
       }
      ],
      "questions_for_staff": [
-      "What kind of brackets are they planning to make?",
-      "How do they plan to use the bigger printers?",
-      "What is the material they plan to use for the brackets?"
+      "What kind of bigger printers do they want to use?",
+      "What kind of brackets do they want to make?",
+      "Can they use the bigger printers in the workshop?"
      ],
      "needs_review": true,
      "review_reasons": [
@@ -1067,13 +1056,13 @@
    },
    {
     "sample_id": "S03",
-    "seconds": 4.528334499977063,
+    "seconds": 5.250729917024728,
     "draft": {
      "application_id": "S03",
      "tags": [
       "repair"
      ],
-     "summary": "Applicant fixes friends' broken gadgets and wants to bring a broken toaster back to life.",
+     "summary": "Applicant has experience fixing gadgets and wants to bring a broken toaster back to life.",
      "suggested_areas": [],
      "evidence": [
       {
@@ -1086,9 +1075,9 @@
       }
      ],
      "questions_for_staff": [
-      "What kind of gadgets do they fix?",
-      "How do they plan to fix the toaster?",
-      "What kind of materials will they need?"
+      "What kind of gadgets have they fixed?",
+      "How do they plan to bring the toaster back to life?",
+      "What kind of tools do they have access to?"
      ],
      "needs_review": true,
      "review_reasons": [
@@ -1100,40 +1089,34 @@
    },
    {
     "sample_id": "S04",
-    "seconds": 5.845611333963461,
+    "seconds": 4.497931458055973,
     "draft": {
      "application_id": "S04",
      "tags": [
       "electronics"
      ],
-     "summary": "The applicant has experience with soldering and Arduino boards, and wants to make an LED lamp that reacts to music.",
+     "summary": "The applicant has experience with soldering and Arduino boards, and wants to fix broken gadgets.",
      "suggested_areas": [],
      "evidence": [
       {
        "field": "experience",
-       "quote": "solder small kits and play with Arduino boards."
-      },
-      {
-       "field": "project_idea",
-       "quote": "An LED lamp that reacts to music."
+       "quote": "solder small kits and play with Arduino boards"
       }
      ],
      "questions_for_staff": [
-      "What kind of components will they use for the LED lamp?",
-      "How do they plan to make the lamp react to music?",
-      "What is the expected outcome of the project?"
+      "What kind of projects can they work on in the electronics bench?",
+      "How do they plan to implement their music-reactive LED lamp?",
+      "Can they show examples of their soldering and Arduino work?"
      ],
-     "needs_review": true,
-     "review_reasons": [
-      "A quote from the model is not word for word in the field it named, so it was dropped."
-     ],
+     "needs_review": false,
+     "review_reasons": [],
      "drafted_by": "llm",
      "model": "Llama-3.2-3B-Instruct-Q4_K_M"
     }
    },
    {
     "sample_id": "S05",
-    "seconds": 5.317169833986554,
+    "seconds": 5.454748083022423,
     "draft": {
      "application_id": "S05",
      "tags": [
@@ -1166,13 +1149,13 @@
    },
    {
     "sample_id": "S06",
-    "seconds": 4.75711720896652,
+    "seconds": 5.480160959006753,
     "draft": {
      "application_id": "S06",
      "tags": [
       "software"
      ],
-     "summary": "Applicant writes Python scripts at work and plans to make a sensor dashboard.",
+     "summary": "The applicant writes Python scripts at work and wants to make a sensor dashboard.",
      "suggested_areas": [],
      "evidence": [
       {
@@ -1195,7 +1178,7 @@
    },
    {
     "sample_id": "S07",
-    "seconds": 5.4009982499992475,
+    "seconds": 5.985553624981549,
     "draft": {
      "application_id": "S07",
      "tags": [
@@ -1229,7 +1212,7 @@
    },
    {
     "sample_id": "S08",
-    "seconds": 4.785544082988054,
+    "seconds": 5.014671291981358,
     "draft": {
      "application_id": "S08",
      "tags": [
@@ -1262,28 +1245,29 @@
    },
    {
     "sample_id": "S09",
-    "seconds": 5.590663583017886,
+    "seconds": 6.24215920799179,
     "draft": {
      "application_id": "S09",
      "tags": [
-      "metalwork"
+      "metalwork",
+      "repair"
      ],
      "summary": "Applicant has experience with MIG welding and wants to make a metal frame for a garden bench.",
      "suggested_areas": [],
      "evidence": [
       {
        "field": "experience",
-       "quote": "I've done some MIG welding on a short course."
+       "quote": "I've done some MIG welding on a short course"
       },
       {
        "field": "project_idea",
-       "quote": "A metal frame for a garden bench."
+       "quote": "A metal frame for a garden bench"
       }
      ],
      "questions_for_staff": [
-      "What type of metal will they be using?",
-      "What is the size of the metal frame?",
-      "What kind of support will they need for the project?"
+      "What kind of metal will they be using?",
+      "How long will the project take?",
+      "What kind of tools will they need?"
      ],
      "needs_review": true,
      "review_reasons": [
@@ -1295,7 +1279,7 @@
    },
    {
     "sample_id": "S10",
-    "seconds": 5.235367709014099,
+    "seconds": 5.94145916699199,
     "draft": {
      "application_id": "S10",
      "tags": [
@@ -1329,7 +1313,7 @@
    },
    {
     "sample_id": "S11",
-    "seconds": 5.8533672919729725,
+    "seconds": 6.532874915981665,
     "draft": {
      "application_id": "S11",
      "tags": [
@@ -1363,7 +1347,7 @@
    },
    {
     "sample_id": "S12",
-    "seconds": 7.33669775002636,
+    "seconds": 6.1996322920313105,
     "draft": {
      "application_id": "S12",
      "tags": [
@@ -1371,29 +1355,8 @@
       "electronics",
       "repair"
      ],
-     "summary": "Applicant repairs old radios as a hobby and worked in a fabrication shop. They want to build a weather station with sensors.",
-     "suggested_areas": [
-      {
-       "area_id": "WOOD",
-       "reason": "Woodshop"
-      },
-      {
-       "area_id": "ELEC",
-       "reason": "Electronics bench"
-      },
-      {
-       "area_id": "PRINT3D",
-       "reason": "3D printers"
-      },
-      {
-       "area_id": "TEXT",
-       "reason": "Textiles studio"
-      },
-      {
-       "area_id": "METAL",
-       "reason": "Metal shop"
-      }
-     ],
+     "summary": "Applicant repairs old radios as a hobby and worked in a fabrication shop years ago. They want to build a weather station with a few sensors.",
+     "suggested_areas": [],
      "evidence": [
       {
        "field": "experience",
@@ -1410,8 +1373,8 @@
      ],
      "questions_for_staff": [
       "What kind of sensors do they plan to use?",
-      "How do they plan to power the weather station?",
-      "What is the expected lifespan of the weather station?"
+      "What is the fabrication shop experience?",
+      "How will they power the weather station?"
      ],
      "needs_review": true,
      "review_reasons": [
@@ -1423,11 +1386,12 @@
    },
    {
     "sample_id": "S13",
-    "seconds": 4.032031458045822,
+    "seconds": 4.6333372500375845,
     "draft": {
      "application_id": "S13",
      "tags": [
-      "metalwork"
+      "metalwork",
+      "repair"
      ],
      "summary": "The applicant has experience with MIG welding and wants to make a small barbecue grill.",
      "suggested_areas": [],
@@ -1438,13 +1402,13 @@
       },
       {
        "field": "project_idea",
-       "quote": "A small barbecue grill"
+       "quote": "A small barbecue grill."
       }
      ],
      "questions_for_staff": [
       "What type of metal will they be using?",
       "What is the expected outcome of the project?",
-      "Are there any specific safety protocols they need to follow?"
+      "Are there any specific safety precautions they need to take?"
      ],
      "needs_review": true,
      "review_reasons": [
@@ -1456,20 +1420,19 @@
    },
    {
     "sample_id": "S14",
-    "seconds": 6.1218464999692515,
+    "seconds": 5.969198666978627,
     "draft": {
      "application_id": "S14",
      "tags": [
-      "woodworking",
       "textiles",
       "software"
      ],
-     "summary": "The applicant is a programmer looking to pair their code with hardware and has experience with embroidery and pattern cutting. They want to learn pattern cutting and have a project idea for a small home-automation hub.",
+     "summary": "The applicant is a programmer who wants to pair their code with hardware and has experience with embroidery and wants to learn pattern cutting. They also have a project idea for a small home-automation hub.",
      "suggested_areas": [],
      "evidence": [
       {
        "field": "experience",
-       "quote": "I'm a programmer and want to pair my code with hardware."
+       "quote": "I do embroidery and want to learn pattern cutting."
       },
       {
        "field": "project_idea",
@@ -1477,8 +1440,8 @@
       }
      ],
      "questions_for_staff": [
-      "What kind of hardware are they planning to pair with their code?",
-      "What kind of pattern cutting experience do they have?",
+      "What kind of hardware do they plan to pair with their code?",
+      "What kind of pattern cutting do they want to learn?",
       "Can they show examples of their embroidery work?"
      ],
      "needs_review": true,
@@ -1491,15 +1454,15 @@
    },
    {
     "sample_id": "S15",
-    "seconds": 5.3918044999591075,
+    "seconds": 6.360799084010068,
     "draft": {
      "application_id": "S15",
      "tags": [
-      "woodworking",
       "3d_printing",
+      "textiles",
       "repair"
      ],
-     "summary": "The applicant owns a small printer and wants to use bigger ones, and wants to learn pattern cutting. They also want to make replacement parts for their bicycle.",
+     "summary": "The applicant owns a small printer and wants to use bigger ones, and they do embroidery and want to learn pattern cutting. They have a project idea for replacement parts for their bicycle.",
      "suggested_areas": [],
      "evidence": [
       {
@@ -1507,39 +1470,48 @@
        "quote": "I own a small printer but want to use bigger ones."
       },
       {
+       "field": "experience",
+       "quote": "I do embroidery and want to learn pattern cutting."
+      },
+      {
        "field": "project_idea",
        "quote": "Replacement parts for my bicycle."
       }
      ],
      "questions_for_staff": [
-      "What kind of experience do you have with woodworking?",
-      "Can you show us your small printer?",
-      "How do you plan to use the bigger printers?"
+      "What kind of bigger printers do they want to use?",
+      "What kind of pattern cutting do they want to learn?",
+      "What kind of replacement parts do they plan to make for their bicycle?"
      ],
-     "needs_review": true,
-     "review_reasons": [
-      "A quote from the model is not word for word in the field it named, so it was dropped."
-     ],
+     "needs_review": false,
+     "review_reasons": [],
      "drafted_by": "llm",
      "model": "Llama-3.2-3B-Instruct-Q4_K_M"
     }
    },
    {
     "sample_id": "S16",
-    "seconds": 5.37458433402935,
+    "seconds": 6.192375708022155,
     "draft": {
      "application_id": "S16",
      "tags": [
       "electronics",
-      "3d_printing",
-      "repair"
+      "3d_printing"
      ],
-     "summary": "The applicant has watched tutorials on printing and has experience with soldering and Arduino boards. They want to make brackets to mount plants on their wall.",
+     "summary": "The applicant has watched tutorials on printing and soldered small kits, and wants to make brackets to mount plants on their wall.",
      "suggested_areas": [],
      "evidence": [
       {
        "field": "experience",
        "quote": "watched lots of tutorials on printing"
+      },
+      {
+       "field": "experience",
+       "quote": "solder small kits"
+      },
+      {
+       "field": "experience",
+       "quote": "play with Arduino boards"
       },
       {
        "field": "project_idea",
@@ -1561,7 +1533,7 @@
    },
    {
     "sample_id": "S17",
-    "seconds": 4.086251040978823,
+    "seconds": 5.238995791005436,
     "draft": {
      "application_id": "S17",
      "tags": [
@@ -1594,23 +1566,23 @@
    },
    {
     "sample_id": "S18",
-    "seconds": 5.388761000009254,
+    "seconds": 6.549361833021976,
     "draft": {
      "application_id": "S18",
      "tags": [
       "3d_printing",
       "metalwork"
      ],
-     "summary": "The applicant has watched tutorials on printing and done some MIG welding. They want to make custom chess pieces.",
+     "summary": "The applicant has no experience with woodworking or electronics, but has watched tutorials on printing and done some welding. They want to make custom chess pieces.",
      "suggested_areas": [],
      "evidence": [
       {
        "field": "experience",
-       "quote": "watched lots of tutorials on printing"
+       "quote": "Total beginner, but I've watched lots of tutorials on printing."
       },
       {
        "field": "experience",
-       "quote": "done some MIG welding on a short course"
+       "quote": "I've done some MIG welding on a short course."
       },
       {
        "field": "project_idea",
@@ -1618,9 +1590,9 @@
       }
      ],
      "questions_for_staff": [
-      "What kind of MIG welding experience do they have?",
-      "Can they make the chess pieces using 3D printing?",
-      "What kind of materials will they be using for the chess pieces?"
+      "What kind of materials will they be using for the chess pieces?",
+      "How will they be assembling the pieces?",
+      "What is the expected outcome of the project?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -1630,10 +1602,11 @@
    },
    {
     "sample_id": "S19",
-    "seconds": 4.112090167007409,
+    "seconds": 5.117240583000239,
     "draft": {
      "application_id": "S19",
      "tags": [
+      "woodworking",
       "repair"
      ],
      "summary": "The applicant has experience fixing broken gadgets and wants to make a small barbecue grill.",
@@ -1641,7 +1614,7 @@
      "evidence": [
       {
        "field": "experience",
-       "quote": "fix friends' broken gadgets"
+       "quote": "fix friends"
       },
       {
        "field": "project_idea",
@@ -1649,9 +1622,9 @@
       }
      ],
      "questions_for_staff": [
-      "What kind of materials will they use for the grill?",
-      "How do they plan to assemble the grill?",
-      "What safety precautions will they take when working with power tools?"
+      "What type of materials will they use for the grill?",
+      "How will they ensure the grill is safe to use?",
+      "What is their experience with welding or metalworking?"
      ],
      "needs_review": true,
      "review_reasons": [
@@ -1663,19 +1636,24 @@
    },
    {
     "sample_id": "S20",
-    "seconds": 5.330469875014387,
+    "seconds": 6.80238324997481,
     "draft": {
      "application_id": "S20",
      "tags": [
       "textiles",
-      "software"
+      "software",
+      "repair"
      ],
      "summary": "Applicant writes Python scripts at work and wants to try sewing. They have a project idea for a home-automation hub.",
      "suggested_areas": [],
      "evidence": [
       {
        "field": "experience",
-       "quote": "I write Python scripts at work."
+       "quote": "I write Python scripts at work"
+      },
+      {
+       "field": "experience",
+       "quote": "I knit and want to try a proper sewing machine"
       },
       {
        "field": "project_idea",
@@ -1684,8 +1662,8 @@
      ],
      "questions_for_staff": [
       "What kind of sewing machine are they interested in trying?",
-      "Can they use the sewing machine in the Textiles studio?",
-      "How does their home-automation hub project relate to the workshop's activities?"
+      "Can they provide more details about their home-automation hub project?",
+      "Are there any specific sewing or knitting projects they plan to work on?"
      ],
      "needs_review": true,
      "review_reasons": [
@@ -1697,7 +1675,7 @@
    },
    {
     "sample_id": "S21",
-    "seconds": 4.503542916034348,
+    "seconds": 4.694527749961708,
     "draft": {
      "application_id": "S21",
      "tags": [
@@ -1717,8 +1695,8 @@
      ],
      "questions_for_staff": [
       "What type of wood would they like to use?",
-      "What is the expected size of the bookshelf?",
-      "Are there any specific design requirements?"
+      "What is the approximate size of the bookshelf?",
+      "Do they have any experience with power tools?"
      ],
      "needs_review": true,
      "review_reasons": [
@@ -1730,44 +1708,39 @@
    },
    {
     "sample_id": "S22",
-    "seconds": 4.807496624998748,
+    "seconds": 4.141917917004321,
     "draft": {
      "application_id": "S22",
      "tags": [
       "electronics"
      ],
-     "summary": "The applicant has experience with soldering and Arduino, and wants to build a weather station.",
+     "summary": "The applicant has experience with soldering and playing with Arduino boards. They also fix friends' broken gadgets.",
      "suggested_areas": [],
      "evidence": [
       {
        "field": "experience",
-       "quote": "solder small kits and play with Arduino boards."
-      },
-      {
-       "field": "project_idea",
-       "quote": "A weather station with a few sensors."
+       "quote": "solder small kits and play with Arduino boards"
       }
      ],
      "questions_for_staff": [
-      "What kind of sensors does the applicant plan to use?",
-      "How does the applicant plan to power the weather station?",
-      "What is the expected outcome of the weather station?"
+      "What kind of sensors will the applicant use for the weather station?",
+      "How does the applicant plan to assemble the weather station?",
+      "What is the applicant's experience with programming Arduino boards?"
      ],
-     "needs_review": true,
-     "review_reasons": [
-      "A quote from the model is not word for word in the field it named, so it was dropped."
-     ],
+     "needs_review": false,
+     "review_reasons": [],
      "drafted_by": "llm",
      "model": "Llama-3.2-3B-Instruct-Q4_K_M"
     }
    },
    {
     "sample_id": "S23",
-    "seconds": 4.356469833001029,
+    "seconds": 5.363025875005405,
     "draft": {
      "application_id": "S23",
      "tags": [
-      "woodworking"
+      "woodworking",
+      "repair"
      ],
      "summary": "The applicant has experience with building shelves at home and wants to build a workbench.",
      "suggested_areas": [],
@@ -1782,9 +1755,9 @@
       }
      ],
      "questions_for_staff": [
-      "What type of wood will they be using?",
-      "What tools do they plan to use for the workbench?",
-      "How will they ensure the workbench is stable and secure?"
+      "What type of wood will they be using for the workbench?",
+      "How will they be building the workbench?",
+      "What tools will they be using?"
      ],
      "needs_review": true,
      "review_reasons": [
@@ -1796,13 +1769,14 @@
    },
    {
     "sample_id": "S24",
-    "seconds": 4.443650582979899,
+    "seconds": 5.083737207984086,
     "draft": {
      "application_id": "S24",
      "tags": [
-      "woodworking"
+      "woodworking",
+      "textiles"
      ],
-     "summary": "Restoring old wooden furniture on weekends and making a wooden toy chest for their nephew.",
+     "summary": "Applicant restores old wooden furniture on weekends and wants to make a wooden toy chest for their nephew.",
      "suggested_areas": [],
      "evidence": [
       {
@@ -1815,9 +1789,9 @@
       }
      ],
      "questions_for_staff": [
-      "What type of wood will they be using for the toy chest?",
+      "What type of wood will they use for the toy chest?",
       "How long does the restoration process take?",
-      "Are they familiar with safety protocols when working with power tools?"
+      "Do they have experience with different types of wood?"
      ],
      "needs_review": true,
      "review_reasons": [
@@ -1829,13 +1803,14 @@
    },
    {
     "sample_id": "S25",
-    "seconds": 4.127472416963428,
+    "seconds": 5.9719395830179565,
     "draft": {
      "application_id": "S25",
      "tags": [
-      "textiles"
+      "textiles",
+      "repair"
      ],
-     "summary": "The applicant does not want to do woodwork and wants to learn to sew.",
+     "summary": "The applicant does not want to do woodwork and wants to learn to sew properly. They have a project idea for a jacket.",
      "suggested_areas": [],
      "evidence": [
       {
@@ -1848,9 +1823,9 @@
       }
      ],
      "questions_for_staff": [
-      "What type of sewing experience does the applicant have?",
-      "What kind of jacket does the applicant want to make?",
-      "Is the applicant familiar with any sewing tools or equipment?"
+      "What kind of sewing experience do they have?",
+      "What materials will they need for the jacket?",
+      "Can they use the workshop's sewing machines?"
      ],
      "needs_review": true,
      "review_reasons": [
@@ -1862,7 +1837,7 @@
    },
    {
     "sample_id": "S26",
-    "seconds": 6.100097667018417,
+    "seconds": 5.880766874994151,
     "draft": {
      "application_id": "S26",
      "tags": [
@@ -1883,8 +1858,8 @@
      ],
      "questions_for_staff": [
       "What kind of welding experience does the applicant have?",
-      "What materials will they be working with for the side table?",
-      "Can they provide more details about the design of the side table?"
+      "What kind of tools and equipment will be available for the applicant to use?",
+      "How will the applicant's day job in software affect their ability to work in the metal shop?"
      ],
      "needs_review": true,
      "review_reasons": [
@@ -1896,7 +1871,7 @@
    },
    {
     "sample_id": "S27",
-    "seconds": 2.8645919170230627,
+    "seconds": 2.481059000012465,
     "draft": {
      "application_id": "S27",
      "tags": [],
@@ -1908,8 +1883,7 @@
      ],
      "needs_review": true,
      "review_reasons": [
-      "There is no usable text in the experience or project idea.",
-      "A quote from the model is not word for word in the field it named, so it was dropped."
+      "There is no usable text in the experience or project idea."
      ],
      "drafted_by": "llm",
      "model": "Llama-3.2-3B-Instruct-Q4_K_M"
@@ -1917,11 +1891,13 @@
    },
    {
     "sample_id": "S28",
-    "seconds": 3.7200228750007227,
+    "seconds": 4.1880632499814965,
     "draft": {
      "application_id": "S28",
-     "tags": [],
-     "summary": "Asks for no area; no tag was found in the text. A personal matter is mentioned.",
+     "tags": [
+      "woodworking"
+     ],
+     "summary": "Asks for no area; the text points to woodworking. A personal matter is mentioned.",
      "suggested_areas": [],
      "evidence": [
       {
@@ -1941,11 +1917,13 @@
    },
    {
     "sample_id": "S29",
-    "seconds": 4.323100292007439,
+    "seconds": 4.720417834003456,
     "draft": {
      "application_id": "S29",
-     "tags": [],
-     "summary": "The applicant wants to make keyrings on the 3D printer.",
+     "tags": [
+      "3d_printing"
+     ],
+     "summary": "The applicant has experience and wants to make keyrings on the 3D printer.",
      "suggested_areas": [],
      "evidence": [
       {
@@ -1955,7 +1933,7 @@
      ],
      "questions_for_staff": [
       "What kind of materials will they use for the keyrings?",
-      "How will they design the keyrings?",
+      "How will they ensure the keyrings are secure?",
       "What is the expected outcome of the project?"
      ],
      "needs_review": true,
@@ -1969,7 +1947,7 @@
    },
    {
     "sample_id": "S30",
-    "seconds": 4.3020627909572795,
+    "seconds": 4.789057500020135,
     "draft": {
      "application_id": "S30",
      "tags": [
@@ -2006,7 +1984,7 @@
   [
    {
     "sample_id": "S01",
-    "seconds": 3.3326483329874463,
+    "seconds": 4.032867416040972,
     "draft": {
      "application_id": "S01",
      "tags": [
@@ -2033,7 +2011,7 @@
    },
    {
     "sample_id": "S02",
-    "seconds": 5.629712541995104,
+    "seconds": 5.719694749976043,
     "draft": {
      "application_id": "S02",
      "tags": [
@@ -2053,9 +2031,9 @@
       }
      ],
      "questions_for_staff": [
-      "What kind of brackets are they planning to make?",
-      "How do they plan to use the bigger printers?",
-      "What is the material they plan to use for the brackets?"
+      "What kind of bigger printers do they want to use?",
+      "What kind of brackets do they want to make?",
+      "Can they use the bigger printers in the workshop?"
      ],
      "needs_review": true,
      "review_reasons": [
@@ -2067,13 +2045,13 @@
    },
    {
     "sample_id": "S03",
-    "seconds": 4.192615707986988,
+    "seconds": 4.669777249975596,
     "draft": {
      "application_id": "S03",
      "tags": [
       "repair"
      ],
-     "summary": "Applicant fixes friends' broken gadgets and wants to bring a broken toaster back to life.",
+     "summary": "Applicant has experience fixing gadgets and wants to bring a broken toaster back to life.",
      "suggested_areas": [],
      "evidence": [
       {
@@ -2086,9 +2064,9 @@
       }
      ],
      "questions_for_staff": [
-      "What kind of gadgets do they fix?",
-      "How do they plan to fix the toaster?",
-      "What kind of materials will they need?"
+      "What kind of gadgets have they fixed?",
+      "How do they plan to bring the toaster back to life?",
+      "What kind of tools do they have access to?"
      ],
      "needs_review": true,
      "review_reasons": [
@@ -2100,40 +2078,34 @@
    },
    {
     "sample_id": "S04",
-    "seconds": 5.298772042035125,
+    "seconds": 4.020952749997377,
     "draft": {
      "application_id": "S04",
      "tags": [
       "electronics"
      ],
-     "summary": "The applicant has experience with soldering and Arduino boards, and wants to make an LED lamp that reacts to music.",
+     "summary": "The applicant has experience with soldering and Arduino boards, and wants to fix broken gadgets.",
      "suggested_areas": [],
      "evidence": [
       {
        "field": "experience",
-       "quote": "solder small kits and play with Arduino boards."
-      },
-      {
-       "field": "project_idea",
-       "quote": "An LED lamp that reacts to music."
+       "quote": "solder small kits and play with Arduino boards"
       }
      ],
      "questions_for_staff": [
-      "What kind of components will they use for the LED lamp?",
-      "How do they plan to make the lamp react to music?",
-      "What is the expected outcome of the project?"
+      "What kind of projects can they work on in the electronics bench?",
+      "How do they plan to implement their music-reactive LED lamp?",
+      "Can they show examples of their soldering and Arduino work?"
      ],
-     "needs_review": true,
-     "review_reasons": [
-      "A quote from the model is not word for word in the field it named, so it was dropped."
-     ],
+     "needs_review": false,
+     "review_reasons": [],
      "drafted_by": "llm",
      "model": "Llama-3.2-3B-Instruct-Q4_K_M"
     }
    },
    {
     "sample_id": "S05",
-    "seconds": 5.738390458049253,
+    "seconds": 4.819744832988363,
     "draft": {
      "application_id": "S05",
      "tags": [
@@ -2166,13 +2138,13 @@
    },
    {
     "sample_id": "S06",
-    "seconds": 4.6518965840223245,
+    "seconds": 4.751336375018582,
     "draft": {
      "application_id": "S06",
      "tags": [
       "software"
      ],
-     "summary": "Applicant writes Python scripts at work and plans to make a sensor dashboard.",
+     "summary": "The applicant writes Python scripts at work and wants to make a sensor dashboard.",
      "suggested_areas": [],
      "evidence": [
       {
@@ -2195,7 +2167,7 @@
    },
    {
     "sample_id": "S07",
-    "seconds": 4.934267416014336,
+    "seconds": 5.3526009999914095,
     "draft": {
      "application_id": "S07",
      "tags": [
@@ -2229,7 +2201,7 @@
    },
    {
     "sample_id": "S08",
-    "seconds": 4.207485207996797,
+    "seconds": 4.629161083023064,
     "draft": {
      "application_id": "S08",
      "tags": [
@@ -2262,28 +2234,29 @@
    },
    {
     "sample_id": "S09",
-    "seconds": 5.206774624995887,
+    "seconds": 4.820155500026885,
     "draft": {
      "application_id": "S09",
      "tags": [
-      "metalwork"
+      "metalwork",
+      "repair"
      ],
      "summary": "Applicant has experience with MIG welding and wants to make a metal frame for a garden bench.",
      "suggested_areas": [],
      "evidence": [
       {
        "field": "experience",
-       "quote": "I've done some MIG welding on a short course."
+       "quote": "I've done some MIG welding on a short course"
       },
       {
        "field": "project_idea",
-       "quote": "A metal frame for a garden bench."
+       "quote": "A metal frame for a garden bench"
       }
      ],
      "questions_for_staff": [
-      "What type of metal will they be using?",
-      "What is the size of the metal frame?",
-      "What kind of support will they need for the project?"
+      "What kind of metal will they be using?",
+      "How long will the project take?",
+      "What kind of tools will they need?"
      ],
      "needs_review": true,
      "review_reasons": [
@@ -2295,7 +2268,7 @@
    },
    {
     "sample_id": "S10",
-    "seconds": 4.879771084000822,
+    "seconds": 5.135666207992472,
     "draft": {
      "application_id": "S10",
      "tags": [
@@ -2329,7 +2302,7 @@
    },
    {
     "sample_id": "S11",
-    "seconds": 5.738932874985039,
+    "seconds": 5.909441957948729,
     "draft": {
      "application_id": "S11",
      "tags": [
@@ -2363,7 +2336,7 @@
    },
    {
     "sample_id": "S12",
-    "seconds": 7.3063592910184525,
+    "seconds": 5.960009625006933,
     "draft": {
      "application_id": "S12",
      "tags": [
@@ -2371,29 +2344,8 @@
       "electronics",
       "repair"
      ],
-     "summary": "Applicant repairs old radios as a hobby and worked in a fabrication shop. They want to build a weather station with sensors.",
-     "suggested_areas": [
-      {
-       "area_id": "WOOD",
-       "reason": "Woodshop"
-      },
-      {
-       "area_id": "ELEC",
-       "reason": "Electronics bench"
-      },
-      {
-       "area_id": "PRINT3D",
-       "reason": "3D printers"
-      },
-      {
-       "area_id": "TEXT",
-       "reason": "Textiles studio"
-      },
-      {
-       "area_id": "METAL",
-       "reason": "Metal shop"
-      }
-     ],
+     "summary": "Applicant repairs old radios as a hobby and worked in a fabrication shop years ago. They want to build a weather station with a few sensors.",
+     "suggested_areas": [],
      "evidence": [
       {
        "field": "experience",
@@ -2410,8 +2362,8 @@
      ],
      "questions_for_staff": [
       "What kind of sensors do they plan to use?",
-      "How do they plan to power the weather station?",
-      "What is the expected lifespan of the weather station?"
+      "What is the fabrication shop experience?",
+      "How will they power the weather station?"
      ],
      "needs_review": true,
      "review_reasons": [
@@ -2423,11 +2375,12 @@
    },
    {
     "sample_id": "S13",
-    "seconds": 4.036862500011921,
+    "seconds": 4.729153957974631,
     "draft": {
      "application_id": "S13",
      "tags": [
-      "metalwork"
+      "metalwork",
+      "repair"
      ],
      "summary": "The applicant has experience with MIG welding and wants to make a small barbecue grill.",
      "suggested_areas": [],
@@ -2438,13 +2391,13 @@
       },
       {
        "field": "project_idea",
-       "quote": "A small barbecue grill"
+       "quote": "A small barbecue grill."
       }
      ],
      "questions_for_staff": [
       "What type of metal will they be using?",
       "What is the expected outcome of the project?",
-      "Are there any specific safety protocols they need to follow?"
+      "Are there any specific safety precautions they need to take?"
      ],
      "needs_review": true,
      "review_reasons": [
@@ -2456,20 +2409,19 @@
    },
    {
     "sample_id": "S14",
-    "seconds": 5.959251375054009,
+    "seconds": 5.855569084000308,
     "draft": {
      "application_id": "S14",
      "tags": [
-      "woodworking",
       "textiles",
       "software"
      ],
-     "summary": "The applicant is a programmer looking to pair their code with hardware and has experience with embroidery and pattern cutting. They want to learn pattern cutting and have a project idea for a small home-automation hub.",
+     "summary": "The applicant is a programmer who wants to pair their code with hardware and has experience with embroidery and wants to learn pattern cutting. They also have a project idea for a small home-automation hub.",
      "suggested_areas": [],
      "evidence": [
       {
        "field": "experience",
-       "quote": "I'm a programmer and want to pair my code with hardware."
+       "quote": "I do embroidery and want to learn pattern cutting."
       },
       {
        "field": "project_idea",
@@ -2477,8 +2429,8 @@
       }
      ],
      "questions_for_staff": [
-      "What kind of hardware are they planning to pair with their code?",
-      "What kind of pattern cutting experience do they have?",
+      "What kind of hardware do they plan to pair with their code?",
+      "What kind of pattern cutting do they want to learn?",
       "Can they show examples of their embroidery work?"
      ],
      "needs_review": true,
@@ -2491,15 +2443,15 @@
    },
    {
     "sample_id": "S15",
-    "seconds": 5.501487125002313,
+    "seconds": 6.105436250043567,
     "draft": {
      "application_id": "S15",
      "tags": [
-      "woodworking",
       "3d_printing",
+      "textiles",
       "repair"
      ],
-     "summary": "The applicant owns a small printer and wants to use bigger ones, and wants to learn pattern cutting. They also want to make replacement parts for their bicycle.",
+     "summary": "The applicant owns a small printer and wants to use bigger ones, and they do embroidery and want to learn pattern cutting. They have a project idea for replacement parts for their bicycle.",
      "suggested_areas": [],
      "evidence": [
       {
@@ -2507,39 +2459,48 @@
        "quote": "I own a small printer but want to use bigger ones."
       },
       {
+       "field": "experience",
+       "quote": "I do embroidery and want to learn pattern cutting."
+      },
+      {
        "field": "project_idea",
        "quote": "Replacement parts for my bicycle."
       }
      ],
      "questions_for_staff": [
-      "What kind of experience do you have with woodworking?",
-      "Can you show us your small printer?",
-      "How do you plan to use the bigger printers?"
+      "What kind of bigger printers do they want to use?",
+      "What kind of pattern cutting do they want to learn?",
+      "What kind of replacement parts do they plan to make for their bicycle?"
      ],
-     "needs_review": true,
-     "review_reasons": [
-      "A quote from the model is not word for word in the field it named, so it was dropped."
-     ],
+     "needs_review": false,
+     "review_reasons": [],
      "drafted_by": "llm",
      "model": "Llama-3.2-3B-Instruct-Q4_K_M"
     }
    },
    {
     "sample_id": "S16",
-    "seconds": 5.320083833008539,
+    "seconds": 6.0844112079939805,
     "draft": {
      "application_id": "S16",
      "tags": [
       "electronics",
-      "3d_printing",
-      "repair"
+      "3d_printing"
      ],
-     "summary": "The applicant has watched tutorials on printing and has experience with soldering and Arduino boards. They want to make brackets to mount plants on their wall.",
+     "summary": "The applicant has watched tutorials on printing and soldered small kits, and wants to make brackets to mount plants on their wall.",
      "suggested_areas": [],
      "evidence": [
       {
        "field": "experience",
        "quote": "watched lots of tutorials on printing"
+      },
+      {
+       "field": "experience",
+       "quote": "solder small kits"
+      },
+      {
+       "field": "experience",
+       "quote": "play with Arduino boards"
       },
       {
        "field": "project_idea",
@@ -2561,7 +2522,7 @@
    },
    {
     "sample_id": "S17",
-    "seconds": 4.234928707999643,
+    "seconds": 4.365418208006304,
     "draft": {
      "application_id": "S17",
      "tags": [
@@ -2594,23 +2555,23 @@
    },
    {
     "sample_id": "S18",
-    "seconds": 5.510483332967851,
+    "seconds": 6.348081292002462,
     "draft": {
      "application_id": "S18",
      "tags": [
       "3d_printing",
       "metalwork"
      ],
-     "summary": "The applicant has watched tutorials on printing and done some MIG welding. They want to make custom chess pieces.",
+     "summary": "The applicant has no experience with woodworking or electronics, but has watched tutorials on printing and done some welding. They want to make custom chess pieces.",
      "suggested_areas": [],
      "evidence": [
       {
        "field": "experience",
-       "quote": "watched lots of tutorials on printing"
+       "quote": "Total beginner, but I've watched lots of tutorials on printing."
       },
       {
        "field": "experience",
-       "quote": "done some MIG welding on a short course"
+       "quote": "I've done some MIG welding on a short course."
       },
       {
        "field": "project_idea",
@@ -2618,9 +2579,9 @@
       }
      ],
      "questions_for_staff": [
-      "What kind of MIG welding experience do they have?",
-      "Can they make the chess pieces using 3D printing?",
-      "What kind of materials will they be using for the chess pieces?"
+      "What kind of materials will they be using for the chess pieces?",
+      "How will they be assembling the pieces?",
+      "What is the expected outcome of the project?"
      ],
      "needs_review": false,
      "review_reasons": [],
@@ -2630,10 +2591,11 @@
    },
    {
     "sample_id": "S19",
-    "seconds": 4.786639750003815,
+    "seconds": 4.45929462503409,
     "draft": {
      "application_id": "S19",
      "tags": [
+      "woodworking",
       "repair"
      ],
      "summary": "The applicant has experience fixing broken gadgets and wants to make a small barbecue grill.",
@@ -2641,7 +2603,7 @@
      "evidence": [
       {
        "field": "experience",
-       "quote": "fix friends' broken gadgets"
+       "quote": "fix friends"
       },
       {
        "field": "project_idea",
@@ -2649,9 +2611,9 @@
       }
      ],
      "questions_for_staff": [
-      "What kind of materials will they use for the grill?",
-      "How do they plan to assemble the grill?",
-      "What safety precautions will they take when working with power tools?"
+      "What type of materials will they use for the grill?",
+      "How will they ensure the grill is safe to use?",
+      "What is their experience with welding or metalworking?"
      ],
      "needs_review": true,
      "review_reasons": [
@@ -2663,19 +2625,24 @@
    },
    {
     "sample_id": "S20",
-    "seconds": 6.5844849169952795,
+    "seconds": 5.842387625016272,
     "draft": {
      "application_id": "S20",
      "tags": [
       "textiles",
-      "software"
+      "software",
+      "repair"
      ],
      "summary": "Applicant writes Python scripts at work and wants to try sewing. They have a project idea for a home-automation hub.",
      "suggested_areas": [],
      "evidence": [
       {
        "field": "experience",
-       "quote": "I write Python scripts at work."
+       "quote": "I write Python scripts at work"
+      },
+      {
+       "field": "experience",
+       "quote": "I knit and want to try a proper sewing machine"
       },
       {
        "field": "project_idea",
@@ -2684,8 +2651,8 @@
      ],
      "questions_for_staff": [
       "What kind of sewing machine are they interested in trying?",
-      "Can they use the sewing machine in the Textiles studio?",
-      "How does their home-automation hub project relate to the workshop's activities?"
+      "Can they provide more details about their home-automation hub project?",
+      "Are there any specific sewing or knitting projects they plan to work on?"
      ],
      "needs_review": true,
      "review_reasons": [
@@ -2697,7 +2664,7 @@
    },
    {
     "sample_id": "S21",
-    "seconds": 3.9140960840159096,
+    "seconds": 4.26074958400568,
     "draft": {
      "application_id": "S21",
      "tags": [
@@ -2717,8 +2684,8 @@
      ],
      "questions_for_staff": [
       "What type of wood would they like to use?",
-      "What is the expected size of the bookshelf?",
-      "Are there any specific design requirements?"
+      "What is the approximate size of the bookshelf?",
+      "Do they have any experience with power tools?"
      ],
      "needs_review": true,
      "review_reasons": [
@@ -2730,44 +2697,39 @@
    },
    {
     "sample_id": "S22",
-    "seconds": 4.972230083949398,
+    "seconds": 3.7328733750036918,
     "draft": {
      "application_id": "S22",
      "tags": [
       "electronics"
      ],
-     "summary": "The applicant has experience with soldering and Arduino, and wants to build a weather station.",
+     "summary": "The applicant has experience with soldering and playing with Arduino boards. They also fix friends' broken gadgets.",
      "suggested_areas": [],
      "evidence": [
       {
        "field": "experience",
-       "quote": "solder small kits and play with Arduino boards."
-      },
-      {
-       "field": "project_idea",
-       "quote": "A weather station with a few sensors."
+       "quote": "solder small kits and play with Arduino boards"
       }
      ],
      "questions_for_staff": [
-      "What kind of sensors does the applicant plan to use?",
-      "How does the applicant plan to power the weather station?",
-      "What is the expected outcome of the weather station?"
+      "What kind of sensors will the applicant use for the weather station?",
+      "How does the applicant plan to assemble the weather station?",
+      "What is the applicant's experience with programming Arduino boards?"
      ],
-     "needs_review": true,
-     "review_reasons": [
-      "A quote from the model is not word for word in the field it named, so it was dropped."
-     ],
+     "needs_review": false,
+     "review_reasons": [],
      "drafted_by": "llm",
      "model": "Llama-3.2-3B-Instruct-Q4_K_M"
     }
    },
    {
     "sample_id": "S23",
-    "seconds": 4.591997332987376,
+    "seconds": 4.9052847910206765,
     "draft": {
      "application_id": "S23",
      "tags": [
-      "woodworking"
+      "woodworking",
+      "repair"
      ],
      "summary": "The applicant has experience with building shelves at home and wants to build a workbench.",
      "suggested_areas": [],
@@ -2782,9 +2744,9 @@
       }
      ],
      "questions_for_staff": [
-      "What type of wood will they be using?",
-      "What tools do they plan to use for the workbench?",
-      "How will they ensure the workbench is stable and secure?"
+      "What type of wood will they be using for the workbench?",
+      "How will they be building the workbench?",
+      "What tools will they be using?"
      ],
      "needs_review": true,
      "review_reasons": [
@@ -2796,13 +2758,14 @@
    },
    {
     "sample_id": "S24",
-    "seconds": 4.459951709024608,
+    "seconds": 4.728076124971267,
     "draft": {
      "application_id": "S24",
      "tags": [
-      "woodworking"
+      "woodworking",
+      "textiles"
      ],
-     "summary": "Restoring old wooden furniture on weekends and making a wooden toy chest for their nephew.",
+     "summary": "Applicant restores old wooden furniture on weekends and wants to make a wooden toy chest for their nephew.",
      "suggested_areas": [],
      "evidence": [
       {
@@ -2815,9 +2778,9 @@
       }
      ],
      "questions_for_staff": [
-      "What type of wood will they be using for the toy chest?",
+      "What type of wood will they use for the toy chest?",
       "How long does the restoration process take?",
-      "Are they familiar with safety protocols when working with power tools?"
+      "Do they have experience with different types of wood?"
      ],
      "needs_review": true,
      "review_reasons": [
@@ -2829,13 +2792,14 @@
    },
    {
     "sample_id": "S25",
-    "seconds": 4.303329500020482,
+    "seconds": 5.26246562495362,
     "draft": {
      "application_id": "S25",
      "tags": [
-      "textiles"
+      "textiles",
+      "repair"
      ],
-     "summary": "The applicant does not want to do woodwork and wants to learn to sew.",
+     "summary": "The applicant does not want to do woodwork and wants to learn to sew properly. They have a project idea for a jacket.",
      "suggested_areas": [],
      "evidence": [
       {
@@ -2848,9 +2812,9 @@
       }
      ],
      "questions_for_staff": [
-      "What type of sewing experience does the applicant have?",
-      "What kind of jacket does the applicant want to make?",
-      "Is the applicant familiar with any sewing tools or equipment?"
+      "What kind of sewing experience do they have?",
+      "What materials will they need for the jacket?",
+      "Can they use the workshop's sewing machines?"
      ],
      "needs_review": true,
      "review_reasons": [
@@ -2862,7 +2826,7 @@
    },
    {
     "sample_id": "S26",
-    "seconds": 4.9854405840160325,
+    "seconds": 5.78043683298165,
     "draft": {
      "application_id": "S26",
      "tags": [
@@ -2883,8 +2847,8 @@
      ],
      "questions_for_staff": [
       "What kind of welding experience does the applicant have?",
-      "What materials will they be working with for the side table?",
-      "Can they provide more details about the design of the side table?"
+      "What kind of tools and equipment will be available for the applicant to use?",
+      "How will the applicant's day job in software affect their ability to work in the metal shop?"
      ],
      "needs_review": true,
      "review_reasons": [
@@ -2896,7 +2860,7 @@
    },
    {
     "sample_id": "S27",
-    "seconds": 2.332748749991879,
+    "seconds": 2.5730484580271877,
     "draft": {
      "application_id": "S27",
      "tags": [],
@@ -2908,8 +2872,7 @@
      ],
      "needs_review": true,
      "review_reasons": [
-      "There is no usable text in the experience or project idea.",
-      "A quote from the model is not word for word in the field it named, so it was dropped."
+      "There is no usable text in the experience or project idea."
      ],
      "drafted_by": "llm",
      "model": "Llama-3.2-3B-Instruct-Q4_K_M"
@@ -2917,11 +2880,13 @@
    },
    {
     "sample_id": "S28",
-    "seconds": 3.6651748339645565,
+    "seconds": 4.172006167005748,
     "draft": {
      "application_id": "S28",
-     "tags": [],
-     "summary": "Asks for no area; no tag was found in the text. A personal matter is mentioned.",
+     "tags": [
+      "woodworking"
+     ],
+     "summary": "Asks for no area; the text points to woodworking. A personal matter is mentioned.",
      "suggested_areas": [],
      "evidence": [
       {
@@ -2941,11 +2906,13 @@
    },
    {
     "sample_id": "S29",
-    "seconds": 4.1638817499624565,
+    "seconds": 4.5221444590133615,
     "draft": {
      "application_id": "S29",
-     "tags": [],
-     "summary": "The applicant wants to make keyrings on the 3D printer.",
+     "tags": [
+      "3d_printing"
+     ],
+     "summary": "The applicant has experience and wants to make keyrings on the 3D printer.",
      "suggested_areas": [],
      "evidence": [
       {
@@ -2955,7 +2922,7 @@
      ],
      "questions_for_staff": [
       "What kind of materials will they use for the keyrings?",
-      "How will they design the keyrings?",
+      "How will they ensure the keyrings are secure?",
       "What is the expected outcome of the project?"
      ],
      "needs_review": true,
@@ -2969,7 +2936,7 @@
    },
    {
     "sample_id": "S30",
-    "seconds": 4.3717934169690125,
+    "seconds": 4.608996250026394,
     "draft": {
      "application_id": "S30",
      "tags": [
