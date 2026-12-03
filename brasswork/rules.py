@@ -15,6 +15,7 @@ UNCLEAR = "unclear"
 
 OLDEST_POSSIBLE_AGE = 120
 NEEDED_OVERLAP = 60  # minutes a window must share with an open slot
+NO_GUARDIAN = "a named guardian is needed and none is given"  # in the detail of that age failure
 LONGEST_SHOWN_VALUE = 40  # characters of a typed value repeated in a detail
 # Typed where a name should be. Compared on letters only, so "N/A" and "n.a." both read "na".
 NOT_NAMES = {"", "na", "nil", "none", "null"}
@@ -92,7 +93,7 @@ def check_age(submission: Submission, area: WorkArea, export_date: date) -> tupl
     if age >= area.guardian_below:
         return PASS, f"{on_date} meets the minimum age of {area.min_age}."
     if not has_named_guardian(submission):
-        return FAIL, f"{on_date}: under {area.guardian_below}, so a named guardian is needed and none is given."
+        return FAIL, f"{on_date}: under {area.guardian_below}, so {NO_GUARDIAN}."
     return PASS, f"{on_date} meets the minimum age of {area.min_age}; a guardian is named."
 
 

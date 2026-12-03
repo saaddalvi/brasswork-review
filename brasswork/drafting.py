@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from brasswork.areas import AreasFile, WorkArea
 from brasswork.identity import submitted_time
 from brasswork.ingest import Submission
-from brasswork.rules import UNCLEAR, RuleCheck, distinct_areas
+from brasswork.rules import NO_GUARDIAN, UNCLEAR, RuleCheck, distinct_areas
 from brasswork.screening import Screening, screen
 from brasswork.tags import TAG_WORDS, find_tags
 
@@ -51,7 +51,7 @@ def offline_draft(submission: Submission, areas_file: AreasFile, checks: list[Ru
         summary=summarise(submission, areas_file, screening, tags),
         suggested_areas=suggest_areas(submission, areas_file, tags),
         evidence=evidence,
-        questions_for_staff=questions(screening, checks),
+        questions_for_staff=staff_questions(screening, checks),
         needs_review=bool(reasons),
         review_reasons=reasons,
     )
@@ -95,17 +95,22 @@ def short_pieces(sentence: str) -> Iterator[str]:
 
 def suggest_areas(submission: Submission, areas_file: AreasFile, tags: list[str]) -> list[dict]:
     """Open areas whose name points to one of the tags, whether or not they were asked for."""
-    requested = [areas_file.find(a) for a in distinct_areas(submission.record["requested_areas"])]
+    requested = requested_areas(submission, areas_file)
     suggested = []
     for area in areas_file.areas.values():
         shared = [tag for tag in find_tags(area.name) if tag in tags]
         if area.status != "open" or not shared:
             continue
-        reason = f"The text points to {spoken(shared)}."
+        reason = f"The text points to {tag_phrase(shared)}."
         if area not in requested:
             reason += f" {area.name} is not among the areas they asked for."
         suggested.append({"area_id": area.area_id, "reason": reason})
     return suggested
+
+
+def requested_areas(submission: Submission, areas_file: AreasFile) -> list[WorkArea | None]:
+    """Each distinct area asked for, or None for one that is not in the areas file."""
+    return [areas_file.find(a) for a in distinct_areas(submission.record["requested_areas"])]
 
 
 def data_doubts(submission: Submission, checks: list[RuleCheck], earlier_time_unusable: bool) -> list[str]:
@@ -121,38 +126,40 @@ def data_doubts(submission: Submission, checks: list[RuleCheck], earlier_time_un
 
 def summarise(submission: Submission, areas_file: AreasFile, screening: Screening, tags: list[str]) -> str:
     """One or two sentences, built without repeating anything the applicant typed."""
-    found: list[WorkArea | None] = [areas_file.find(a) for a in distinct_areas(submission.record["requested_areas"])]
+    found = requested_areas(submission, areas_file)
     names = [area.name for area in found if area]
     unknown = found.count(None)
     if unknown:
         names.append("an unknown area" if unknown == 1 else f"{unknown} unknown areas")
 
     if tags:
-        text = f"the text points to {spoken(tags)}"
+        text = f"the text points to {tag_phrase(tags)}"
     elif screening.has_text:
         text = "no tag was found in the text"
     else:
         text = "there is no usable text"
-    summary = f"Asks for {listed(names)}; {text}."
+    summary = f"Asks for {join_with_and(names)}; {text}."
     if screening.has_sensitive_matter:
         summary += " A personal matter is mentioned."
     return summary
 
 
-def questions(screening: Screening, checks: list[RuleCheck]) -> list[str]:
+def staff_questions(screening: Screening, checks: list[RuleCheck]) -> list[str]:
     """Questions for the applicant that would close gaps. None is ever about a personal matter."""
     asked = []
     if not screening.has_text:
         asked.append("What have they done before, and what would they like to make?")
     asked += [QUESTIONS[c.check] for c in checks if c.result == UNCLEAR and c.check in QUESTIONS]
+    if any(NO_GUARDIAN in c.detail for c in checks):
+        asked.append("Who is their parent or guardian?")
     return list(dict.fromkeys(asked))  # each question once, in order
 
 
-def spoken(tags: list[str]) -> str:
-    return listed([tag.replace("_", " ") for tag in tags])
+def tag_phrase(tags: list[str]) -> str:
+    return join_with_and([tag.replace("_", " ") for tag in tags])
 
 
-def listed(items: list[str]) -> str:
+def join_with_and(items: list[str]) -> str:
     """"a", "a and b" or "a, b and c"."""
     if len(items) < 2:
         return "".join(items)

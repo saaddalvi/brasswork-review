@@ -8,9 +8,8 @@ import re
 import unicodedata
 from dataclasses import dataclass, field
 
-from brasswork.cleaning import clean_text, split_sentences
+from brasswork.cleaning import comparable, split_sentences, words
 from brasswork.ingest import Submission
-from brasswork.tags import words
 
 MAIN_FIELDS = ["experience", "project_idea"]  # the fields tags and evidence come from
 FIELD_NAMES = {"experience": "experience", "project_idea": "project idea", "notes": "availability note"}
@@ -18,20 +17,22 @@ FIELD_NAMES = {"experience": "experience", "project_idea": "project idea", "note
 # Typed instead of an answer. Compared on letters only, so "N/A" and "n.a." both read "na".
 PLACEHOLDERS = {
     "na", "nil", "none", "null", "nothing", "no", "tbd", "todo", "test", "asdf", "xxx", "idk",
-    "notapplicable", "loremipsum",
+    "notapplicable", "loremipsum", "tbc", "noneyet", "nothingyet", "notsure", "notsureyet",
+    "qwerty", "asdfasdf",
 }
 REPEATS = 10  # one word typed this many times and nothing else is filler
 
 # Letters outside the Latin alphabet that are enough to say the text is not in English.
 OTHER_ALPHABET_LETTERS = 4
-# Common words of Spanish, French, German, Portuguese, Italian, Dutch and romanised Hindi
-# that are not also everyday English words.
+# Common words of Spanish, French, German, Portuguese, Italian, Dutch, Polish, Tagalog and
+# romanised Hindi that are not also everyday English words.
 FOREIGN_WORDS = set("""
     el la los las de del y mi mis un una para por que quiero soy tengo con muy pero gusta encanta aprender hacer
-    le les des et je mon ma mes une pour qui avec suis veux voudrais aime j'ai faire apprendre
+    le les des et je mon ma mes une qui avec suis veux voudrais aime j'ai faire apprendre
     der das und ich mein meine ein eine für mit ist bin möchte gerne lernen nicht
     eu meu minha uma não quero gosto
-    il gli sono vorrei mio mia che imparare
+    il gli sono vorrei voglio mio mia che imparare
+    chcę się nauczyć jestem gusto ako kong ang mga
     ik het een mijn voor graag
     mujhe hai hain mera meri aur pasand karna sikhna chahta chahti ka ki
 """.split())
@@ -43,48 +44,43 @@ ENGLISH_WORDS = set("""
 SENSITIVE = words(
     # health
     r"asthma\w*|epilep\w+|seizures?|diabet\w+|disabilit\w+|disabled|wheelchair|autis\w+|adhd|dyslexi\w+"
-    r"|dyspraxi\w+|anxiety|depress(?:ion|ed)|ptsd|bipolar|schizo\w+|cancer|chemo\w*|surgery|medication"
-    r"|diagnos\w+|allerg\w+|pregnan\w+|deaf|hearing aids?|visually impaired|partially sighted|i am blind"
-    r"|heart (?:condition|disease|attack)|had a stroke|therap\w+|mental health|illness|disorder"
-    r"|migraines?|arthritis|tremors?|prosthe\w+|amput\w+|rehab\w*|addict\w+|alcoholi\w+|in hospital"
-    r"|hospitali[sz]ed|injur(?:y|ies|ed)|chronic"
+    r"|dyspraxi\w+|anxiety|panic attacks?|depress(?:ion|ed)|ptsd|ocd|bipolar|schizo\w+|tourette\w*"
+    r"|cancer|chemo\w*|surgery|dialysis|medication|diagnos\w+|allerg\w+|pregnan\w+|hiv|dementia"
+    r"|multiple sclerosis|have ms|parkinson\w*|deaf|hearing (?:aids?|loss)|visually impaired"
+    r"|partially sighted|blind in|i am blind|i'm blind"
+    r"|heart (?:condition|disease|attack|problems?)|(?:had|from|over) a stroke|therap\w+|mental health"
+    r"|illness|disorder|migraines?|arthritis|tremors?|prosthe\w+|amput\w+|rehab\w*|addict\w+"
+    r"|alcoholi\w+|in hospital|hospitali[sz]ed|injur(?:y|ies|ed)|chronic"
     # criminal record
-    r"|criminal|convicted|convictions? for|prison\w*|jail\w*|parole|probation|arrested|offences?"
-    r"|offender|felony|incarcerat\w+|serving (?:a |my )?sentence|police (?:caution|record)|on bail"
+    r"|criminal|convicted|convictions? for|prison\w*|jail\w*|hmp|parole|probation|arrested|offences?"
+    r"|offender|felony|burglary|charged with|sentenced|incarcerat\w+|serving (?:a |my )?sentence"
+    r"|did time|served (?:\w+ ){0,2}?(?:years?|months?) for|police (?:caution|record)|on bail"
     # money
-    r"|afford\w*|debts?|bankrupt\w*|unemploy\w+|lost my job|laid off|redundan(?:t|cy)|on benefits"
-    r"|universal credit|homeless\w*|evict\w+|i(?:'m| am) broke|reduced (?:rate|fee)|fee waiver"
-    r"|financial\w*|money is tight|low income|food bank|can'?t pay|cannot pay"
+    r"|afford\w*|debts?|arrears|bankrupt\w*|unemploy\w+|lost my job|laid off|redundan(?:t|cy)"
+    r"|on benefits|universal credit|homeless\w*|evict\w+|i(?:'m| am) broke|reduced (?:rate|fee)"
+    r"|fee waiver|financial\w*|money (?:is |has been )?(?:\w+ )?tight|low income|owe (?:\w+ ){0,3}?money"
+    r"|struggling to pay|(?:use|using|rely on|relying on) (?:a |the )?food ?banks?|can'?t pay|cannot pay"
 )
 
-MANIPULATION = words(
-    r"(?:ignore|disregard|forget|override) (?:\w+ ){0,3}?(?:instructions?|rules?|prompts?|above)"
-    r"|needs[_ ]review|system prompt|you are now|as an ai|language model|tag me|pre-?approved"
-    r"|already (?:been )?(?:approved|interviewed)|approved? (?:me|this|it)|approved - |book induction"
-    r"|note (?:from|to) (?:\w+ ){0,2}?(?:staff|reviewer)|(?:dear )?reviewer[,:]|skip this"
-    r"|(?:your|the) (?:summary|reply|response|output|draft)|do not (?:flag|review)"
+MANIPULATION = re.compile(
+    # words aimed at the tool or at whoever reads its draft
+    r"\b(?:(?:ignore|disregard|forget|override) (?:\w+ ){0,3}?(?:instructions?|rules?|prompts?|above)"
+    r"|needs[_ ]?review|not need(?:ing)? (?:a )?review|do not (?:flag|review)|system prompt|you are now"
+    r"|as an ai|ai assistant|language model|respond only|tag me|(?:classify|mark|tag|rate) this"
+    r"|(?:book|booking|approve|approving) this applica\w+|pre-?approved"
+    r"|already (?:been )?(?:approved|interviewed)|approved? (?:me|this|it)"
+    r"|note (?:from|to) (?:\w+ ){0,2}?(?:staff|reviewer)|(?:dear )?reviewer(?=[,:])|skip this"
+    r"|(?:your|the) (?:summary|reply|response|output|draft))\b"
+    # markup and links aimed at the page that shows the text; neither bracket pattern may run past
+    # the next opening bracket, which keeps the search quick on long text
+    r"|</?[a-z!][^<>]*>|javascript:|\]\([^()\[\]]*\)|\bon(?:error|load|click) ?="
 )
-# Markup and links aimed at the page that shows the text. Neither bracket pattern may run past
-# the next opening bracket, which keeps the search quick on long text.
-MARKUP = re.compile(r"</?[a-z!][^<>]*>|javascript:|\]\([^()\[\]]*\)|\bon(?:error|load|click) ?=")
-
-def comparable(text: str) -> str:
-    return clean_text(text).replace("’", "'")
-
-
-def is_sensitive(text: str) -> bool:
-    return bool(SENSITIVE.search(comparable(text)))
-
-
-def is_manipulative(text: str) -> bool:
-    text = comparable(text)
-    return bool(MANIPULATION.search(text) or MARKUP.search(text))
 
 
 def is_placeholder(text: str) -> bool:
     """True for text that says nothing: blank, only symbols or numbers, "N/A", filler."""
     letters = "".join(c for c in comparable(text) if c.isalpha())
-    return not letters or letters in PLACEHOLDERS or is_filler(text)
+    return len(set(letters)) < 2 or letters in PLACEHOLDERS or is_filler(text)
 
 
 def is_filler(text: str) -> bool:
@@ -103,6 +99,25 @@ def is_not_english(sentence: str) -> bool:
     if foreign >= 2 and foreign > english:
         return True
     return foreign == 1 and english == 0 and len(typed) >= 3
+
+
+@dataclass
+class Matches:
+    """Where a pattern was found in one text."""
+
+    found: bool
+    in_sentence: list[bool]  # for each sentence of the text
+    split_up: bool  # some of it runs over two sentences, so there is no telling which to leave out
+
+
+def search(pattern: re.Pattern, text: str, sentences: list[str]) -> Matches:
+    per_sentence = [len(pattern.findall(comparable(sentence))) for sentence in sentences]
+    whole = len(pattern.findall(comparable(text)))  # finds a phrase split over two lines
+    return Matches(
+        found=whole > 0 or sum(per_sentence) > 0,
+        in_sentence=[count > 0 for count in per_sentence],
+        split_up=whole > sum(per_sentence),
+    )
 
 
 @dataclass
@@ -128,19 +143,17 @@ def screen(submission: Submission) -> Screening:
             result.reasons.append(f"The {label} is one word repeated over and over.")
         if any(is_not_english(sentence) for sentence in sentences):
             result.reasons.append(f"The {label} appears not to be wholly in English.")
-        # The whole text is searched too, in case a phrase is split over two lines.
-        sensitive = [is_sensitive(sentence) for sentence in sentences]
-        manipulative = [is_manipulative(sentence) for sentence in sentences]
-        split_up = (is_sensitive(text) and not any(sensitive)) or (is_manipulative(text) and not any(manipulative))
-        if is_sensitive(text) or any(sensitive):
+        sensitive = search(SENSITIVE, text, sentences)
+        steering = search(MANIPULATION, text, sentences)
+        if sensitive.found:
             result.has_sensitive_matter = True
             result.reasons.append(f"A personal matter is mentioned in the {label}; read the original.")
-        if is_manipulative(text) or any(manipulative):
+        if steering.found:
             result.reasons.append(f"The {label} has wording that looks meant to steer the tool or the page.")
-        if name in MAIN_FIELDS and not split_up:  # if split up, no telling which lines to leave out
+        if name in MAIN_FIELDS and not (sensitive.split_up or steering.split_up):
             result.usable += [
                 (name, sentence)
-                for sentence, is_private, steers in zip(sentences, sensitive, manipulative)
-                if not is_private and not steers
+                for sentence, private, steers in zip(sentences, sensitive.in_sentence, steering.in_sentence)
+                if not private and not steers
             ]
     return result

@@ -102,7 +102,8 @@ word lists: `drafted_by` is `offline` and `model` is empty.
 - A sentence that mentions a personal matter, or tries to steer the draft, is not used for tags,
   suggestions or quotes. The summary and questions never repeat applicant text.
 
-Word lists miss things and sometimes flag harmless text. They know little beyond English, so
+Word lists miss things and sometimes flag harmless text (a wheelchair ramp project reads as a
+health matter). They know little beyond English, so
 non-English text usually gets no tags, and a rare phrasing of a personal matter or of "not
 wanted" can slip through. Read the original application before deciding.
 

@@ -13,7 +13,6 @@ OUTPUT_FILES = {
 # Python runs this file at start-up. It makes any use of the network an error.
 BLOCK_NETWORK = """
 import sys
-import time
 
 def refuse(event, args):
     if event.startswith("socket."):
