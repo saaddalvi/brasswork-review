@@ -13,7 +13,8 @@ Words such as *current application* and *superseded submission* are defined in
 ## Setup
 
 You need Python 3.11 or newer. Running the pipeline needs nothing else on macOS or Linux. Windows
-has no built-in time zone data, so there also run `pip install tzdata`.
+has no built-in time zone data, so there also run `pip install tzdata` (the test requirements
+include it).
 
 ## Run the pipeline
 
@@ -75,10 +76,10 @@ decision.
   the day. One that starts and ends at the same time covers nothing and counts as unreadable.
 - A day is a name such as `Sat` or `Saturday`, and a time is `HH:MM` on the 24-hour clock. A time
   zone is an IANA name such as `Europe/London`. Capitals do not matter.
-- With a missing or unknown time zone, the detail says whether the times would fit if they were in
-  the makerspace's zone. The free-text availability note is not interpreted.
-- The run stops with a message if `areas.json` has an unknown `slot_timezone` or an open slot that
-  is not a readable `[day, from, to]`.
+- With a missing or unknown time zone, the detail says whether any times given would fit if they
+  were in the makerspace's zone. The free-text availability note is not interpreted.
+- The run stops with a message if `areas.json` has an unknown `slot_timezone`, or an open area has
+  a slot that is not a readable `[day, from, to]`. The slots of other areas are not read.
 
 ## Tests and type check
 

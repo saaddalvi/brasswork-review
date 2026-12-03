@@ -20,6 +20,11 @@ def availability_check(tmp_path, windows, timezone="Asia/Kolkata", slots=None, a
     availability = {"timezone": timezone, "windows": windows}
     line = submission("APP-1", requested_areas=["ELEC"], availability=availability)
 
+    return availability_row(tmp_path, line, areas)
+
+
+def availability_row(tmp_path, line, areas=AREAS):
+    """Run one line asking for one area and return its availability result and detail."""
     result = run_pipeline(tmp_path, [line], areas=areas)
 
     assert result.returncode == 0, result.stderr
@@ -80,20 +85,32 @@ def test_two_short_overlaps_do_not_add_up(tmp_path):
 def test_no_windows_is_unclear(tmp_path, availability):
     line = submission("APP-1", availability=availability)
 
-    result = run_pipeline(tmp_path, [line])
+    result, detail = availability_row(tmp_path, line)
 
-    assert result.returncode == 0, result.stderr
-    (row,) = [row for row in read_csv(tmp_path, "rule_checks.csv") if row["check"] == "availability"]
-    assert (row["result"], row["detail"]) == ("unclear", "No availability windows are given.")
+    assert result == "unclear"
+    assert detail.startswith("No availability windows are given.")
 
 
 def test_a_written_availability_note_is_pointed_to_when_there_are_no_windows(tmp_path):
-    line = submission("APP-1", availability={"timezone": None, "windows": [], "notes": "weekday evenings"})
+    availability = {"timezone": "Asia/Kolkata", "windows": [], "notes": "weekday evenings"}
 
-    run_pipeline(tmp_path, [line])
+    _, detail = availability_row(tmp_path, submission("APP-1", availability=availability))
 
-    (row,) = [row for row in read_csv(tmp_path, "rule_checks.csv") if row["check"] == "availability"]
-    assert row["detail"] == "No availability windows are given. There is a written availability note to read."
+    assert detail == "No availability windows are given. There is a written availability note to read."
+
+
+@pytest.mark.parametrize(
+    "timezone, detail",
+    [
+        ("Asia/Kolkata", "No availability windows are given."),
+        (None, "No availability windows are given. Time zone is missing."),
+        ("Mars/Olympus", "No availability windows are given. Time zone 'Mars/Olympus' is not known."),
+    ],
+)
+def test_a_time_zone_to_follow_up_is_mentioned_even_without_windows(tmp_path, timezone, detail):
+    line = submission("APP-1", availability={"timezone": timezone, "windows": []})
+
+    assert availability_row(tmp_path, line) == ("unclear", detail)
 
 
 @pytest.mark.parametrize(
@@ -116,6 +133,12 @@ def test_a_window_that_cannot_be_read_is_unclear(tmp_path, bad):
 
     assert result == "unclear"
     assert detail.startswith("1 window cannot be read, the first being day ")
+
+
+def test_missing_parts_of_a_window_are_called_missing(tmp_path):
+    _, detail = availability_check(tmp_path, [{"to": " "}])
+
+    assert detail == "1 window cannot be read, the first being day missing, from missing, to missing."
 
 
 def test_an_unreadable_window_is_shown_as_typed(tmp_path):
@@ -307,3 +330,26 @@ def test_an_unknown_time_zone_is_unclear(tmp_path, timezone, shown):
     assert "If the times are in Asia/Kolkata, they would fit" in detail
     if shown:
         assert detail.startswith(f"Time zone {shown} is not known.")
+
+
+@pytest.mark.parametrize("open_slots", [None, "never", [["Sat", "00:00", "00:00"]]])
+def test_the_opening_hours_of_an_area_that_is_not_open_are_not_read(tmp_path, open_slots):
+    closed = area("LASER", "Laser cutter", status="closed")
+    closed["open_slots"] = open_slots
+    areas = {**AREAS, "areas": [*AREAS["areas"][:2], closed]}
+
+    result = run_pipeline(tmp_path, [submission("APP-1")], areas=areas)
+
+    assert result.returncode == 0, result.stderr
+
+
+@pytest.mark.parametrize("as_of", ["0001-01-01", "9999-12-28"])
+def test_an_export_date_at_the_edge_of_the_calendar_is_explained(tmp_path, as_of):
+    availability = {"timezone": "Asia/Kolkata", "windows": [window("Sat", "10:00", "12:00")]}
+    line = submission("APP-1", availability=availability)
+
+    result = run_pipeline(tmp_path, [line], areas={**AREAS, "as_of": as_of})
+
+    assert result.returncode == 1
+    assert "as_of" in result.stderr
+    assert "Traceback" not in result.stderr

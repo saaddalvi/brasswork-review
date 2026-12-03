@@ -11,7 +11,8 @@ from brasswork.cleaning import clean_text
 
 FULL_DAY_NAMES = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
 # Both "sat" and "saturday", numbered as date.weekday() numbers them.
-DAY_NUMBERS = {name: number for number, full in enumerate(FULL_DAY_NAMES) for name in (full, full[:3])}
+DAY_NUMBERS = {name: number for number, name in enumerate(FULL_DAY_NAMES)}
+DAY_NUMBERS.update({name[:3]: number for number, name in enumerate(FULL_DAY_NAMES)})
 MINUTES_IN_A_DAY = 24 * 60
 NOT_PLACES = {"localtime", "posixrules", "factory"}  # entries some computers list beside real zones
 
@@ -72,26 +73,30 @@ def zone_names() -> dict[str, str]:
 
 
 def overlap(window: WeeklyTime, window_zone: ZoneInfo, slot: WeeklyTime, slot_zone: ZoneInfo,
-            week_start: date) -> Overlap:
-    """The longest overlap of the window with the slot, in the week starting on week_start."""
-    longest = Overlap(0, window, slot, window)
+            week_start: date) -> Overlap | None:
+    """The longest overlap of the window with the slot in the week starting on week_start, if any."""
+    longest = None
     for slot_start, slot_end in occurrences(slot, slot_zone, week_start, days=7):
-        # Dates differ between zones, and times run past midnight, so look either side of the week.
-        for start, end in occurrences(window, window_zone, week_start - timedelta(days=2), days=11):
-            shared = int((min(end, slot_end) - max(start, slot_start)).total_seconds() // 60)
-            if shared > longest.minutes:
-                longest = Overlap(shared, window, slot, as_weekly(start, end, slot_zone))
+        # A window dated just outside the week can still reach into it: zones are up to about a
+        # day apart and a time can run past midnight. So take 2 extra days on each side.
+        for start, end in occurrences(window, window_zone, week_start - timedelta(days=2), days=2 + 7 + 2):
+            minutes = int((min(end, slot_end) - max(start, slot_start)).total_seconds() // 60)
+            if minutes > 0 and (longest is None or minutes > longest.minutes):
+                longest = Overlap(minutes, window, slot, as_weekly(start, end, slot_zone))
     return longest
 
 
 def occurrences(weekly: WeeklyTime, zone: ZoneInfo, first: date, days: int) -> list[tuple[datetime, datetime]]:
     """The start and end, in UTC, of each time it happens on the days from first."""
-    next_day = MINUTES_IN_A_DAY if weekly.end < weekly.start else 0
-    return [
-        (moment(day, weekly.start, zone), moment(day, weekly.end + next_day, zone))
-        for day in (first + timedelta(days=offset) for offset in range(days))
-        if day.weekday() == weekly.weekday
-    ]
+    end = weekly.end
+    if end < weekly.start:  # it runs past midnight
+        end += MINUTES_IN_A_DAY
+    found = []
+    for offset in range(days):
+        day = first + timedelta(days=offset)
+        if day.weekday() == weekly.weekday:
+            found.append((moment(day, weekly.start, zone), moment(day, end, zone)))
+    return found
 
 
 def moment(day: date, minutes: int, zone: ZoneInfo) -> datetime:

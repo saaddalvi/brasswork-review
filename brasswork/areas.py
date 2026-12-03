@@ -36,20 +36,10 @@ def read_areas(path: Path) -> AreasFile:
     """Read the areas file. Raises ValueError, saying what is wrong, if it cannot be used."""
     try:
         content = json.loads(path.read_text(encoding="utf-8-sig"))
-        areas = [
-            WorkArea(
-                area_id=required_text(item, "area_id"),
-                name=required_text(item, "name"),
-                status=required_text(item, "status"),
-                closed_until=item.get("closed_until") or "",
-                min_age=int(item["min_age"]),
-                guardian_below=int(item["guardian_below"]),
-                induction=required_text(item, "induction"),
-                open_slots=[required_slot(slot) for slot in item["open_slots"]],
-            )
-            for item in content["areas"]
-        ]
+        areas = [read_area(item) for item in content["areas"]]
         export_date = date.fromisoformat(content["as_of"])
+        if export_date.year in (date.min.year, date.max.year):  # no room to count weeks and years
+            raise ValueError(f"as_of {export_date} is at the very edge of the calendar")
         slot_zone = find_zone(content["slot_timezone"])
         if slot_zone is None:
             raise ValueError("slot_timezone is not a known time zone")
@@ -58,6 +48,23 @@ def read_areas(path: Path) -> AreasFile:
         raise ValueError(f"{path.name}: missing {error}") from error
     except (ValueError, TypeError, AttributeError, ArithmeticError, RecursionError) as error:
         raise ValueError(f"{path.name}: {error}") from error
+
+
+def read_area(item: dict) -> WorkArea:
+    area_id = required_text(item, "area_id")
+    status = required_text(item, "status")
+    # Only an open area's hours are ever compared, so only those have to be readable.
+    slots = item["open_slots"] if status == "open" else []
+    return WorkArea(
+        area_id=area_id,
+        name=required_text(item, "name"),
+        status=status,
+        closed_until=item.get("closed_until") or "",
+        min_age=int(item["min_age"]),
+        guardian_below=int(item["guardian_below"]),
+        induction=required_text(item, "induction"),
+        open_slots=[required_slot(slot) for slot in slots],
+    )
 
 
 def required_text(item: dict, key: str) -> str:

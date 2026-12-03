@@ -168,20 +168,30 @@ def check_availability(submission: Submission, area: WorkArea, areas_file: Areas
     """Pass means one window overlaps one open slot long enough, in the week from the export date."""
     availability = submission.record.get("availability") or {}
     windows = availability.get("windows") or []
-    if not windows:
-        note = "" if is_blank(availability.get("notes")) else " There is a written availability note to read."
-        return UNCLEAR, f"No availability windows are given.{note}"
-
     typed_zone = availability.get("timezone")
     zone = find_zone(typed_zone)
+    if zone:
+        zone_problem = ""
+    elif is_blank(typed_zone):
+        zone_problem = "Time zone is missing."
+    else:
+        zone_problem = f"Time zone {shown(typed_zone)} is not known."
+
+    if not windows:
+        note = "" if is_blank(availability.get("notes")) else "There is a written availability note to read."
+        return UNCLEAR, join_sentences("No availability windows are given.", zone_problem, note)
     if zone:
         return compare_windows(windows, zone, area, areas_file)
 
     # Say what the answer would be in the makerspace's own zone, but leave a person to confirm it.
-    result, detail = compare_windows(windows, areas_file.slot_zone, area, areas_file)
-    problem = "is missing" if is_blank(typed_zone) else f"{shown(typed_zone)} is not known"
+    makerspace = areas_file.slot_zone
+    result, detail = compare_windows(windows, makerspace, area, areas_file)
     would = {PASS: "they would fit", FAIL: "they would not fit", UNCLEAR: "it cannot be told whether they fit"}
-    return UNCLEAR, f"Time zone {problem}. If the times are in {areas_file.slot_zone.key}, {would[result]}: {detail}"
+    return UNCLEAR, f"{zone_problem} If the times are in {makerspace.key}, {would[result]}: {detail}"
+
+
+def join_sentences(*sentences: str) -> str:
+    return " ".join(sentence for sentence in sentences if sentence)
 
 
 def compare_windows(windows: list[dict], zone: ZoneInfo, area: WorkArea, areas_file: AreasFile) -> tuple[str, str]:
@@ -199,11 +209,13 @@ def compare_windows(windows: list[dict], zone: ZoneInfo, area: WorkArea, areas_f
             unreadable.append(item)
 
     makerspace = areas_file.slot_zone
-    best = max(
-        (overlap(w, zone, slot, makerspace, areas_file.export_date) for w in readable for slot in area.open_slots),
-        key=lambda found: found.minutes,
-        default=None,
-    )
+    best = None
+    for window in readable:
+        for slot in area.open_slots:
+            found = overlap(window, zone, slot, makerspace, areas_file.export_date)
+            if found and (best is None or found.minutes > best.minutes):
+                best = found
+
     if best and best.minutes >= NEEDED_OVERLAP:
         if zone.key == makerspace.key:
             return PASS, f"{best.window} overlaps the {best.slot} slot ({makerspace.key}) by {best.minutes} minutes."
@@ -212,11 +224,15 @@ def compare_windows(windows: list[dict], zone: ZoneInfo, area: WorkArea, areas_f
             f"and overlaps the {best.slot} slot by {best.minutes} minutes."
         )
 
-    too_short = f"overlaps an open slot by {NEEDED_OVERLAP} minutes"
+    needed = f"overlaps an open slot by {NEEDED_OVERLAP} minutes"
     if unreadable:  # it might be one that fits, so a person has to look
         counted = "1 window" if len(unreadable) == 1 else f"{len(unreadable)} windows"
-        first = ", ".join(f"{part} {shown(unreadable[0].get(part))}" for part in ("day", "from", "to"))
-        others = f" No other window {too_short}." if readable else ""
-        return UNCLEAR, f"{counted} cannot be read, the first being {first}.{others}"
+        first = ", ".join(f"{part} {shown_part(unreadable[0].get(part))}" for part in ("day", "from", "to"))
+        others = f"No other window {needed}." if readable else ""
+        return UNCLEAR, join_sentences(f"{counted} cannot be read, the first being {first}.", others)
     longest = best.minutes if best else 0
-    return FAIL, f"No window {too_short}; the longest overlap is {longest} minutes."
+    return FAIL, f"No window {needed}; the longest overlap is {longest} minutes."
+
+
+def shown_part(value: object) -> str:
+    return "missing" if is_blank(value) else shown(value)
