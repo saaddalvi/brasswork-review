@@ -4,6 +4,11 @@
 
 ### Added
 
+- Evaluation command: `python3 -m brasswork.evaluate --input <folder> --output <folder>
+  [--offline] [--runs <n>]` drafts the labelled sample with the pipeline's drafting code and
+  writes `eval.md`: tag exact-match rate, precision and recall for each tag, needs review
+  agreement, every wrong case, change between runs and time per draft. Raw results are saved for
+  each model, so that several appear side by side.
 - Drafting with a model through any OpenAI-compatible chat completions endpoint, set by
   `LLM_BASE_URL`, `LLM_MODEL` and `LLM_API_KEY`, with `.env.example`. A missing base URL or model
   name stops the run with a message.

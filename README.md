@@ -6,8 +6,8 @@ member. A model drafts; a person decides. Nothing here decides anything about an
 So far the pipeline reads the applications, sets aside unusable lines, handles people who
 applied more than once, checks whether each requested area is open, the applicant's age,
 any induction on record and whether their availability fits the opening hours, and drafts a note
-on each current application, with a model or without one. The review app and the evaluation are
-still to come.
+on each current application, with a model or without one. A second command measures the drafting
+on the labelled sample. The review app is still to come.
 Words such as *current application* and *superseded submission* are defined in
 [GLOSSARY.md](GLOSSARY.md).
 
@@ -179,6 +179,32 @@ export SSL_CERT_FILE=/etc/ssl/cert.pem
 
 For a server with its own certificate, set `SSL_CERT_FILE` to that certificate's file. Checking is
 never switched off.
+
+## Evaluate the drafting
+
+This drafts the labelled sample with the same code as the pipeline, three times over, and
+compares the tags and the needs review mark with the expected ones. Without a model:
+
+```sh
+python3 -m brasswork.evaluate --input data --output output --offline
+```
+
+With a model, set the variables as above and leave out `--offline`. `--runs` changes the number
+of runs. The input folder must hold `labelled_sample.jsonl` and `areas.json`.
+
+| Output file | Contents |
+| --- | --- |
+| `eval.md` | Tag exact-match rate, precision and recall for each tag, needs review agreement, every wrong case, change between runs and seconds per draft |
+| `eval/offline.json`, `eval/model-<name>.json` | The raw results: every draft of every run, with the seconds it took |
+
+`eval.md` is written from all the raw results in `eval/`, so evaluating one model after another
+puts them side by side. Evaluating a model again replaces its own file only. Results made from a
+different labelled sample are left out, and said to be. They do not record which version of the
+code made them, so run every model again after changing how drafts are made.
+
+A model draft that fell back to the offline drafter is scored like any other, and `eval.md` says
+how many did. If a whole run gets nothing from the model, the command stops and saves nothing.
+Times include retries and waits for a rate limit.
 
 ## Tests and type check
 
