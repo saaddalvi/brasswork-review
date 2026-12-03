@@ -2,16 +2,19 @@
 
 from dataclasses import dataclass
 from datetime import date
+from zoneinfo import ZoneInfo
 
 from brasswork.areas import AreasFile, WorkArea
 from brasswork.cleaning import clean_text, read_date
 from brasswork.ingest import Submission
+from brasswork.schedule import find_zone, overlap, read_weekly_time
 
 PASS = "pass"
 FAIL = "fail"
 UNCLEAR = "unclear"
 
 OLDEST_POSSIBLE_AGE = 120
+NEEDED_OVERLAP = 60  # minutes a window must share with an open slot
 LONGEST_SHOWN_VALUE = 40  # characters of a typed value repeated in a detail
 # Typed where a name should be. Compared on letters only, so "N/A" and "n.a." both read "na".
 NOT_NAMES = {"", "na", "nil", "none", "null"}
@@ -39,6 +42,7 @@ def checks_for(submission: Submission, areas_file: AreasFile) -> list[RuleCheck]
         if area and area.status == "open":  # nothing else matters for other areas
             results["age"] = check_age(submission, area, areas_file.export_date)
             results["induction"] = check_induction(submission, area, areas_file.export_date)
+            results["availability"] = check_availability(submission, area, areas_file)
         checks += [
             RuleCheck(submission.application_id, area_id, check, result, detail)
             for check, (result, detail) in results.items()
@@ -158,3 +162,61 @@ def last_valid_day(completed: date) -> date:
     """The 12-month anniversary. For 29 February that is 28 February of the next year."""
     day = 28 if (completed.month, completed.day) == (2, 29) else completed.day
     return completed.replace(year=completed.year + 1, day=day)
+
+
+def check_availability(submission: Submission, area: WorkArea, areas_file: AreasFile) -> tuple[str, str]:
+    """Pass means one window overlaps one open slot long enough, in the week from the export date."""
+    availability = submission.record.get("availability") or {}
+    windows = availability.get("windows") or []
+    if not windows:
+        note = "" if is_blank(availability.get("notes")) else " There is a written availability note to read."
+        return UNCLEAR, f"No availability windows are given.{note}"
+
+    typed_zone = availability.get("timezone")
+    zone = find_zone(typed_zone)
+    if zone:
+        return compare_windows(windows, zone, area, areas_file)
+
+    # Say what the answer would be in the makerspace's own zone, but leave a person to confirm it.
+    result, detail = compare_windows(windows, areas_file.slot_zone, area, areas_file)
+    problem = "is missing" if is_blank(typed_zone) else f"{shown(typed_zone)} is not known"
+    would = {PASS: "they would fit", FAIL: "they would not fit", UNCLEAR: "it cannot be told whether they fit"}
+    return UNCLEAR, f"Time zone {problem}. If the times are in {areas_file.slot_zone.key}, {would[result]}: {detail}"
+
+
+def compare_windows(windows: list[dict], zone: ZoneInfo, area: WorkArea, areas_file: AreasFile) -> tuple[str, str]:
+    """Compare the typed windows, taken to be in zone, with the area's open slots."""
+    if not area.open_slots:
+        return FAIL, "The area has no open slots."
+
+    readable = []
+    unreadable = []
+    for item in windows:
+        window = read_weekly_time(item.get("day"), item.get("from"), item.get("to"))
+        if window:
+            readable.append(window)
+        else:
+            unreadable.append(item)
+
+    makerspace = areas_file.slot_zone
+    best = max(
+        (overlap(w, zone, slot, makerspace, areas_file.export_date) for w in readable for slot in area.open_slots),
+        key=lambda found: found.minutes,
+        default=None,
+    )
+    if best and best.minutes >= NEEDED_OVERLAP:
+        if zone.key == makerspace.key:
+            return PASS, f"{best.window} overlaps the {best.slot} slot ({makerspace.key}) by {best.minutes} minutes."
+        return PASS, (
+            f"{best.window} ({zone.key}) is {best.converted} in {makerspace.key} "
+            f"and overlaps the {best.slot} slot by {best.minutes} minutes."
+        )
+
+    too_short = f"overlaps an open slot by {NEEDED_OVERLAP} minutes"
+    if unreadable:  # it might be one that fits, so a person has to look
+        counted = "1 window" if len(unreadable) == 1 else f"{len(unreadable)} windows"
+        first = ", ".join(f"{part} {shown(unreadable[0].get(part))}" for part in ("day", "from", "to"))
+        others = f" No other window {too_short}." if readable else ""
+        return UNCLEAR, f"{counted} cannot be read, the first being {first}.{others}"
+    longest = best.minutes if best else 0
+    return FAIL, f"No window {too_short}; the longest overlap is {longest} minutes."
