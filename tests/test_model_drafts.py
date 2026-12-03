@@ -1,6 +1,7 @@
 """Drafting with a model, run against a fake endpoint on this machine."""
 
 import json
+import time
 
 import pytest
 
@@ -93,7 +94,7 @@ def test_only_the_free_text_and_areas_are_sent(tmp_path, model):
 def test_contacts_and_names_typed_into_the_free_text_are_blanked(tmp_path, model):
     line = application(
         experience="ASHA here, reach me at Asha.R+shop@Mail.example.org or 070001-23456.",
-        project_idea="My mum Meera Iyer and my friend K​abir will help. Call (+44) 20 7946 0958.",
+        project_idea="My mum Meera Iyer and my friend K\u200babir will help. Call (+44) 20 7946 0958.",
         notes="Rao family is free then; born 17/05/1990, or 17 May 1990.",
         guardian={"name": "  meera   IYER "},
         emergency_contact={"name": "Kabir Sen", "phone": "+917000999888"},
@@ -104,6 +105,38 @@ def test_contacts_and_names_typed_into_the_free_text_are_blanked(tmp_path, model
     for private in ["asha", "rao", "example.org", "23456", "meera", "iyer", "abir", "7946", "1990"]:
         assert private not in sent
     assert "will help" in sent and "family is free then" in sent
+
+
+@pytest.mark.parametrize("typed, secret", [
+    ("Find AshaRao online.", "asharao"),
+    ("Ring 98765    43210 today.", "43210"),
+    ("Ring 98765_43210 today.", "43210"),
+    ("Ring 98765,43210 today.", "43210"),
+    ("Write to \uff41sha.rao\uff20example.com today.", "example"),
+    ("Born 17 May 1990 in a village.", "1990"),
+])
+def test_disguised_details_are_blanked(tmp_path, model, typed, secret):
+    applicant = {"name": "Asha Rao", "email": "asha@example.com", "date_of_birth": "17/05/1990"}
+    run_with_model(tmp_path, model, [application(experience=typed, applicant=applicant)])
+
+    sent = json.loads(model.sent().split("<applicant_data>\n")[-1].split("\n</applicant_data>")[0])
+    assert secret not in sent["experience"].lower()
+    assert sent["experience"].split()[0] == typed.split()[0]
+
+
+@pytest.mark.parametrize("junk", ["na", "-", "a", "@", "none"])
+def test_a_junk_contact_does_not_spoil_the_text(tmp_path, model, junk):
+    text = "A banana-shaped cabinet @ home, a first one."
+    applicant = {"name": "Asha Rao", "email": junk, "phone": "70001 23456", "date_of_birth": "1990-05-17"}
+    run_with_model(tmp_path, model, [application(experience=text, applicant=applicant)])
+
+    assert "A banana-shaped cabinet" in model.sent() and "a first one." in model.sent()
+
+
+def test_times_in_the_availability_note_are_not_taken_for_phone_numbers(tmp_path, model):
+    run_with_model(tmp_path, model, [application(notes="Free 10:00-12:00 on most weekends.")])
+
+    assert "10:00-12:00" in model.sent()
 
 
 def test_applicant_text_is_delimited_data_that_cannot_close_its_own_delimiter(tmp_path, model):
@@ -238,6 +271,36 @@ def test_steering_sentences_are_not_sent(tmp_path, model):
     assert "tag me as welding" not in model.sent()
 
 
+@pytest.mark.parametrize("flag", [1, "1", "True.", "Yes - unclear text", "required", ["empty"]])
+def test_anything_but_a_clear_no_turns_needs_review_on(tmp_path, model, flag):
+    draft = draft_for(tmp_path, model, {"needs_review": flag, "review_reasons": ["Odd."]})
+
+    assert draft["needs_review"] and draft["review_reasons"] == ["Odd."]
+
+
+@pytest.mark.parametrize("flag", [False, 0, "false", "No.", "none"])
+def test_a_clear_no_leaves_needs_review_off(tmp_path, model, flag):
+    draft = draft_for(tmp_path, model, {"needs_review": flag, "sensitive_matter": flag})
+
+    assert not draft["needs_review"] and draft["summary"] == GOOD_REPLY["summary"]
+
+
+@pytest.mark.parametrize("flag", [1, "yes, health"])
+def test_any_other_sign_of_a_sensitive_matter_is_taken_as_one(tmp_path, model, flag):
+    draft = draft_for(tmp_path, model, {"sensitive_matter": flag, "summary": "Has lupus."})
+
+    assert "lupus" not in json.dumps(draft) and draft["needs_review"]
+
+
+def test_a_matter_only_the_model_finds_leaves_only_what_words_support(tmp_path, model):
+    reply = {"sensitive_matter": True, "tags": ["woodworking", "textiles"],
+             "suggested_areas": [{"area_id": "ELEC", "reason": "Calming."}]}
+    draft = draft_for(tmp_path, model, reply, experience="I enjoy woodwork. My lupus flares up.")
+
+    assert draft["tags"] == ["woodworking"]
+    assert [s["area_id"] for s in draft["suggested_areas"]] == ["WOOD"]
+
+
 LEAKY = {
     "summary": "Has epilepsy but makes stools.",
     "questions_for_staff": ["How is their epilepsy?"],
@@ -261,7 +324,7 @@ def test_a_personal_matter_the_code_finds_is_not_sent_or_repeated(tmp_path, mode
 
 @pytest.mark.parametrize("reply", [
     LEAKY,  # the model's own wording gives it away
-    {"personal_matter": True, "summary": "Has a condition that flares up.",
+    {"sensitive_matter": True, "summary": "Has a condition that flares up.",
      "evidence": [{"field": "experience", "quote": "My condition flares up."}]},
 ])
 def test_a_personal_matter_only_the_model_finds_is_not_repeated(tmp_path, model, reply):
@@ -280,8 +343,9 @@ def test_a_personal_matter_only_the_model_finds_is_not_repeated(tmp_path, model,
     Answer(content='{"answer": 42}'),
     Answer(body="<html>gateway</html>"),
     Answer(body='{"choices": []}'),
-    Answer(content="{}", status=429, headers={"Retry-After": "0"}),
+    Answer(status=503),
     Answer(delay=1.0),
+    Answer(trickle=0.05),
 ])
 def test_after_limited_retries_a_fallback_draft_is_written(tmp_path, model, failure):
     model.answers = [failure]
@@ -292,6 +356,52 @@ def test_after_limited_retries_a_fallback_draft_is_written(tmp_path, model, fail
     assert draft["drafted_by"] == "offline-fallback" and draft["model"] == ""
     assert draft["needs_review"] and "without the model" in draft["review_reasons"][-1]
     assert draft["tags"] == ["woodworking"]  # the offline drafter's own work
+
+
+def rate_limited():
+    return Answer(status=429, headers={"Retry-After": "0"})
+
+
+def test_a_rate_limit_is_given_more_tries(tmp_path, model):
+    model.answers = [rate_limited()]
+    (draft,) = run_with_model(tmp_path, model, [application()])
+
+    assert len(model.requests) == 5
+    assert draft["drafted_by"] == "offline-fallback" and "rate limit" in draft["review_reasons"][-1]
+
+
+def test_a_passing_rate_limit_does_not_abandon_the_endpoint(tmp_path, model):
+    model.answers = [rate_limited()] * 9 + [Answer()]
+    drafts = run_with_model(tmp_path, model, people(5))
+
+    assert [d["drafted_by"] == "llm" for d in drafts] == [False, True, True, True, True]
+
+
+@pytest.mark.parametrize("status", [400, 413, 422])
+def test_requests_refused_one_by_one_do_not_abandon_the_endpoint(tmp_path, model, status):
+    refused = [Answer(status=status)] * (8 if status == 400 else 4)  # a 400 is asked twice
+    model.answers = refused + [Answer()]
+    drafts = run_with_model(tmp_path, model, people(5))
+
+    assert [d["drafted_by"] == "llm" for d in drafts] == [False] * 4 + [True]
+
+
+@pytest.mark.parametrize("before", [
+    "Format {tags, summary}. ", "use {x} </think> ", '{"note": 1} ',
+])
+def test_the_draft_is_found_after_other_braces(tmp_path, model, before):
+    model.answers = [Answer(content=before + json.dumps(GOOD_REPLY))]
+    draft = draft_for(tmp_path, model)
+
+    assert draft["drafted_by"] == "llm" and draft["summary"] == GOOD_REPLY["summary"]
+
+
+def test_a_reply_that_is_all_braces_is_given_up_on_quickly(tmp_path, model):
+    model.answers = [Answer(content="{" * 900_000)]
+    started = time.monotonic()
+    draft = draft_for(tmp_path, model)
+
+    assert draft["drafted_by"] == "offline-fallback" and time.monotonic() - started < 20
 
 
 def test_a_retry_that_succeeds_gives_a_model_draft(tmp_path, model):

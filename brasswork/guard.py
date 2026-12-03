@@ -8,25 +8,36 @@ from dataclasses import replace
 
 from brasswork.areas import AreasFile
 from brasswork.cleaning import clean_text
-from brasswork.drafting import Draft, data_doubts, staff_questions, suggest_areas, summarise
+from brasswork.drafting import (
+    BY_MODEL,
+    Draft,
+    data_doubts,
+    staff_questions,
+    suggest_areas,
+    summarise,
+    tags_with_evidence,
+)
 from brasswork.ingest import Submission
 from brasswork.model_input import ModelInput
 from brasswork.rules import RuleCheck
-from brasswork.screening import SENSITIVE, Screening
+from brasswork.screening import SENSITIVE, Screening, free_texts
 from brasswork.tags import TAG_WORDS
 
 PLAIN_REASON = "The model suggested this area."
+# What a model may write to say no. Anything else in a yes/no field counts as yes.
+NO_WORDS = {"false", "no", "none", "0", ""}
 
 
 def guarded_draft(reply: dict, sent: ModelInput, submission: Submission, areas_file: AreasFile,
                   checks: list[RuleCheck], screening: Screening, earlier_time_unusable: bool) -> Draft:
     tags = allowed_tags(reply.get("tags"))
     evidence, dropped_quote = exact_quotes(reply.get("evidence"), submission, sent)
-    suggested = open_areas(reply.get("suggested_areas"), areas_file)
+    suggested = open_suggestions(reply.get("suggested_areas"), areas_file)
     summary = text_of(reply.get("summary"))
     model_questions = texts_of(reply.get("questions_for_staff"))
     flagged = reply.get("needs_review")
-    model_reasons = texts_of(reply.get("review_reasons")) if says_yes(flagged) else []
+    asks_for_review = not says_no(flagged)
+    model_reasons = texts_of(reply.get("review_reasons")) if asks_for_review else []
 
     reasons = screening.reasons + data_doubts(submission, checks, earlier_time_unusable)
     if sent.was_cut:
@@ -35,22 +46,29 @@ def guarded_draft(reply: dict, sent: ModelInput, submission: Submission, areas_f
         reasons.append("A quote from the model is not word for word in the field it named, so it was dropped.")
     if flagged is None:
         reasons.append("The model did not say whether this needs review.")
-    elif says_yes(flagged) and not model_reasons:
+    elif asks_for_review and not model_reasons:
         model_reasons = ["The model asked for a person to read the original."]
 
-    # A personal matter may be found by the word lists, by the model, or in the model's own words.
+    # A sensitive matter may be found by the word lists, by the model, or in the model's own words.
     wording = [summary, *model_questions, *model_reasons, *(s["reason"] for s in suggested)]
-    model_found_one = says_yes(reply.get("personal_matter")) or any(map(mentions_personal_matter, wording))
-    if screening.has_sensitive_matter or model_found_one:
+    model_found_matter = (not says_no(reply.get("sensitive_matter"))
+                          or any(map(mentions_sensitive_matter, wording)))
+    if screening.has_sensitive_matter or model_found_matter:
         # None of the model's free wording is kept, so the matter cannot be repeated.
-        if not screening.has_sensitive_matter:
-            reasons.append("The model found what may be a personal matter; read the original.")
-            evidence = []  # any quote could be the matter itself
+        if screening.has_sensitive_matter:  # the model never saw the sentences the code found
+            suggested = [{**s, "reason": PLAIN_REASON} for s in suggested]
+        else:
+            # There is no telling which sentence it is, so any quote could be the matter itself,
+            # and only the tags that words in the text support are kept.
+            reasons.append("The model found what may be a sensitive matter; read the original.")
+            evidence = []
+            supported, _ = tags_with_evidence(screening.usable)
+            tags = [tag for tag in tags if tag in supported]
+            suggested = suggest_areas(submission, areas_file, tags)
+            screening = replace(screening, has_sensitive_matter=True)
         summary = ""
         model_questions = []
         model_reasons = []
-        suggested = [{**s, "reason": PLAIN_REASON} for s in suggested]
-        screening = replace(screening, has_sensitive_matter=True)
 
     reasons = list(dict.fromkeys(reasons + model_reasons))
     return Draft(
@@ -62,12 +80,15 @@ def guarded_draft(reply: dict, sent: ModelInput, submission: Submission, areas_f
         questions_for_staff=list(dict.fromkeys(staff_questions(screening, checks) + model_questions)),
         needs_review=bool(reasons),
         review_reasons=reasons,
-        drafted_by="llm",
+        drafted_by=BY_MODEL,
     )
 
 
-def says_yes(value: object) -> bool:
-    return value is True or clean_text(value) in ("true", "yes")
+def says_no(value: object) -> bool:
+    """True only for a missing value or a clear no, so that a muddled answer errs towards yes."""
+    if isinstance(value, str):
+        return clean_text(value).rstrip(".") in NO_WORDS
+    return not value
 
 
 def text_of(value: object) -> str:
@@ -83,7 +104,7 @@ def list_of_objects(value: object) -> list[dict]:
     return [item for item in value if isinstance(item, dict)] if isinstance(value, list) else []
 
 
-def mentions_personal_matter(text: str) -> bool:
+def mentions_sensitive_matter(text: str) -> bool:
     return SENSITIVE.search(clean_text(text)) is not None
 
 
@@ -99,11 +120,7 @@ def exact_quotes(value: object, submission: Submission, sent: ModelInput) -> tup
     A quote must be both in what the applicant typed and in what the model was shown, so it
     cannot come from a placeholder or from a sentence that was left out.
     """
-    typed = {
-        "experience": submission.record.get("experience") or "",
-        "project_idea": submission.record.get("project_idea") or "",
-        "availability.notes": (submission.record.get("availability") or {}).get("notes") or "",
-    }
+    typed = free_texts(submission)
     kept: list[dict] = []
     dropped = value is not None and not isinstance(value, list)
     for item in value if isinstance(value, list) else []:
@@ -118,7 +135,7 @@ def exact_quotes(value: object, submission: Submission, sent: ModelInput) -> tup
     return kept, dropped
 
 
-def open_areas(value: object, areas_file: AreasFile) -> list[dict]:
+def open_suggestions(value: object, areas_file: AreasFile) -> list[dict]:
     """The suggestions that name an open area, each once, under its official id."""
     suggested: dict[str, dict] = {}
     for item in list_of_objects(value):

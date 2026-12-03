@@ -131,7 +131,7 @@ Without `--offline`, each current application is drafted by the model: `drafted_
 requested areas (an unknown one only as "unknown area"), and the ids and names of the open areas.
 Nothing else from the application is sent. In the free text:
 
-- sentences that mention a personal matter, or seem meant to steer the draft, are left out;
+- sentences that mention a sensitive matter, or seem meant to steer the draft, are left out;
 - email addresses, runs of seven or more digits, the applicant's, guardian's and emergency
   contact's names (whole or in part), and the usual ways of writing the birth date are blanked;
 - each field is cut after 4000 characters.
@@ -146,16 +146,20 @@ obey, and its reply is never trusted.
 - A quote that is not word for word in the field it names is dropped, and the draft needs review.
 - Missing fields are filled by code.
 - Code turns needs review on for the same reasons as offline; the model can add reasons but never
-  turn it off.
-- If a personal matter is found by the word lists, by the model, or in the model's wording, the
-  summary and questions are written by code and the model's reasons are dropped.
+  turn it off. Anything from the model other than a clear no counts as asking for review.
+- If a sensitive matter is found by the word lists, by the model, or in the model's wording, the
+  summary is written by code and the model's questions and reasons are dropped. When the word
+  lists missed it, quotes are dropped too, tags are kept only where words in the text support
+  them, and suggestions are made from those tags.
 
-**When it fails:** a timeout, rate limit, server error or unreadable reply is tried 3 times in
-all, waiting between tries (for a rate limit, as long as the endpoint asks, up to 60 seconds). An
-error that asking again cannot fix, such as a refused key, is not retried. The application then
-gets an offline draft with `drafted_by` `offline-fallback`, needing review. If the endpoint
-itself fails for 3 applications in a row, the rest are not tried and all get fallback drafts.
-The run's summary counts the fallbacks and gives the latest failure.
+**When it fails:** a timeout, server error or unreadable reply is tried 3 times in all, and a rate
+limit 5 times, waiting between tries (for a rate limit, as long as the endpoint asks, up to 60
+seconds). An error that asking again cannot fix, such as a refused key, is not retried. A request
+called bad (HTTP 400) is first asked again without the optional settings. The application then
+gets an offline draft with `drafted_by` `offline-fallback`, needing review. If the endpoint itself
+fails for 3 applications in a row, the rest are not tried and all get fallback drafts. Unreadable
+replies and refused single requests (HTTP 400, 413, 422) do not count towards this. The run's
+summary counts the fallbacks and gives the latest failure.
 
 ## Tests and type check
 

@@ -18,14 +18,14 @@ GOOD_REPLY = {
     "questions_for_staff": ["How big should the table be?"],
     "needs_review": False,
     "review_reasons": [],
-    "personal_matter": False,
+    "sensitive_matter": False,
 }
 
 
 class Answer:
     """What the fake endpoint sends back to one request."""
 
-    def __init__(self, reply=None, *, content=None, body=None, status=200, headers=None, delay=0.0):
+    def __init__(self, reply=None, *, content=None, body=None, status=200, headers=None, delay=0.0, trickle=0.0):
         if content is None:
             content = json.dumps(GOOD_REPLY if reply is None else reply)
         if body is None:
@@ -34,6 +34,7 @@ class Answer:
         self.status = status
         self.headers = headers or {}
         self.delay = delay
+        self.trickle = trickle  # seconds before each byte of the body
 
 
 class FakeModel:
@@ -55,7 +56,11 @@ class FakeModel:
                         self.send_header(name, value)
                     self.send_header("Content-Length", str(len(answer.body)))
                     self.end_headers()
-                    self.wfile.write(answer.body)
+                    if not answer.trickle:
+                        self.wfile.write(answer.body)
+                    for byte in answer.body if answer.trickle else b"":
+                        time.sleep(answer.trickle)
+                        self.wfile.write(bytes([byte]))
                 except OSError:
                     pass  # the pipeline stopped waiting
 

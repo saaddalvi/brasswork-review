@@ -130,11 +130,16 @@ class Screening:
     safe_texts: dict[str, str] = field(default_factory=dict)  # each text, without what a model must not see
 
 
-def screen(submission: Submission) -> Screening:
+def free_texts(submission: Submission) -> dict[str, str]:
+    """Everything the applicant wrote freely, by field name."""
     record = submission.record
     texts = {name: record.get(name) or "" for name in MAIN_FIELDS}
     texts["availability.notes"] = (record.get("availability") or {}).get("notes") or ""
+    return texts
 
+
+def screen(submission: Submission) -> Screening:
+    texts = free_texts(submission)
     result = Screening(has_text=any(not is_placeholder(texts[name]) for name in MAIN_FIELDS))
     if not result.has_text:
         result.reasons.append("There is no usable text in the experience or project idea.")

@@ -9,11 +9,11 @@ from dataclasses import asdict
 from pathlib import Path
 
 from brasswork.areas import AreasFile, read_areas
-from brasswork.drafting import Draft, offline_draft
+from brasswork.drafting import BY_CODE_AFTER_FAILURE, Draft, offline_draft
 from brasswork.identity import SupersededSubmission, resolve_repeats
 from brasswork.ingest import Submission, read_applications
 from brasswork.model_client import read_settings
-from brasswork.model_drafting import FALLBACK, ModelDrafter
+from brasswork.model_drafting import ModelDrafter
 from brasswork.rules import RuleCheck, check_applications
 
 PROGRESS_EVERY = 10  # applications, when a model makes drafting slow
@@ -78,7 +78,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"Current applications: {len(current)}")
     print(f"Drafts: {len(drafts)}, of which {sum(d.needs_review for d in drafts)} need review")
     if drafter:
-        fallbacks = sum(d.drafted_by == FALLBACK for d in drafts)
+        fallbacks = sum(d.drafted_by == BY_CODE_AFTER_FAILURE for d in drafts)
         print(f"Drafted by the model: {len(drafts) - fallbacks}, offline fallback: {fallbacks}")
         if drafter.last_failure:
             print(f"The latest model failure: {drafter.last_failure}.")
