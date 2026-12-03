@@ -73,3 +73,19 @@
 - **Change:** each fault got a failing test first. The word lists were widened, the copied
   phrases and test sentences were replaced, and the slow searches were rewritten. Word lists
   still miss things, which the README says.
+
+### 7. Its model drafting let disguised contacts through and could ignore the model asking for review (ticket 05)
+
+- **What happened:** the AI's code sent a name run together ("AshaRao" style), phone numbers
+  typed with commas or wide gaps, full-width email addresses and a birth date typed as
+  day/month/year. A junk email value such as `na` blanked those letters all through the text. A
+  `needs_review` of `1` or "yes, unclear" left the mark off. A short rate limit or a few refused
+  requests made it give up on a working endpoint, a slowly trickling reply could outlast the
+  timeout, and a draft after a stray brace was thrown away.
+- **How it was noticed:** a separate AI review of the code against the spec, which ran small
+  invented inputs against a fake model server. All its tests had passed before that.
+- **Change:** each fault got a failing test first. Blanking was widened and junk contacts are
+  ignored, only a clear no leaves needs review off, rate limits get more tries, refused single
+  requests no longer count against the endpoint, each reply has an overall time limit, and the
+  draft is looked for after other braces.
+

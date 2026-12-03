@@ -6,8 +6,8 @@ member. A model drafts; a person decides. Nothing here decides anything about an
 So far the pipeline reads the applications, sets aside unusable lines, handles people who
 applied more than once, checks whether each requested area is open, the applicant's age,
 any induction on record and whether their availability fits the opening hours, and drafts a note
-on each current application without a model. Drafting with a model, the review app and the
-evaluation are still to come.
+on each current application, with a model or without one. The review app and the evaluation are
+still to come.
 Words such as *current application* and *superseded submission* are defined in
 [GLOSSARY.md](GLOSSARY.md).
 
@@ -19,17 +19,32 @@ include it).
 
 ## Run the pipeline
 
-From this folder:
+From this folder, without a model:
 
 ```sh
 python3 -m brasswork --input data --output output --offline
 ```
 
+With a model, set the endpoint first and leave out `--offline`:
+
+```sh
+cp .env.example .env    # then fill it in; .env is never committed
+set -a; source .env; set +a
+python3 -m brasswork --input data --output output
+```
+
+| Variable | Meaning |
+| --- | --- |
+| `LLM_BASE_URL` | Base address of an OpenAI-compatible API, such as `http://127.0.0.1:8080/v1`. `/chat/completions` is added to it. Required. |
+| `LLM_MODEL` | Model name to ask for. Required. |
+| `LLM_API_KEY` | Sent as a bearer token. Leave empty for a local server that needs none. |
+| `LLM_TIMEOUT_SECONDS` | Optional: how long to wait for one reply. 60 if not set. |
+
 | Option | Meaning |
 | --- | --- |
 | `--input` | Folder holding `applications.jsonl` and `areas.json`. It is only read, never changed. |
 | `--output` | Folder to write the results to. It is created if needed. |
-| `--offline` | Make no network calls and need no key. Model drafting is not built yet, so for now the drafts are made the same way without it. |
+| `--offline` | Make no network calls, need no key, and draft by code alone. |
 
 | Output file | Contents |
 | --- | --- |
@@ -106,6 +121,45 @@ Word lists miss things and sometimes flag harmless text (a wheelchair ramp proje
 health matter). They know little beyond English, so
 non-English text usually gets no tags, and a rare phrasing of a personal matter or of "not
 wanted" can slip through. Read the original application before deciding.
+
+## Model drafts
+
+Without `--offline`, each current application is drafted by the model: `drafted_by` is `llm` and
+`model` is `LLM_MODEL`. Rule checks are still made by code, and their results are not sent.
+
+**What is sent:** the experience, the project idea, the availability note, the ids of the
+requested areas (an unknown one only as "unknown area"), and the ids and names of the open areas.
+Nothing else from the application is sent. In the free text:
+
+- sentences that mention a sensitive matter, or seem meant to steer the draft, are left out;
+- email addresses, runs of seven or more digits, the applicant's, guardian's and emergency
+  contact's names (whole or in part), and the usual ways of writing the birth date are blanked;
+- each field is cut after 4000 characters.
+
+Blanking is by pattern, so it can miss a contact spelt out in words, a nickname, a misspelt name
+or another person's name. It can also blank harmless text, such as a name that is also a word.
+
+**What is checked:** the applicant's text is passed as marked data that the model is told not to
+obey, and its reply is never trusted.
+
+- Tags outside the allowed list, and suggested areas that are closed or unknown, are dropped.
+- A quote that is not word for word in the field it names is dropped, and the draft needs review.
+- Missing fields are filled by code.
+- Code turns needs review on for the same reasons as offline; the model can add reasons but never
+  turn it off. Anything from the model other than a clear no counts as asking for review.
+- If a sensitive matter is found by the word lists, by the model, or in the model's wording, the
+  summary is written by code and the model's questions and reasons are dropped. When the word
+  lists missed it, quotes are dropped too, tags are kept only where words in the text support
+  them, and suggestions are made from those tags.
+
+**When it fails:** a timeout, server error or unreadable reply is tried 3 times in all, and a rate
+limit 5 times, waiting between tries (for a rate limit, as long as the endpoint asks, up to 60
+seconds). An error that asking again cannot fix, such as a refused key, is not retried. A request
+called bad (HTTP 400) is first asked again without the optional settings. The application then
+gets an offline draft with `drafted_by` `offline-fallback`, needing review. If the endpoint itself
+fails for 3 applications in a row, the rest are not tried and all get fallback drafts. Unreadable
+replies and refused single requests (HTTP 400, 413, 422) do not count towards this. The run's
+summary counts the fallbacks and gives the latest failure.
 
 ## Tests and type check
 

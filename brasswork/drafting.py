@@ -11,6 +11,10 @@ from brasswork.screening import Screening, screen
 from brasswork.tags import TAG_WORDS, find_tags
 
 LONGEST_QUOTE = 200  # characters
+# The values of drafted_by.
+BY_MODEL = "llm"
+BY_CODE = "offline"
+BY_CODE_AFTER_FAILURE = "offline-fallback"
 # What to ask the applicant when a check could not be settled.
 QUESTIONS = {
     "age": "Can they confirm their date of birth and age?",
@@ -31,7 +35,7 @@ class Draft:
     questions_for_staff: list[str] = field(default_factory=list)
     needs_review: bool = False
     review_reasons: list[str] = field(default_factory=list)
-    drafted_by: str = "offline"
+    drafted_by: str = BY_CODE
     model: str = ""
 
 

@@ -46,7 +46,7 @@ def submission(application_id, name="Asha Rao", email="asha@example.com", phone=
     return record
 
 
-def run_pipeline(tmp_path, lines, areas=AREAS):
+def run_pipeline(tmp_path, lines, areas=AREAS, offline=True, env=None):
     """Write the lines as applications.jsonl, run the command and return its result.
 
     A line may be a dict (written as JSON), a str or raw bytes (written as they are).
@@ -63,13 +63,15 @@ def run_pipeline(tmp_path, lines, areas=AREAS):
         encoded.append(line + b"\n")
     (input_folder / "applications.jsonl").write_bytes(b"".join(encoded))
     (input_folder / "areas.json").write_text(areas if isinstance(areas, str) else json.dumps(areas))
-    return run_command("--input", input_folder, "--output", tmp_path / "output", "--offline")
+    flags = ["--offline"] if offline else []
+    return run_command("--input", input_folder, "--output", tmp_path / "output", *flags, env=env)
 
 
-def run_command(*arguments):
+def run_command(*arguments, env=None):
     return subprocess.run(
         [sys.executable, "-m", "brasswork", *map(str, arguments)],
         cwd=PROJECT_ROOT,
+        env=env,
         capture_output=True,
         text=True,
     )
