@@ -12,6 +12,15 @@
 
 ### Added
 
+- Decisions in the review app: book an induction, ask for more information, or decline with a
+  reason, with the staff member's name and nothing chosen beforehand. Booking despite a failed or
+  unclear `area_open`, `age` or `availability` check needs a tick and a note. Decisions are only
+  ever added, never changed, in `decisions.sqlite`, which a new pipeline run leaves alone. Each records
+  the submission time of the version decided on. The page shows the history, points out a newer
+  version under the same id, and shows decisions on the person's superseded submissions. The
+  decision state on the list and its filter follow recorded decisions.
+- `decisions.csv` export of every decision, with the current one marked and formula-like cells
+  neutralised.
 - Review app: `python3 -m brasswork.app --output <folder>` serves the pipeline's output on
   this computer only. A list of current applications shows areas, draft tags, needs review, rule
   problems and decision state, with filters for each and a text search. Each application's page

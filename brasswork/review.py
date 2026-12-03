@@ -5,6 +5,7 @@ import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from brasswork.decisions import DECISION_TYPES
 from brasswork.drafting import BY_CODE, BY_CODE_AFTER_FAILURE, BY_MODEL
 
 # What the app reads from the pipeline's output folder.
@@ -19,13 +20,10 @@ DRAFTED_BY = {
 }
 # A failed induction check only means one must be booked, which is the normal case.
 NORMAL_FAILURES = {"induction"}
+# Booking despite one of these checks failing or being unclear needs a tick and a note.
+CHECKS_TO_OVERRIDE = {"area_open", "age", "availability"}
 # The decision states an application can be in, and how the app names them.
-DECISION_STATES = {
-    "undecided": "Not decided",
-    "book": "Book an induction",
-    "more-information": "Ask for more information",
-    "decline": "Decline",
-}
+DECISION_STATES = {"undecided": "Not decided", **DECISION_TYPES}
 
 
 class OutputNotReady(Exception):
@@ -52,6 +50,7 @@ class Application:
     record: dict
     draft: dict
     checks: list[RuleCheck] = field(default_factory=list)
+    decision: str = "undecided"  # a key of DECISION_STATES: the latest decision recorded on this id
 
     @property
     def name(self) -> str:
@@ -75,9 +74,15 @@ class Application:
         return [check for check in self.checks if check.is_problem]
 
     @property
-    def decision(self) -> str:
-        """A key of DECISION_STATES."""
-        return "undecided"  # decisions are recorded from ticket 09 on
+    def checks_to_override(self) -> list[RuleCheck]:
+        """The failed or unclear checks that a booking must acknowledge."""
+        return [c for c in self.checks if c.check in CHECKS_TO_OVERRIDE and c.result in ("fail", "unclear")]
+
+    @property
+    def submitted_at(self) -> str:
+        """The submission time as typed, which tells this version apart from others under the same id."""
+        value = self.record.get("submitted_at")
+        return value if isinstance(value, str) else json.dumps(value)
 
     def contains(self, text: str) -> bool:
         """Whether any text of the application or its draft summary holds text, ignoring case."""

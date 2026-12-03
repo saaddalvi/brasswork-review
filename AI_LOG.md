@@ -141,3 +141,16 @@
 - **Also noticed:** to check that the escaping tests could fail, the AI first turned escaping off
   in a way that changed nothing, because the field macro escapes in its own template. It found
   this when the test still passed, and broke the escaping where the text is printed instead.
+
+### 12. Its decision store wrote a file when staff only looked at pages (ticket 09)
+
+- **What happened:** the AI's decision store created the database and its table every time it
+  was opened, including on a read. Just opening the list, an application or the export made
+  `decisions.sqlite` in the output folder, before anyone had decided anything. The README it wrote
+  in the same change said the app only writes that file to record decisions. All its tests passed,
+  because none checked what a page view leaves on disk.
+- **How it was noticed:** a separate AI review of the code against the spec, which saw that the
+  table was set up on every read.
+- **Change:** a failing test came first: it opens every page and the export, then checks that the
+  output folder is unchanged. Reading now returns no decisions while the file does not exist,
+  and the file is made only when the first decision is recorded.
