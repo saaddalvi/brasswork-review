@@ -4,7 +4,7 @@
 {% block main %}
 {% set draft = application.draft %}
 <h1>{{ application.application_id }}: {{ application.name or "(no name)" }}</h1>
-<p>Decision: {{ decision_states[application.decision] }}</p>
+<p>Decision: {{ decision_states[application.decision] }} · <a href="#decision">Record a decision</a></p>
 {% if earlier_submissions %}
 <p>This replaced earlier submissions from the same person:
   {% for earlier in earlier_submissions %}<a href="{{ url_for('superseded_page', line_number=earlier.line_number) }}">line {{ earlier.line_number }}</a>{{ ", " if not loop.last }}{% endfor %}.
@@ -59,4 +59,71 @@
     </section>
   </div>
 </div>
+
+<section id="decision" class="decision">
+  <h2>Your decision</h2>
+  <p>Yours alone: nothing here is chosen for you from the draft. Each decision is added to the
+  history below, and the latest one is current.</p>
+  {% if errors %}
+  <ul id="errors" class="errors">{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul>
+  {% endif %}
+  <form method="post" action="{{ url_for('decide', id=application.application_id) }}">
+    <fieldset>
+      <legend>Decision</legend>
+      {% for value, label in decision_types.items() %}
+      <label><input type="radio" name="decision" value="{{ value }}"{{ " checked" if form.decision == value }}> {{ label }}</label>
+      {% endfor %}
+    </fieldset>
+    {% if application.checks_to_override %}
+    <div class="override">
+      <p>These checks failed or are unclear. Booking is still allowed, but needs a tick and a note saying why:</p>
+      <ul>{% for check in application.checks_to_override %}<li>{{ check.area_id }} {{ check.check }}: {{ check.result }}</li>{% endfor %}</ul>
+      <label><input type="checkbox" name="acknowledged" value="yes"{{ " checked" if form.acknowledged }}>
+        I have read these checks and want to book anyway</label>
+    </div>
+    {% endif %}
+    <label>Reason or note <span class="blank">(a decline needs a reason)</span>
+      <textarea name="note" rows="3">{{ form.note }}</textarea></label>
+    <label>Your name <input type="text" name="staff" value="{{ form.staff }}"></label>
+    <button type="submit">Record decision</button>
+  </form>
+
+  <h3>History</h3>
+  {% set current = history[-1] if history %}
+  {% if current and current.submitted_at != application.submitted_at %}
+  <p id="newer-version" class="warning">The current decision was made on the version submitted at
+    {{ current.submitted_at }}. A newer submission under the same id, submitted at
+    {{ application.submitted_at }}, is the one shown here.</p>
+  {% endif %}
+  {% if history %}
+  {{ decision_table("history", history, application) }}
+  {% else %}
+  <p>No decision yet.</p>
+  {% endif %}
+
+  {% if earlier_decisions %}
+  <h3>Decisions on earlier submissions</h3>
+  <p>Made on submissions from the same person that this application replaced.</p>
+  {{ decision_table("earlier-decisions", earlier_decisions, application) }}
+  {% endif %}
+</section>
 {% endblock %}
+
+{% macro decision_table(table_id, decisions, application) %}
+<table id="{{ table_id }}">
+  <tr>
+    <th>Application</th><th>Decided at (UTC)</th><th>Current</th><th>Decision</th><th>Reason or note</th><th>Staff</th>
+    <th>Override</th><th>Version decided on</th>
+  </tr>
+  {% for d in decisions | reverse %}
+  <tr>
+    <td>{{ d.application_id }}</td><td>{{ d.decided_at }}</td>
+    <td>{{ "Yes" if loop.first and table_id == "history" }}</td>
+    <td>{{ d.label }}</td>
+    <td class="text">{{ d.note }}</td><td>{{ d.staff }}</td>
+    <td>{% if d.override_acknowledged %}Acknowledged: {{ d.overridden_checks }}{% endif %}</td>
+    <td>submitted {{ d.submitted_at }}{% if table_id == "history" and d.submitted_at != application.submitted_at %} (earlier version){% endif %}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endmacro %}

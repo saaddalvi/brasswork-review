@@ -5,6 +5,7 @@
 {% block title %}Applications{% endblock %}
 {% block main %}
 <h1>Current applications</h1>
+<p><a href="{{ url_for('export_decisions') }}" download>Export all decisions to decisions.csv</a></p>
 <form method="get" class="filters">
   <label>Area
     <select name="area">

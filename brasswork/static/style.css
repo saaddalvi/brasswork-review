@@ -19,3 +19,10 @@ tr.fail td:nth-child(3) { color: #a40000; font-weight: 600; }
 tr.unclear td:nth-child(3) { color: #8a5a00; font-weight: 600; }
 .draft { margin-top: 1.5rem; padding: 0 1rem 1rem; border: 2px dashed #8a5a00; background: #fffbea; }
 .draft .warning { font-weight: 600; color: #8a5a00; }
+.decision { margin-top: 1.5rem; padding: 0 1rem 1rem; border: 2px solid #2b3a4a; background: #fff; }
+.decision form { display: flex; flex-direction: column; gap: 0.6rem; max-width: 40rem; }
+.decision fieldset label { margin-right: 1rem; }
+.decision textarea, .decision input[type=text] { display: block; width: 100%; }
+.override { border-left: 4px solid #8a5a00; padding-left: 0.75rem; }
+.errors { color: #a40000; font-weight: 600; }
+.warning { font-weight: 600; color: #8a5a00; }

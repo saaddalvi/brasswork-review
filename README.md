@@ -7,8 +7,8 @@ So far the pipeline reads the applications, sets aside unusable lines, handles p
 applied more than once, checks whether each requested area is open, the applicant's age,
 any induction on record and whether their availability fits the opening hours, and drafts a note
 on each current application, with a model or without one. A second command measures the drafting
-on the labelled sample. A local web app shows the results to staff; recording decisions in it is
-still to come.
+on the labelled sample. A local web app shows the results to staff, who record their own
+decisions in it and export them.
 Words such as *current application* and *superseded submission* are defined in
 [GLOSSARY.md](GLOSSARY.md).
 
@@ -73,7 +73,9 @@ python3 -m brasswork.app --output output
 
 Then open <http://127.0.0.1:5050>. The app listens on this computer only, never on the network;
 `--port` picks another port. It reads the output folder on every page, so a new pipeline run shows
-without a restart, and it never changes the folder.
+without a restart. The only file it writes is the decisions database, `decisions.sqlite` in the
+output folder, or the file `--decisions` names. The pipeline never touches it, so decisions survive
+a new run. It holds staff names and is kept out of git.
 
 - **Applications** lists every current application with its areas, draft tags, needs review,
   rule problems and decision state. Filter by area, tag, needs review, rule result, decision
@@ -82,11 +84,26 @@ without a restart, and it never changes the folder.
 - An application's page shows every field as submitted, its rule checks, and the draft, which is
   labelled as a suggestion and not a decision, with how it was made and by which model. It links
   to any earlier submissions it replaced.
+- Below them, a staff member records their own **decision**: book an induction, ask for more
+  information, or decline. Nothing is chosen beforehand, and the draft never fills anything in.
+  Every decision needs the staff member's name, and a decline needs a reason. Booking when an
+  `area_open`, `age` or `availability` check failed or is unclear needs a tick and a note saying
+  why; it is never blocked. A missing induction needs nothing: booking one is the normal case.
+- Decisions are only ever added, never changed, and the latest one is current. The **history**
+  shows each with its time, staff member, note, any checks it overrode, and the `submitted_at` of
+  the version decided on. If the person has since sent a newer version under the same id, the page
+  says so. Decisions made on a person's superseded submissions are shown on their current
+  application.
+- **Export all decisions to decisions.csv**, on the applications list, downloads every decision
+  with `application_id`, `submitted_at`, `decision`, `reason_or_note`, `staff`,
+  `override_acknowledged`, `overridden_checks`, `decided_at` (UTC) and `current` (`yes` for the
+  latest per application). A cell that a spreadsheet could run as a formula gets a `'` in front.
 - **Rejected lines** and **Superseded submissions** list what the pipeline set aside, and a
   superseded submission can be read in full, so staff can check nothing was set aside wrongly.
 
 All applicant and model text is shown as plain text: markup, links and Markdown in it are shown,
-never run or followed. Pages also forbid scripts and anything loaded from another site. If a page
+never run or followed. Pages also forbid scripts and anything loaded from another site, and a
+decision sent from another site's page is refused. If a page
 says the results are not ready, the pipeline is rewriting the folder: reload in a moment.
 
 ## How repeat applicants are recognised
