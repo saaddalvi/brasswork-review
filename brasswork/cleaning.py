@@ -1,6 +1,7 @@
 """Tidy up typed text so that disguised or messy values can be compared."""
 
 import unicodedata
+from datetime import date
 
 # Characters that take up no space on screen but are not in Unicode's "format" (Cf) group.
 OTHER_INVISIBLE = {"͏", "ᅟ", "ᅠ", "឴", "឵", "ㅤ", "ﾠ"}
@@ -32,3 +33,11 @@ def clean_text(value: object) -> str:
     # Normalise after removing, so that a letter and its accent can join up again.
     value = unicodedata.normalize("NFKC", value)
     return " ".join(value.casefold().split())
+
+
+def read_date(value: object) -> date | None:
+    """A typed date such as 2026-03-17, or None if it is not a real date."""
+    try:
+        return date.fromisoformat(clean_text(value))
+    except ValueError:
+        return None

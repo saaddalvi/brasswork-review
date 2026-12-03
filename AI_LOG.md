@@ -35,3 +35,15 @@
 - **Change:** each fault got a failing test first. Reused ids are now rejected one at a time
   with regrouping, a submission without a birth date joins the one date it matches, and
   hidden characters are removed before normalising.
+
+### 4. Its rule checks let one odd value stop the run, and "N/A" count as a guardian (ticket 02)
+
+- **What happened:** the AI's code repeated typed values in the check details, so a very deeply
+  nested `stated_age` or `completed_on` crashed the run with no output files. Any non-blank
+  guardian name counted, including `N/A` and `-`. An `areas.json` with a null induction code was
+  accepted, and a record with no code then counted as a valid induction.
+- **How it was noticed:** a separate AI review of the code against the spec, which ran small
+  invented inputs.
+- **Change:** each fault got a failing test first. Details now show typed values briefly and never
+  write out lists or objects, placeholder guardian names do not count, and an areas file with a
+  blank or non-text value stops the run with a message.

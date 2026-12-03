@@ -5,25 +5,30 @@ import csv
 import sys
 from pathlib import Path
 
+from brasswork.areas import read_areas
 from brasswork.identity import resolve_repeats
 from brasswork.ingest import read_applications
+from brasswork.rules import check_applications
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python3 -m brasswork", description="Process Brasswork applications.")
-    parser.add_argument("--input", required=True, type=Path, help="folder holding applications.jsonl")
+    parser.add_argument("--input", required=True, type=Path, help="folder holding applications.jsonl and areas.json")
     parser.add_argument("--output", required=True, type=Path, help="folder to write the results to")
     parser.add_argument("--offline", action="store_true", help="make no network calls and need no key")
     args = parser.parse_args(argv)
 
     try:
         submissions, rejected = read_applications(args.input / "applications.jsonl")
-    except OSError as error:
+        areas_file = read_areas(args.input / "areas.json")
+    except (OSError, ValueError) as error:
         print(f"Cannot read the input: {error}", file=sys.stderr)
         return 1
 
     current, superseded, reused = resolve_repeats(submissions)
     rejected = sorted(rejected + reused, key=lambda line: line.line_number)
+
+    checks = check_applications(current, areas_file)
 
     try:
         args.output.mkdir(parents=True, exist_ok=True)
@@ -36,6 +41,11 @@ def main(argv: list[str] | None = None) -> int:
             args.output / "superseded.csv",
             ["application_id", "replaced_by"],
             [[s.application_id, s.replaced_by] for s in superseded],
+        )
+        write_csv(
+            args.output / "rule_checks.csv",
+            ["application_id", "area_id", "check", "result", "detail"],
+            [[c.application_id, c.area_id, c.check, c.result, c.detail] for c in checks],
         )
     except OSError as error:
         print(f"Cannot write the output: {error}", file=sys.stderr)

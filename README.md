@@ -3,8 +3,10 @@
 Reads applications to use work areas at Brasswork Makerspace and prepares them for a staff
 member. A model drafts; a person decides. Nothing here decides anything about an applicant.
 
-So far the pipeline reads the applications, sets aside unusable lines and handles people who
-applied more than once. Rule checks, drafts, the review app and the evaluation are still to come.
+So far the pipeline reads the applications, sets aside unusable lines, handles people who
+applied more than once, and checks whether each requested area is open, the applicant's age and
+any induction on record. The availability check, drafts, the review app and the evaluation are
+still to come.
 Words such as *current application* and *superseded submission* are defined in
 [GLOSSARY.md](GLOSSARY.md).
 
@@ -22,7 +24,7 @@ python3 -m brasswork --input data --output output --offline
 
 | Option | Meaning |
 | --- | --- |
-| `--input` | Folder holding `applications.jsonl`. It is only read, never changed. |
+| `--input` | Folder holding `applications.jsonl` and `areas.json`. It is only read, never changed. |
 | `--output` | Folder to write the results to. It is created if needed. |
 | `--offline` | Make no network calls and need no key. No model is used yet, so for now the results are the same without it. |
 
@@ -30,6 +32,7 @@ python3 -m brasswork --input data --output output --offline
 | --- | --- |
 | `rejected.csv` | `line_number` (from 1), `application_id` where it could be read, `reason` |
 | `superseded.csv` | `application_id`, `replaced_by` (the same person's current application) |
+| `rule_checks.csv` | `application_id`, `area_id`, `check`, `result` (`pass`, `fail` or `unclear`), `detail` |
 
 ## How repeat applicants are recognised
 
@@ -44,6 +47,25 @@ python3 -m brasswork --input data --output output --offline
   or has no offset ranks oldest.
 - A repeated `application_id` from the same person is treated as applying again. From a
   different person, the later line is rejected.
+
+## Rule checks
+
+Code runs these for each distinct area a current application asks for. Ages and inductions are
+judged on the `as_of` date in `areas.json`. A result is information for the staff member, not a
+decision.
+
+| Check | `pass` | `fail` | `unclear` |
+| --- | --- | --- | --- |
+| `area_open` | The area's status is `open` | It has another status, or is not in `areas.json` | Never |
+| `age` | Old enough, with a named guardian if young enough to need one | Below the minimum age, or needs a guardian and none is named | Birth date missing or impossible (including in the future or over 120 years ago), or the stated age disagrees with it |
+| `induction` | A valid induction is already on record | None on record, or it has expired | The area's induction is on record with a missing, unreadable or future date, and no other record of it is valid |
+
+- A closed or unknown area gets only its `area_open` row.
+- A guardian counts as named unless the name is blank, has no letters, or is `n/a`, `none`,
+  `nil` or `null`.
+- An induction is valid through the 12-month anniversary of its completion. For one completed on
+  29 February, that is 28 February.
+- A stated age is compared with the age on the export date.
 
 ## Tests and type check
 
