@@ -12,7 +12,7 @@ from brasswork.cleaning import comparable, split_sentences, words
 from brasswork.ingest import Submission
 
 MAIN_FIELDS = ["experience", "project_idea"]  # the fields tags and evidence come from
-FIELD_NAMES = {"experience": "experience", "project_idea": "project idea", "notes": "availability note"}
+FIELD_NAMES = {"experience": "experience", "project_idea": "project idea", "availability.notes": "availability note"}
 
 # Typed instead of an answer. Compared on letters only, so "N/A" and "n.a." both read "na".
 PLACEHOLDERS = {
@@ -21,6 +21,7 @@ PLACEHOLDERS = {
     "qwerty", "asdfasdf",
 }
 REPEATS = 10  # one word typed this many times and nothing else is filler
+LEFT_OUT = "[left out]"  # stands for a sentence that is not passed on
 
 # Letters outside the Latin alphabet that are enough to say the text is not in English.
 OTHER_ALPHABET_LETTERS = 4
@@ -126,12 +127,13 @@ class Screening:
     has_sensitive_matter: bool = False
     reasons: list[str] = field(default_factory=list)  # why staff must read the original
     usable: list[tuple[str, str]] = field(default_factory=list)  # (field, sentence) a draft may use
+    safe_texts: dict[str, str] = field(default_factory=dict)  # each text, without what a model must not see
 
 
 def screen(submission: Submission) -> Screening:
     record = submission.record
     texts = {name: record.get(name) or "" for name in MAIN_FIELDS}
-    texts["notes"] = (record.get("availability") or {}).get("notes") or ""
+    texts["availability.notes"] = (record.get("availability") or {}).get("notes") or ""
 
     result = Screening(has_text=any(not is_placeholder(texts[name]) for name in MAIN_FIELDS))
     if not result.has_text:
@@ -150,10 +152,15 @@ def screen(submission: Submission) -> Screening:
             result.reasons.append(f"A personal matter is mentioned in the {label}; read the original.")
         if steering.found:
             result.reasons.append(f"The {label} has wording that looks meant to steer the tool or the page.")
-        if name in MAIN_FIELDS and not (sensitive.split_up or steering.split_up):
-            result.usable += [
-                (name, sentence)
-                for sentence, private, steers in zip(sentences, sensitive.in_sentence, steering.in_sentence)
-                if not private and not steers
-            ]
+        split_up = sensitive.split_up or steering.split_up
+        keep = [not (split_up or private or steers)
+                for private, steers in zip(sensitive.in_sentence, steering.in_sentence)]
+        if name in MAIN_FIELDS:
+            result.usable += [(name, sentence) for sentence, kept in zip(sentences, keep) if kept]
+        if split_up:
+            result.safe_texts[name] = LEFT_OUT
+        elif all(keep):
+            result.safe_texts[name] = text
+        else:
+            result.safe_texts[name] = " ".join(s if kept else LEFT_OUT for s, kept in zip(sentences, keep))
     return result

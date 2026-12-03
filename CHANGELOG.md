@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+### Added
+
+- Drafting with a model through any OpenAI-compatible chat completions endpoint, set by
+  `LLM_BASE_URL`, `LLM_MODEL` and `LLM_API_KEY`, with `.env.example`. A missing base URL or model
+  name stops the run with a message.
+- Only the free text and requested areas are sent, with names, contacts and birth dates blanked
+  and sentences about personal matters or steering the draft left out.
+- Every reply is checked: disallowed tags, closed or unknown areas and inexact quotes are
+  dropped, missing fields are filled, and needs review can only be turned on.
+- Limited retries, then an `offline-fallback` draft marked needs review. An endpoint that keeps
+  failing is no longer tried.
+- Progress lines while the model drafts.
+
 ## 0.1
 
 The pipeline runs end to end in offline mode.
