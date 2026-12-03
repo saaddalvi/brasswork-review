@@ -57,27 +57,29 @@ class DecisionStore:
     def __init__(self, path: Path) -> None:
         self.path = path
 
-    def connect(self) -> sqlite3.Connection:
-        connection = sqlite3.connect(self.path)
-        connection.executescript(SCHEMA)
-        return connection
-
     def add(self, application_id: str, submitted_at: str, decision: str, note: str, staff: str,
             override_acknowledged: bool, overridden_checks: str) -> None:
         decided_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
-        with self.connect() as connection:
+        connection = sqlite3.connect(self.path)  # makes the file if there is none yet
+        try:
+            connection.executescript(SCHEMA)
             connection.execute(
                 "INSERT INTO decisions (application_id, submitted_at, decision, note, staff, override_acknowledged,"
                 " overridden_checks, decided_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
                 (application_id, submitted_at, decision, note, staff, int(override_acknowledged), overridden_checks,
                  decided_at),
             )
-        connection.close()
+            connection.commit()
+        finally:
+            connection.close()
 
     def all(self) -> list[Decision]:
         """Every decision, oldest first."""
-        connection = self.connect()
+        if not self.path.exists():  # no decision yet; reading pages writes nothing
+            return []
+        connection = sqlite3.connect(self.path)
         try:
+            connection.executescript(SCHEMA)
             rows = connection.execute(
                 "SELECT number, application_id, submitted_at, decision, note, staff, override_acknowledged,"
                 " overridden_checks, decided_at FROM decisions ORDER BY number"

@@ -328,3 +328,13 @@ def test_ordinary_exported_text_is_left_as_it_is(tmp_path):
     (row,) = exported(client)
 
     assert (row["application_id"], row["staff"], row["reason_or_note"]) == ("APP-1", "Priya", "Too young: under 16 - sorry")
+
+
+def test_reading_pages_and_exporting_write_nothing_until_a_decision_is_made(tmp_path):
+    client = review_app(tmp_path, [submission("APP-1", **SETTLED)])
+    before = sorted(path.name for path in (tmp_path / "output").iterdir())
+
+    for url in ["/", "/application?id=APP-1", "/?decision=book", "/decisions.csv"]:
+        client.get(url)
+
+    assert sorted(path.name for path in (tmp_path / "output").iterdir()) == before

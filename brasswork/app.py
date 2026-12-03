@@ -32,8 +32,6 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python3 -m brasswork.app", description="Review Brasswork applications.")
     parser.add_argument("--output", required=True, type=Path, help="the folder the pipeline wrote its results to")
     parser.add_argument("--port", type=int, default=DEFAULT_PORT, help=f"default {DEFAULT_PORT}")
-    parser.add_argument("--decisions", type=Path, help=f"the decisions database; default {DECISIONS_FILE} in the "
-                        "output folder, which the pipeline never touches")
     args = parser.parse_args(argv)
 
     missing = [name for name in OUTPUT_FILES if not (args.output / name).is_file()]
@@ -42,16 +40,17 @@ def main(argv: list[str] | None = None) -> int:
               f"  python3 -m brasswork --input data --output {args.output} --offline", file=sys.stderr)
         return 1
     # The app needs no settings from .env, which may hold a model key.
-    create_app(args.output, args.decisions).run(host=LOCAL_ONLY, port=args.port, load_dotenv=False)
+    create_app(args.output).run(host=LOCAL_ONLY, port=args.port, load_dotenv=False)
     return 0
 
 
-def create_app(output_folder: Path, decisions_path: Path | None = None) -> Flask:
-    """An app that shows the pipeline output in output_folder and records decisions in decisions_path.
-    Files are read on each request, so a new pipeline run shows without a restart."""
+def create_app(output_folder: Path) -> Flask:
+    """An app that shows the pipeline output in output_folder and records decisions beside it, in a
+    database the pipeline never touches. Files are read on each request, so a new pipeline run shows
+    without a restart."""
     app = Flask(__name__)
     app.jinja_env.globals["texts_in"] = texts_in
-    store = DecisionStore(decisions_path or output_folder / DECISIONS_FILE)
+    store = DecisionStore(output_folder / DECISIONS_FILE)
 
     def applications_with_decisions() -> list[Application]:
         applications = read_applications(output_folder)
@@ -123,12 +122,11 @@ def create_app(output_folder: Path, decisions_path: Path | None = None) -> Flask
         errors = decision_problems(application, form)
         if errors:
             return show_application(application, form, errors), 400
-        overriding = form["decision"] == "book" and bool(application.checks_to_override)
+        overridden = application.checks_to_override if form["decision"] == "book" else []
         store.add(
             application.application_id, application.submitted_at, form["decision"], form["note"], form["staff"],
-            override_acknowledged=overriding,
-            overridden_checks="; ".join(f"{c.area_id} {c.check}: {c.result}" for c in application.checks_to_override)
-            if overriding else "",
+            override_acknowledged=bool(overridden),
+            overridden_checks="; ".join(f"{c.area_id} {c.check}: {c.result}" for c in overridden),
         )
         return redirect(url_for("application_page", id=application.application_id), 303)
 

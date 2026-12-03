@@ -74,8 +74,8 @@ python3 -m brasswork.app --output output
 Then open <http://127.0.0.1:5050>. The app listens on this computer only, never on the network;
 `--port` picks another port. It reads the output folder on every page, so a new pipeline run shows
 without a restart. The only file it writes is the decisions database, `decisions.sqlite` in the
-output folder, or the file `--decisions` names. The pipeline never touches it, so decisions survive
-a new run. It holds staff names and is kept out of git.
+output folder, made when the first decision is recorded. The pipeline never touches it, so
+decisions survive a new run. It holds staff names and is kept out of git.
 
 - **Applications** lists every current application with its areas, draft tags, needs review,
   rule problems and decision state. Filter by area, tag, needs review, rule result, decision
