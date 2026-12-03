@@ -22,3 +22,16 @@
 - **How it was noticed:** on rechecking, the "line" came from how it had split the file: the
   newline at the end of the file produced an empty last piece.
 - **Change:** the finding was withdrawn, and the spec says a trailing newline is not a line.
+
+### 3. Its first grouping code could lose a person's latest submission (ticket 01)
+
+- **What happened:** the AI's code rejected every line with a reused `application_id` in one
+  pass. A line judged "a different person" only because of another line that was rejected in
+  the same pass was thrown out too. Its split of conflicting birth dates also separated two
+  submissions that matched directly, and it removed hidden characters after normalising text,
+  so some disguised names still did not match.
+- **How it was noticed:** a separate AI review of the code against the spec, which gave small
+  inputs that reproduced each fault.
+- **Change:** each fault got a failing test first. Reused ids are now rejected one at a time
+  with regrouping, a submission without a birth date joins the one date it matches, and
+  hidden characters are removed before normalising.

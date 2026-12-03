@@ -186,3 +186,52 @@ def test_rejected_lines_are_listed_in_line_order(tmp_path):
     superseded(tmp_path, lines)
 
     assert [row["line_number"] for row in read_csv(tmp_path, "rejected.csv")] == ["2", "3"]
+
+
+@pytest.mark.parametrize(
+    "first, second",
+    [
+        # a hidden character between a letter and its accent
+        ({"name": "José Diaz"}, {"name": "Jose​́ Diaz"}),
+        ({"email": "asha@example.com"}, {"email": "asha\u0000\u0007@example.com"}),
+    ],
+)
+def test_hidden_characters_never_prevent_a_match(tmp_path, first, second):
+    lines = [
+        submission("APP-1", submitted_at=NOVEMBER_1, **first),
+        submission("APP-2", submitted_at=NOVEMBER_2, **second),
+    ]
+
+    assert superseded(tmp_path, lines) == [("APP-1", "APP-2")]
+
+
+def test_a_phone_of_one_repeated_digit_is_a_placeholder(tmp_path):
+    lines = [
+        submission("APP-1", email="one@example.com", phone="0000000000"),
+        submission("APP-2", email="two@example.com", phone="000-000-0000"),
+    ]
+
+    assert superseded(tmp_path, lines) == []
+
+
+def test_a_direct_match_survives_a_namesake_with_another_birth_date(tmp_path):
+    # APP-2 has no birth date and matches only APP-1, so there is no doubt whose it is.
+    lines = [
+        born("APP-1", "1970-01-01", email="a@example.com", phone="7000012345"),
+        born("APP-2", "", NOVEMBER_2, email="", phone="7000012345"),
+        born("APP-3", "2008-01-01", email="a@example.com"),
+    ]
+
+    assert superseded(tmp_path, lines) == [("APP-1", "APP-2")]
+
+
+def test_rejecting_one_reused_id_does_not_cost_another_line_its_place(tmp_path):
+    # Line 2 is someone else. Once it is set aside, line 3 is clearly line 1 applying again.
+    lines = [
+        born("APP-1", "1970-01-01"),
+        born("APP-1", "2008-01-01"),
+        born("APP-1", "", NOVEMBER_2),
+    ]
+
+    assert superseded(tmp_path, lines) == [("APP-1", "APP-1")]
+    assert [row["line_number"] for row in read_csv(tmp_path, "rejected.csv")] == ["2"]

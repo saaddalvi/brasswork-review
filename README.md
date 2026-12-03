@@ -37,9 +37,9 @@ python3 -m brasswork --input data --output output --offline
   a phone number, and their birth dates do not conflict. Chains of matches count.
 - Names and contacts are compared ignoring capitals, spacing and invisible characters. Phones
   are compared on their last 10 digits. An email without `@`, or a phone with fewer than 7
-  digits, is treated as a placeholder and matches nothing.
-- If a chain of matches reaches two different birth dates, it is split: only submissions in it
-  with the same birth date (or all without one) are joined.
+  digits or only one repeated digit, is treated as a placeholder and matches nothing.
+- If a chain of matches reaches two different birth dates, it is split by birth date. A
+  submission without one joins the date it matches, or stays apart if it matches several.
 - The latest `submitted_at` is current, and the later line wins a tie. A time that is unreadable
   or has no offset ranks oldest.
 - A repeated `application_id` from the same person is treated as applying again. From a

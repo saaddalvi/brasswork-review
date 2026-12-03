@@ -22,20 +22,24 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Cannot read the input: {error}", file=sys.stderr)
         return 1
 
-    current, superseded, reused_ids = resolve_repeats(submissions)
-    rejected = sorted(rejected + reused_ids, key=lambda line: line.line_number)
+    current, superseded, reused = resolve_repeats(submissions)
+    rejected = sorted(rejected + reused, key=lambda line: line.line_number)
 
-    args.output.mkdir(parents=True, exist_ok=True)
-    write_csv(
-        args.output / "rejected.csv",
-        ["line_number", "application_id", "reason"],
-        [[line.line_number, line.application_id, line.reason] for line in rejected],
-    )
-    write_csv(
-        args.output / "superseded.csv",
-        ["application_id", "replaced_by"],
-        [[old.application_id, old.replaced_by] for old in superseded],
-    )
+    try:
+        args.output.mkdir(parents=True, exist_ok=True)
+        write_csv(
+            args.output / "rejected.csv",
+            ["line_number", "application_id", "reason"],
+            [[line.line_number, line.application_id, line.reason] for line in rejected],
+        )
+        write_csv(
+            args.output / "superseded.csv",
+            ["application_id", "replaced_by"],
+            [[s.application_id, s.replaced_by] for s in superseded],
+        )
+    except OSError as error:
+        print(f"Cannot write the output: {error}", file=sys.stderr)
+        return 1
 
     print(f"Lines read: {len(rejected) + len(superseded) + len(current)}")
     print(f"Rejected lines: {len(rejected)}")

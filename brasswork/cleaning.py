@@ -16,13 +16,19 @@ def is_invisible(character: str) -> bool:
     )
 
 
+def is_hidden_control(character: str) -> bool:
+    """Control characters other than tabs and line breaks, which are spacing."""
+    return unicodedata.category(character) == "Cc" and not character.isspace()
+
+
 def clean_text(value: object) -> str:
-    """Normalise, drop invisible characters, ignore capitals and collapse spacing.
+    """Drop invisible characters, normalise, ignore capitals and collapse spacing.
 
     Anything that is not text counts as blank.
     """
     if not isinstance(value, str):
         return ""
+    value = "".join(c for c in value if not is_invisible(c) and not is_hidden_control(c))
+    # Normalise after removing, so that a letter and its accent can join up again.
     value = unicodedata.normalize("NFKC", value)
-    value = "".join(character for character in value if not is_invisible(character))
     return " ".join(value.casefold().split())

@@ -79,7 +79,7 @@ def test_a_line_missing_a_required_field_or_badly_shaped_is_rejected(tmp_path, c
     assert result.returncode == 0, result.stderr
     [row] = read_csv(tmp_path, "rejected.csv")
     assert (row["line_number"], row["reason"]) == ("2", reason)
-    expected_id = "" if reason.startswith("missing application_id") or "application_id is" in reason else "APP-1"
+    expected_id = "" if "application_id" in changes else "APP-1"
     assert row["application_id"] == expected_id
 
 
@@ -128,4 +128,14 @@ def test_a_missing_applications_file_is_explained(tmp_path):
 
     assert result.returncode != 0
     assert "applications.jsonl" in result.stderr
+    assert "Traceback" not in result.stderr
+
+
+def test_an_output_folder_that_cannot_be_written_is_explained(tmp_path):
+    (tmp_path / "output").write_text("a file, not a folder")
+
+    result = run_pipeline(tmp_path, [submission("APP-1")])
+
+    assert result.returncode != 0
+    assert "Cannot write the output" in result.stderr
     assert "Traceback" not in result.stderr
