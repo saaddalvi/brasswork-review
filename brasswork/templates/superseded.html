@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Superseded submissions{% endblock %}
+{% block main %}
+<h1>Superseded submissions</h1>
+<p>Earlier submissions replaced by a later one from the same person. Only the current application
+is checked and drafted.</p>
+<table id="superseded">
+  <tr><th>Line</th><th>Application</th><th>Replaced by</th></tr>
+  {% for submission in superseded %}
+  <tr>
+    <td><a href="{{ url_for('superseded_page', line_number=submission.line_number) }}">{{ submission.line_number }}</a></td>
+    <td>{{ submission.application_id }}</td>
+    <td><a href="{{ url_for('application_page', id=submission.replaced_by) }}">{{ submission.replaced_by }}</a></td>
+  </tr>
+  {% else %}
+  <tr><td colspan="3">None.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

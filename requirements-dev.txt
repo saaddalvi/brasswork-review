@@ -1,5 +1,4 @@
-# Only needed to run the tests and type check. The pipeline itself uses the standard library,
-# plus time zone data, which Windows lacks.
-tzdata; sys_platform == "win32"
+# Only needed to run the tests and type check.
+-r requirements.txt
 pytest>=8
 mypy>=1.10
