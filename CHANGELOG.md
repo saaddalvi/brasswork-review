@@ -12,3 +12,6 @@
 - Repeat applicants: the same person is recognised despite disguised contact details, family
   members sharing a contact stay separate, and earlier submissions go to `superseded.csv`.
 - Tests that run the command on small input folders and read the outputs.
+- `rule_checks.csv` with the `area_open`, `age` and `induction` checks for every area each
+  current application asks for, with a plain-language detail. The input folder must now hold
+  `areas.json`; if it cannot be used, the run stops and says why.

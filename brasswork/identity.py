@@ -5,7 +5,7 @@ from collections.abc import Callable, Hashable
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
 
-from brasswork.cleaning import clean_text
+from brasswork.cleaning import clean_text, read_date
 from brasswork.ingest import RejectedLine, Submission
 
 MATCHED_PHONE_DIGITS = 10
@@ -126,10 +126,7 @@ def contact_keys(submission: Submission) -> list[tuple[str, str, str]]:
 
 
 def birth_date(submission: Submission) -> date | None:
-    try:
-        return date.fromisoformat(clean_text(submission.record["applicant"].get("date_of_birth")))
-    except ValueError:
-        return None
+    return read_date(submission.record["applicant"].get("date_of_birth"))
 
 
 def submitted_time(submission: Submission) -> datetime | None:

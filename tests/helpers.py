@@ -9,6 +9,31 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 
+def area(area_id, name, min_age=12, guardian_below=16, status="open", **extra):
+    """One work area for areas.json."""
+    return {
+        "area_id": area_id,
+        "name": name,
+        "min_age": min_age,
+        "guardian_below": guardian_below,
+        "induction": f"IND-{area_id}",
+        "open_slots": [["Sat", "10:00", "16:00"]],
+        "status": status,
+        **extra,
+    }
+
+
+AREAS = {
+    "as_of": "2026-12-01",
+    "slot_timezone": "Asia/Kolkata",
+    "areas": [
+        area("WOOD", "Woodshop", min_age=16, guardian_below=18),
+        area("ELEC", "Electronics bench"),
+        area("LASER", "Laser cutter", status="closed", closed_until="2027-02-15"),
+    ],
+}
+
+
 def submission(application_id, name="Asha Rao", email="asha@example.com", phone="", **extra):
     """One usable input line. Pass extra keyword arguments to add or replace fields."""
     record = {
@@ -21,10 +46,11 @@ def submission(application_id, name="Asha Rao", email="asha@example.com", phone=
     return record
 
 
-def run_pipeline(tmp_path, lines):
+def run_pipeline(tmp_path, lines, areas=AREAS):
     """Write the lines as applications.jsonl, run the command and return its result.
 
     A line may be a dict (written as JSON), a str or raw bytes (written as they are).
+    areas is written as areas.json; pass a str to write it as it is.
     """
     input_folder = tmp_path / "input"
     input_folder.mkdir(exist_ok=True)
@@ -36,6 +62,7 @@ def run_pipeline(tmp_path, lines):
             line = line.encode("utf-8")
         encoded.append(line + b"\n")
     (input_folder / "applications.jsonl").write_bytes(b"".join(encoded))
+    (input_folder / "areas.json").write_text(areas if isinstance(areas, str) else json.dumps(areas))
     return run_command("--input", input_folder, "--output", tmp_path / "output", "--offline")
 
 
