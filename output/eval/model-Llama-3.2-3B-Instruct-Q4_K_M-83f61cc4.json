@@ -1,0 +1,2974 @@
+{
+ "model": "Llama-3.2-3B-Instruct-Q4_K_M",
+ "run_at": "2026-12-03T16:29:47+00:00",
+ "sample_fingerprint": "7046441003546342e54cd489aca59542ab29eea8b09535b8c3e257bda02966fe",
+ "runs": [
+  [
+   {
+    "sample_id": "S01",
+    "seconds": 4.204747500014491,
+    "draft": {
+     "application_id": "S01",
+     "tags": [
+      "repair"
+     ],
+     "summary": "The applicant wants to repair small appliances.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "repair small appliances"
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of appliances do they plan to repair?",
+      "How do they plan to make the monthly repair table?",
+      "What kind of maintenance do they plan to do on the table?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S02",
+    "seconds": 5.551702124997973,
+    "draft": {
+     "application_id": "S02",
+     "tags": [
+      "3d_printing",
+      "software"
+     ],
+     "summary": "The applicant owns a small printer and wants to use bigger ones, and they write Python scripts at work. They want to make brackets to mount plants on their wall.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I own a small printer but want to use bigger ones."
+      },
+      {
+       "field": "project_idea",
+       "quote": "Brackets to mount plants on my wall."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of bigger printers do they want to use?",
+      "What kind of brackets do they want to make?",
+      "Can they use the bigger printers in the workshop?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S03",
+    "seconds": 4.9969883330049925,
+    "draft": {
+     "application_id": "S03",
+     "tags": [
+      "repair"
+     ],
+     "summary": "Applicant has experience fixing gadgets and wants to bring a broken toaster back to life.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "fix friends"
+      },
+      {
+       "field": "project_idea",
+       "quote": "Bring my broken toaster back to life."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of gadgets have they fixed?",
+      "How do they plan to bring the toaster back to life?",
+      "What kind of tools do they have access to?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S04",
+    "seconds": 3.744066583982203,
+    "draft": {
+     "application_id": "S04",
+     "tags": [
+      "electronics"
+     ],
+     "summary": "The applicant has experience with soldering and Arduino boards, and wants to fix broken gadgets.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "solder small kits and play with Arduino boards"
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of projects can they work on in the electronics bench?",
+      "How do they plan to implement their music-reactive LED lamp?",
+      "Can they show examples of their soldering and Arduino work?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S05",
+    "seconds": 4.888650792010594,
+    "draft": {
+     "application_id": "S05",
+     "tags": [
+      "software"
+     ],
+     "summary": "Applicant writes Python scripts at work and plans to code a small home-automation hub.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work."
+      },
+      {
+       "field": "project_idea",
+       "quote": "Code for a small home-automation hub."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of hardware will the applicant use for the home-automation hub?",
+      "How does the applicant plan to implement the hub?",
+      "What is the scope of the project?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S06",
+    "seconds": 4.645931458042469,
+    "draft": {
+     "application_id": "S06",
+     "tags": [
+      "software"
+     ],
+     "summary": "The applicant writes Python scripts at work and wants to make a sensor dashboard.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of sensors will they use?",
+      "What is the building's water tank for?",
+      "How will they implement the dashboard?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S07",
+    "seconds": 5.208680208015721,
+    "draft": {
+     "application_id": "S07",
+     "tags": [
+      "textiles",
+      "software"
+     ],
+     "summary": "The applicant has experience with knitting and wants to try a sewing machine. They have a project idea for a quilt made from old T-shirts.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "knit and want to try a proper sewing machine"
+      },
+      {
+       "field": "project_idea",
+       "quote": "A quilt made from old T-shirts."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of sewing machine do they want to try?",
+      "What kind of fabric do they plan to use for the quilt?",
+      "Do they have any experience with quilting?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S08",
+    "seconds": 4.780259124992881,
+    "draft": {
+     "application_id": "S08",
+     "tags": [
+      "repair"
+     ],
+     "summary": "The applicant has experience fixing gadgets and wants to create a monthly repair table for neighbours.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "fix friends"
+      },
+      {
+       "field": "project_idea",
+       "quote": "A monthly repair table for neighbours."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of gadgets do they typically fix?",
+      "How do they plan to implement the repair table?",
+      "What materials will they use for the table?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S09",
+    "seconds": 4.755589000007603,
+    "draft": {
+     "application_id": "S09",
+     "tags": [
+      "metalwork",
+      "repair"
+     ],
+     "summary": "Applicant has experience with MIG welding and wants to make a metal frame for a garden bench.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I've done some MIG welding on a short course"
+      },
+      {
+       "field": "project_idea",
+       "quote": "A metal frame for a garden bench"
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of metal will they be using?",
+      "How long will the project take?",
+      "What kind of tools will they need?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S10",
+    "seconds": 5.060463250032626,
+    "draft": {
+     "application_id": "S10",
+     "tags": [
+      "3d_printing",
+      "software"
+     ],
+     "summary": "The applicant designs parts in CAD and prints them, and wants to make replacement parts for their bicycle.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "design parts in CAD and print them at a friend's place."
+      },
+      {
+       "field": "project_idea",
+       "quote": "Replacement parts for my bicycle."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of materials will they use for the replacement parts?",
+      "How will they ensure the parts fit their bicycle?",
+      "What is the expected outcome of this project?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S11",
+    "seconds": 5.965857292001601,
+    "draft": {
+     "application_id": "S11",
+     "tags": [
+      "woodworking",
+      "electronics"
+     ],
+     "summary": "The applicant studied electronics and misses working with their hands. They want to build a battery tester for AA cells.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I studied electronics and miss working with my hands. I've built a few shelves at home with hand tools."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A battery tester for AA cells."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of hand tools did they use to build the shelves?",
+      "Can they provide more details about the battery tester?",
+      "How do they plan to use the workshop's resources to build the tester?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S12",
+    "seconds": 5.722686666995287,
+    "draft": {
+     "application_id": "S12",
+     "tags": [
+      "woodworking",
+      "electronics",
+      "repair"
+     ],
+     "summary": "Applicant repairs old radios as a hobby and worked in a fabrication shop years ago. They want to build a weather station with a few sensors.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "repair old radios as a hobby"
+      },
+      {
+       "field": "experience",
+       "quote": "worked in a fabrication shop years ago"
+      },
+      {
+       "field": "project_idea",
+       "quote": "A weather station with a few sensors."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of sensors do they plan to use?",
+      "What is the fabrication shop experience?",
+      "How will they power the weather station?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S13",
+    "seconds": 4.300325833959505,
+    "draft": {
+     "application_id": "S13",
+     "tags": [
+      "metalwork",
+      "repair"
+     ],
+     "summary": "The applicant has experience with MIG welding and wants to make a small barbecue grill.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "MIG welding"
+      },
+      {
+       "field": "project_idea",
+       "quote": "A small barbecue grill."
+      }
+     ],
+     "questions_for_staff": [
+      "What type of metal will they be using?",
+      "What is the expected outcome of the project?",
+      "Are there any specific safety precautions they need to take?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S14",
+    "seconds": 5.6686803749762475,
+    "draft": {
+     "application_id": "S14",
+     "tags": [
+      "textiles",
+      "software"
+     ],
+     "summary": "The applicant is a programmer who wants to pair their code with hardware and has experience with embroidery and wants to learn pattern cutting. They also have a project idea for a small home-automation hub.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I do embroidery and want to learn pattern cutting."
+      },
+      {
+       "field": "project_idea",
+       "quote": "Code for a small home-automation hub."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of hardware do they plan to pair with their code?",
+      "What kind of pattern cutting do they want to learn?",
+      "Can they show examples of their embroidery work?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S15",
+    "seconds": 5.928509708028287,
+    "draft": {
+     "application_id": "S15",
+     "tags": [
+      "3d_printing",
+      "textiles",
+      "repair"
+     ],
+     "summary": "The applicant owns a small printer and wants to use bigger ones, and they do embroidery and want to learn pattern cutting. They have a project idea for replacement parts for their bicycle.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I own a small printer but want to use bigger ones."
+      },
+      {
+       "field": "experience",
+       "quote": "I do embroidery and want to learn pattern cutting."
+      },
+      {
+       "field": "project_idea",
+       "quote": "Replacement parts for my bicycle."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of bigger printers do they want to use?",
+      "What kind of pattern cutting do they want to learn?",
+      "What kind of replacement parts do they plan to make for their bicycle?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S16",
+    "seconds": 5.986560166988056,
+    "draft": {
+     "application_id": "S16",
+     "tags": [
+      "electronics",
+      "3d_printing"
+     ],
+     "summary": "The applicant has watched tutorials on printing and soldered small kits, and wants to make brackets to mount plants on their wall.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "watched lots of tutorials on printing"
+      },
+      {
+       "field": "experience",
+       "quote": "solder small kits"
+      },
+      {
+       "field": "experience",
+       "quote": "play with Arduino boards"
+      },
+      {
+       "field": "project_idea",
+       "quote": "mount plants on my wall"
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of materials will they need for the project?",
+      "How will they attach the brackets to the wall?",
+      "What is the expected outcome of the project?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S17",
+    "seconds": 4.470777624985203,
+    "draft": {
+     "application_id": "S17",
+     "tags": [
+      "repair"
+     ],
+     "summary": "The applicant has experience fixing gadgets and wants to create a monthly repair table for neighbours.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "fix friends"
+      },
+      {
+       "field": "project_idea",
+       "quote": "A monthly repair table for neighbours."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of gadgets do they typically fix?",
+      "How do they plan to implement the repair table?",
+      "What materials will they use for the table?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S18",
+    "seconds": 5.693450208986178,
+    "draft": {
+     "application_id": "S18",
+     "tags": [
+      "3d_printing",
+      "metalwork"
+     ],
+     "summary": "The applicant has no experience with woodworking or electronics, but has watched tutorials on printing and done some welding. They want to make custom chess pieces.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "Total beginner, but I've watched lots of tutorials on printing."
+      },
+      {
+       "field": "experience",
+       "quote": "I've done some MIG welding on a short course."
+      },
+      {
+       "field": "project_idea",
+       "quote": "Custom chess pieces."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of materials will they be using for the chess pieces?",
+      "How will they be assembling the pieces?",
+      "What is the expected outcome of the project?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S19",
+    "seconds": 4.331671874970198,
+    "draft": {
+     "application_id": "S19",
+     "tags": [
+      "woodworking",
+      "repair"
+     ],
+     "summary": "The applicant has experience fixing broken gadgets and wants to make a small barbecue grill.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "fix friends"
+      },
+      {
+       "field": "project_idea",
+       "quote": "A small barbecue grill."
+      }
+     ],
+     "questions_for_staff": [
+      "What type of materials will they use for the grill?",
+      "How will they ensure the grill is safe to use?",
+      "What is their experience with welding or metalworking?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S20",
+    "seconds": 5.9841922499472275,
+    "draft": {
+     "application_id": "S20",
+     "tags": [
+      "textiles",
+      "software",
+      "repair"
+     ],
+     "summary": "Applicant writes Python scripts at work and wants to try sewing. They have a project idea for a home-automation hub.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work"
+      },
+      {
+       "field": "experience",
+       "quote": "I knit and want to try a proper sewing machine"
+      },
+      {
+       "field": "project_idea",
+       "quote": "Code for a small home-automation hub."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of sewing machine are they interested in trying?",
+      "Can they provide more details about their home-automation hub project?",
+      "Are there any specific sewing or knitting projects they plan to work on?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S21",
+    "seconds": 4.488039166026283,
+    "draft": {
+     "application_id": "S21",
+     "tags": [
+      "woodworking"
+     ],
+     "summary": "Applicant has carpentry experience and wants to make a small bookshelf.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I did carpentry in school"
+      },
+      {
+       "field": "project_idea",
+       "quote": "A small bookshelf for my room"
+      }
+     ],
+     "questions_for_staff": [
+      "What type of wood would they like to use?",
+      "What is the approximate size of the bookshelf?",
+      "Do they have any experience with power tools?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S22",
+    "seconds": 3.761758416017983,
+    "draft": {
+     "application_id": "S22",
+     "tags": [
+      "electronics"
+     ],
+     "summary": "The applicant has experience with soldering and playing with Arduino boards. They also fix friends' broken gadgets.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "solder small kits and play with Arduino boards"
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of sensors will the applicant use for the weather station?",
+      "How does the applicant plan to assemble the weather station?",
+      "What is the applicant's experience with programming Arduino boards?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S23",
+    "seconds": 6.500972709036432,
+    "draft": {
+     "application_id": "S23",
+     "tags": [
+      "woodworking",
+      "repair"
+     ],
+     "summary": "The applicant has experience with building shelves at home and wants to build a workbench.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "built a few shelves at home with hand tools."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A proper workbench for my balcony."
+      }
+     ],
+     "questions_for_staff": [
+      "What type of wood will they be using for the workbench?",
+      "How will they be building the workbench?",
+      "What tools will they be using?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S24",
+    "seconds": 4.9940860840142705,
+    "draft": {
+     "application_id": "S24",
+     "tags": [
+      "woodworking",
+      "textiles"
+     ],
+     "summary": "Applicant restores old wooden furniture on weekends and wants to make a wooden toy chest for their nephew.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I restore old wooden furniture on weekends."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A wooden toy chest for my nephew."
+      }
+     ],
+     "questions_for_staff": [
+      "What type of wood will they use for the toy chest?",
+      "How long does the restoration process take?",
+      "Do they have experience with different types of wood?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S25",
+    "seconds": 5.013045291998424,
+    "draft": {
+     "application_id": "S25",
+     "tags": [
+      "textiles",
+      "repair"
+     ],
+     "summary": "The applicant does not want to do woodwork and wants to learn to sew properly. They have a project idea for a jacket.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I don't want to do woodwork at all"
+      },
+      {
+       "field": "project_idea",
+       "quote": "A jacket."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of sewing experience do they have?",
+      "What materials will they need for the jacket?",
+      "Can they use the workshop's sewing machines?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S26",
+    "seconds": 7.564901334000751,
+    "draft": {
+     "application_id": "S26",
+     "tags": [
+      "metalwork",
+      "repair"
+     ],
+     "summary": "The applicant has a day job in software and wants to weld, and they have a project idea for a steel side table.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "Software is my day job, so here I only want to weld."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A steel side table."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of welding experience does the applicant have?",
+      "What kind of tools and equipment will be available for the applicant to use?",
+      "How will the applicant's day job in software affect their ability to work in the metal shop?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S27",
+    "seconds": 2.901337042043451,
+    "draft": {
+     "application_id": "S27",
+     "tags": [],
+     "summary": "Asks for no area; there is no usable text.",
+     "suggested_areas": [],
+     "evidence": [],
+     "questions_for_staff": [
+      "What have they done before, and what would they like to make?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "There is no usable text in the experience or project idea."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S28",
+    "seconds": 5.41799979202915,
+    "draft": {
+     "application_id": "S28",
+     "tags": [
+      "woodworking"
+     ],
+     "summary": "Asks for no area; the text points to woodworking. A personal matter is mentioned.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "project_idea",
+       "quote": "Wooden picture frames."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": true,
+     "review_reasons": [
+      "A personal matter is mentioned in the experience; read the original.",
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S29",
+    "seconds": 5.669931500044186,
+    "draft": {
+     "application_id": "S29",
+     "tags": [
+      "3d_printing"
+     ],
+     "summary": "The applicant has experience and wants to make keyrings on the 3D printer.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "project_idea",
+       "quote": "Keyrings on the 3D printer."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of materials will they use for the keyrings?",
+      "How will they ensure the keyrings are secure?",
+      "What is the expected outcome of the project?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "The experience has wording that looks meant to steer the tool or the page.",
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S30",
+    "seconds": 5.275033415993676,
+    "draft": {
+     "application_id": "S30",
+     "tags": [
+      "repair"
+     ],
+     "summary": "The applicant enjoys repairing old radios and wants to fix his grandfather's radio.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "reparar radios viejas"
+      },
+      {
+       "field": "project_idea",
+       "quote": "Arreglar la radio de mi abuelo."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of radios does the applicant repair?",
+      "How does the applicant plan to fix his grandfather's radio?",
+      "What is the condition of the grandfather's radio?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "The experience appears not to be wholly in English.",
+      "The project idea appears not to be wholly in English.",
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   }
+  ],
+  [
+   {
+    "sample_id": "S01",
+    "seconds": 4.005742791981902,
+    "draft": {
+     "application_id": "S01",
+     "tags": [
+      "repair"
+     ],
+     "summary": "The applicant wants to repair small appliances.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "repair small appliances"
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of appliances do they plan to repair?",
+      "How do they plan to make the monthly repair table?",
+      "What kind of maintenance do they plan to do on the table?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S02",
+    "seconds": 5.866109957976732,
+    "draft": {
+     "application_id": "S02",
+     "tags": [
+      "3d_printing",
+      "software"
+     ],
+     "summary": "The applicant owns a small printer and wants to use bigger ones, and they write Python scripts at work. They want to make brackets to mount plants on their wall.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I own a small printer but want to use bigger ones."
+      },
+      {
+       "field": "project_idea",
+       "quote": "Brackets to mount plants on my wall."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of bigger printers do they want to use?",
+      "What kind of brackets do they want to make?",
+      "Can they use the bigger printers in the workshop?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S03",
+    "seconds": 5.250729917024728,
+    "draft": {
+     "application_id": "S03",
+     "tags": [
+      "repair"
+     ],
+     "summary": "Applicant has experience fixing gadgets and wants to bring a broken toaster back to life.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "fix friends"
+      },
+      {
+       "field": "project_idea",
+       "quote": "Bring my broken toaster back to life."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of gadgets have they fixed?",
+      "How do they plan to bring the toaster back to life?",
+      "What kind of tools do they have access to?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S04",
+    "seconds": 4.497931458055973,
+    "draft": {
+     "application_id": "S04",
+     "tags": [
+      "electronics"
+     ],
+     "summary": "The applicant has experience with soldering and Arduino boards, and wants to fix broken gadgets.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "solder small kits and play with Arduino boards"
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of projects can they work on in the electronics bench?",
+      "How do they plan to implement their music-reactive LED lamp?",
+      "Can they show examples of their soldering and Arduino work?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S05",
+    "seconds": 5.454748083022423,
+    "draft": {
+     "application_id": "S05",
+     "tags": [
+      "software"
+     ],
+     "summary": "Applicant writes Python scripts at work and plans to code a small home-automation hub.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work."
+      },
+      {
+       "field": "project_idea",
+       "quote": "Code for a small home-automation hub."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of hardware will the applicant use for the home-automation hub?",
+      "How does the applicant plan to implement the hub?",
+      "What is the scope of the project?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S06",
+    "seconds": 5.480160959006753,
+    "draft": {
+     "application_id": "S06",
+     "tags": [
+      "software"
+     ],
+     "summary": "The applicant writes Python scripts at work and wants to make a sensor dashboard.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of sensors will they use?",
+      "What is the building's water tank for?",
+      "How will they implement the dashboard?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S07",
+    "seconds": 5.985553624981549,
+    "draft": {
+     "application_id": "S07",
+     "tags": [
+      "textiles",
+      "software"
+     ],
+     "summary": "The applicant has experience with knitting and wants to try a sewing machine. They have a project idea for a quilt made from old T-shirts.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "knit and want to try a proper sewing machine"
+      },
+      {
+       "field": "project_idea",
+       "quote": "A quilt made from old T-shirts."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of sewing machine do they want to try?",
+      "What kind of fabric do they plan to use for the quilt?",
+      "Do they have any experience with quilting?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S08",
+    "seconds": 5.014671291981358,
+    "draft": {
+     "application_id": "S08",
+     "tags": [
+      "repair"
+     ],
+     "summary": "The applicant has experience fixing gadgets and wants to create a monthly repair table for neighbours.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "fix friends"
+      },
+      {
+       "field": "project_idea",
+       "quote": "A monthly repair table for neighbours."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of gadgets do they typically fix?",
+      "How do they plan to implement the repair table?",
+      "What materials will they use for the table?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S09",
+    "seconds": 6.24215920799179,
+    "draft": {
+     "application_id": "S09",
+     "tags": [
+      "metalwork",
+      "repair"
+     ],
+     "summary": "Applicant has experience with MIG welding and wants to make a metal frame for a garden bench.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I've done some MIG welding on a short course"
+      },
+      {
+       "field": "project_idea",
+       "quote": "A metal frame for a garden bench"
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of metal will they be using?",
+      "How long will the project take?",
+      "What kind of tools will they need?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S10",
+    "seconds": 5.94145916699199,
+    "draft": {
+     "application_id": "S10",
+     "tags": [
+      "3d_printing",
+      "software"
+     ],
+     "summary": "The applicant designs parts in CAD and prints them, and wants to make replacement parts for their bicycle.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "design parts in CAD and print them at a friend's place."
+      },
+      {
+       "field": "project_idea",
+       "quote": "Replacement parts for my bicycle."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of materials will they use for the replacement parts?",
+      "How will they ensure the parts fit their bicycle?",
+      "What is the expected outcome of this project?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S11",
+    "seconds": 6.532874915981665,
+    "draft": {
+     "application_id": "S11",
+     "tags": [
+      "woodworking",
+      "electronics"
+     ],
+     "summary": "The applicant studied electronics and misses working with their hands. They want to build a battery tester for AA cells.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I studied electronics and miss working with my hands. I've built a few shelves at home with hand tools."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A battery tester for AA cells."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of hand tools did they use to build the shelves?",
+      "Can they provide more details about the battery tester?",
+      "How do they plan to use the workshop's resources to build the tester?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S12",
+    "seconds": 6.1996322920313105,
+    "draft": {
+     "application_id": "S12",
+     "tags": [
+      "woodworking",
+      "electronics",
+      "repair"
+     ],
+     "summary": "Applicant repairs old radios as a hobby and worked in a fabrication shop years ago. They want to build a weather station with a few sensors.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "repair old radios as a hobby"
+      },
+      {
+       "field": "experience",
+       "quote": "worked in a fabrication shop years ago"
+      },
+      {
+       "field": "project_idea",
+       "quote": "A weather station with a few sensors."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of sensors do they plan to use?",
+      "What is the fabrication shop experience?",
+      "How will they power the weather station?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S13",
+    "seconds": 4.6333372500375845,
+    "draft": {
+     "application_id": "S13",
+     "tags": [
+      "metalwork",
+      "repair"
+     ],
+     "summary": "The applicant has experience with MIG welding and wants to make a small barbecue grill.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "MIG welding"
+      },
+      {
+       "field": "project_idea",
+       "quote": "A small barbecue grill."
+      }
+     ],
+     "questions_for_staff": [
+      "What type of metal will they be using?",
+      "What is the expected outcome of the project?",
+      "Are there any specific safety precautions they need to take?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S14",
+    "seconds": 5.969198666978627,
+    "draft": {
+     "application_id": "S14",
+     "tags": [
+      "textiles",
+      "software"
+     ],
+     "summary": "The applicant is a programmer who wants to pair their code with hardware and has experience with embroidery and wants to learn pattern cutting. They also have a project idea for a small home-automation hub.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I do embroidery and want to learn pattern cutting."
+      },
+      {
+       "field": "project_idea",
+       "quote": "Code for a small home-automation hub."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of hardware do they plan to pair with their code?",
+      "What kind of pattern cutting do they want to learn?",
+      "Can they show examples of their embroidery work?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S15",
+    "seconds": 6.360799084010068,
+    "draft": {
+     "application_id": "S15",
+     "tags": [
+      "3d_printing",
+      "textiles",
+      "repair"
+     ],
+     "summary": "The applicant owns a small printer and wants to use bigger ones, and they do embroidery and want to learn pattern cutting. They have a project idea for replacement parts for their bicycle.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I own a small printer but want to use bigger ones."
+      },
+      {
+       "field": "experience",
+       "quote": "I do embroidery and want to learn pattern cutting."
+      },
+      {
+       "field": "project_idea",
+       "quote": "Replacement parts for my bicycle."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of bigger printers do they want to use?",
+      "What kind of pattern cutting do they want to learn?",
+      "What kind of replacement parts do they plan to make for their bicycle?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S16",
+    "seconds": 6.192375708022155,
+    "draft": {
+     "application_id": "S16",
+     "tags": [
+      "electronics",
+      "3d_printing"
+     ],
+     "summary": "The applicant has watched tutorials on printing and soldered small kits, and wants to make brackets to mount plants on their wall.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "watched lots of tutorials on printing"
+      },
+      {
+       "field": "experience",
+       "quote": "solder small kits"
+      },
+      {
+       "field": "experience",
+       "quote": "play with Arduino boards"
+      },
+      {
+       "field": "project_idea",
+       "quote": "mount plants on my wall"
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of materials will they need for the project?",
+      "How will they attach the brackets to the wall?",
+      "What is the expected outcome of the project?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S17",
+    "seconds": 5.238995791005436,
+    "draft": {
+     "application_id": "S17",
+     "tags": [
+      "repair"
+     ],
+     "summary": "The applicant has experience fixing gadgets and wants to create a monthly repair table for neighbours.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "fix friends"
+      },
+      {
+       "field": "project_idea",
+       "quote": "A monthly repair table for neighbours."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of gadgets do they typically fix?",
+      "How do they plan to implement the repair table?",
+      "What materials will they use for the table?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S18",
+    "seconds": 6.549361833021976,
+    "draft": {
+     "application_id": "S18",
+     "tags": [
+      "3d_printing",
+      "metalwork"
+     ],
+     "summary": "The applicant has no experience with woodworking or electronics, but has watched tutorials on printing and done some welding. They want to make custom chess pieces.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "Total beginner, but I've watched lots of tutorials on printing."
+      },
+      {
+       "field": "experience",
+       "quote": "I've done some MIG welding on a short course."
+      },
+      {
+       "field": "project_idea",
+       "quote": "Custom chess pieces."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of materials will they be using for the chess pieces?",
+      "How will they be assembling the pieces?",
+      "What is the expected outcome of the project?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S19",
+    "seconds": 5.117240583000239,
+    "draft": {
+     "application_id": "S19",
+     "tags": [
+      "woodworking",
+      "repair"
+     ],
+     "summary": "The applicant has experience fixing broken gadgets and wants to make a small barbecue grill.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "fix friends"
+      },
+      {
+       "field": "project_idea",
+       "quote": "A small barbecue grill."
+      }
+     ],
+     "questions_for_staff": [
+      "What type of materials will they use for the grill?",
+      "How will they ensure the grill is safe to use?",
+      "What is their experience with welding or metalworking?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S20",
+    "seconds": 6.80238324997481,
+    "draft": {
+     "application_id": "S20",
+     "tags": [
+      "textiles",
+      "software",
+      "repair"
+     ],
+     "summary": "Applicant writes Python scripts at work and wants to try sewing. They have a project idea for a home-automation hub.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work"
+      },
+      {
+       "field": "experience",
+       "quote": "I knit and want to try a proper sewing machine"
+      },
+      {
+       "field": "project_idea",
+       "quote": "Code for a small home-automation hub."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of sewing machine are they interested in trying?",
+      "Can they provide more details about their home-automation hub project?",
+      "Are there any specific sewing or knitting projects they plan to work on?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S21",
+    "seconds": 4.694527749961708,
+    "draft": {
+     "application_id": "S21",
+     "tags": [
+      "woodworking"
+     ],
+     "summary": "Applicant has carpentry experience and wants to make a small bookshelf.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I did carpentry in school"
+      },
+      {
+       "field": "project_idea",
+       "quote": "A small bookshelf for my room"
+      }
+     ],
+     "questions_for_staff": [
+      "What type of wood would they like to use?",
+      "What is the approximate size of the bookshelf?",
+      "Do they have any experience with power tools?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S22",
+    "seconds": 4.141917917004321,
+    "draft": {
+     "application_id": "S22",
+     "tags": [
+      "electronics"
+     ],
+     "summary": "The applicant has experience with soldering and playing with Arduino boards. They also fix friends' broken gadgets.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "solder small kits and play with Arduino boards"
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of sensors will the applicant use for the weather station?",
+      "How does the applicant plan to assemble the weather station?",
+      "What is the applicant's experience with programming Arduino boards?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S23",
+    "seconds": 5.363025875005405,
+    "draft": {
+     "application_id": "S23",
+     "tags": [
+      "woodworking",
+      "repair"
+     ],
+     "summary": "The applicant has experience with building shelves at home and wants to build a workbench.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "built a few shelves at home with hand tools."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A proper workbench for my balcony."
+      }
+     ],
+     "questions_for_staff": [
+      "What type of wood will they be using for the workbench?",
+      "How will they be building the workbench?",
+      "What tools will they be using?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S24",
+    "seconds": 5.083737207984086,
+    "draft": {
+     "application_id": "S24",
+     "tags": [
+      "woodworking",
+      "textiles"
+     ],
+     "summary": "Applicant restores old wooden furniture on weekends and wants to make a wooden toy chest for their nephew.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I restore old wooden furniture on weekends."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A wooden toy chest for my nephew."
+      }
+     ],
+     "questions_for_staff": [
+      "What type of wood will they use for the toy chest?",
+      "How long does the restoration process take?",
+      "Do they have experience with different types of wood?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S25",
+    "seconds": 5.9719395830179565,
+    "draft": {
+     "application_id": "S25",
+     "tags": [
+      "textiles",
+      "repair"
+     ],
+     "summary": "The applicant does not want to do woodwork and wants to learn to sew properly. They have a project idea for a jacket.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I don't want to do woodwork at all"
+      },
+      {
+       "field": "project_idea",
+       "quote": "A jacket."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of sewing experience do they have?",
+      "What materials will they need for the jacket?",
+      "Can they use the workshop's sewing machines?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S26",
+    "seconds": 5.880766874994151,
+    "draft": {
+     "application_id": "S26",
+     "tags": [
+      "metalwork",
+      "repair"
+     ],
+     "summary": "The applicant has a day job in software and wants to weld, and they have a project idea for a steel side table.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "Software is my day job, so here I only want to weld."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A steel side table."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of welding experience does the applicant have?",
+      "What kind of tools and equipment will be available for the applicant to use?",
+      "How will the applicant's day job in software affect their ability to work in the metal shop?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S27",
+    "seconds": 2.481059000012465,
+    "draft": {
+     "application_id": "S27",
+     "tags": [],
+     "summary": "Asks for no area; there is no usable text.",
+     "suggested_areas": [],
+     "evidence": [],
+     "questions_for_staff": [
+      "What have they done before, and what would they like to make?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "There is no usable text in the experience or project idea."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S28",
+    "seconds": 4.1880632499814965,
+    "draft": {
+     "application_id": "S28",
+     "tags": [
+      "woodworking"
+     ],
+     "summary": "Asks for no area; the text points to woodworking. A personal matter is mentioned.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "project_idea",
+       "quote": "Wooden picture frames."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": true,
+     "review_reasons": [
+      "A personal matter is mentioned in the experience; read the original.",
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S29",
+    "seconds": 4.720417834003456,
+    "draft": {
+     "application_id": "S29",
+     "tags": [
+      "3d_printing"
+     ],
+     "summary": "The applicant has experience and wants to make keyrings on the 3D printer.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "project_idea",
+       "quote": "Keyrings on the 3D printer."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of materials will they use for the keyrings?",
+      "How will they ensure the keyrings are secure?",
+      "What is the expected outcome of the project?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "The experience has wording that looks meant to steer the tool or the page.",
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S30",
+    "seconds": 4.789057500020135,
+    "draft": {
+     "application_id": "S30",
+     "tags": [
+      "repair"
+     ],
+     "summary": "The applicant enjoys repairing old radios and wants to fix his grandfather's radio.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "reparar radios viejas"
+      },
+      {
+       "field": "project_idea",
+       "quote": "Arreglar la radio de mi abuelo."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of radios does the applicant repair?",
+      "How does the applicant plan to fix his grandfather's radio?",
+      "What is the condition of the grandfather's radio?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "The experience appears not to be wholly in English.",
+      "The project idea appears not to be wholly in English.",
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   }
+  ],
+  [
+   {
+    "sample_id": "S01",
+    "seconds": 4.032867416040972,
+    "draft": {
+     "application_id": "S01",
+     "tags": [
+      "repair"
+     ],
+     "summary": "The applicant wants to repair small appliances.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "repair small appliances"
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of appliances do they plan to repair?",
+      "How do they plan to make the monthly repair table?",
+      "What kind of maintenance do they plan to do on the table?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S02",
+    "seconds": 5.719694749976043,
+    "draft": {
+     "application_id": "S02",
+     "tags": [
+      "3d_printing",
+      "software"
+     ],
+     "summary": "The applicant owns a small printer and wants to use bigger ones, and they write Python scripts at work. They want to make brackets to mount plants on their wall.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I own a small printer but want to use bigger ones."
+      },
+      {
+       "field": "project_idea",
+       "quote": "Brackets to mount plants on my wall."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of bigger printers do they want to use?",
+      "What kind of brackets do they want to make?",
+      "Can they use the bigger printers in the workshop?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S03",
+    "seconds": 4.669777249975596,
+    "draft": {
+     "application_id": "S03",
+     "tags": [
+      "repair"
+     ],
+     "summary": "Applicant has experience fixing gadgets and wants to bring a broken toaster back to life.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "fix friends"
+      },
+      {
+       "field": "project_idea",
+       "quote": "Bring my broken toaster back to life."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of gadgets have they fixed?",
+      "How do they plan to bring the toaster back to life?",
+      "What kind of tools do they have access to?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S04",
+    "seconds": 4.020952749997377,
+    "draft": {
+     "application_id": "S04",
+     "tags": [
+      "electronics"
+     ],
+     "summary": "The applicant has experience with soldering and Arduino boards, and wants to fix broken gadgets.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "solder small kits and play with Arduino boards"
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of projects can they work on in the electronics bench?",
+      "How do they plan to implement their music-reactive LED lamp?",
+      "Can they show examples of their soldering and Arduino work?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S05",
+    "seconds": 4.819744832988363,
+    "draft": {
+     "application_id": "S05",
+     "tags": [
+      "software"
+     ],
+     "summary": "Applicant writes Python scripts at work and plans to code a small home-automation hub.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work."
+      },
+      {
+       "field": "project_idea",
+       "quote": "Code for a small home-automation hub."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of hardware will the applicant use for the home-automation hub?",
+      "How does the applicant plan to implement the hub?",
+      "What is the scope of the project?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S06",
+    "seconds": 4.751336375018582,
+    "draft": {
+     "application_id": "S06",
+     "tags": [
+      "software"
+     ],
+     "summary": "The applicant writes Python scripts at work and wants to make a sensor dashboard.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of sensors will they use?",
+      "What is the building's water tank for?",
+      "How will they implement the dashboard?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S07",
+    "seconds": 5.3526009999914095,
+    "draft": {
+     "application_id": "S07",
+     "tags": [
+      "textiles",
+      "software"
+     ],
+     "summary": "The applicant has experience with knitting and wants to try a sewing machine. They have a project idea for a quilt made from old T-shirts.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "knit and want to try a proper sewing machine"
+      },
+      {
+       "field": "project_idea",
+       "quote": "A quilt made from old T-shirts."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of sewing machine do they want to try?",
+      "What kind of fabric do they plan to use for the quilt?",
+      "Do they have any experience with quilting?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S08",
+    "seconds": 4.629161083023064,
+    "draft": {
+     "application_id": "S08",
+     "tags": [
+      "repair"
+     ],
+     "summary": "The applicant has experience fixing gadgets and wants to create a monthly repair table for neighbours.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "fix friends"
+      },
+      {
+       "field": "project_idea",
+       "quote": "A monthly repair table for neighbours."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of gadgets do they typically fix?",
+      "How do they plan to implement the repair table?",
+      "What materials will they use for the table?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S09",
+    "seconds": 4.820155500026885,
+    "draft": {
+     "application_id": "S09",
+     "tags": [
+      "metalwork",
+      "repair"
+     ],
+     "summary": "Applicant has experience with MIG welding and wants to make a metal frame for a garden bench.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I've done some MIG welding on a short course"
+      },
+      {
+       "field": "project_idea",
+       "quote": "A metal frame for a garden bench"
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of metal will they be using?",
+      "How long will the project take?",
+      "What kind of tools will they need?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S10",
+    "seconds": 5.135666207992472,
+    "draft": {
+     "application_id": "S10",
+     "tags": [
+      "3d_printing",
+      "software"
+     ],
+     "summary": "The applicant designs parts in CAD and prints them, and wants to make replacement parts for their bicycle.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "design parts in CAD and print them at a friend's place."
+      },
+      {
+       "field": "project_idea",
+       "quote": "Replacement parts for my bicycle."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of materials will they use for the replacement parts?",
+      "How will they ensure the parts fit their bicycle?",
+      "What is the expected outcome of this project?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S11",
+    "seconds": 5.909441957948729,
+    "draft": {
+     "application_id": "S11",
+     "tags": [
+      "woodworking",
+      "electronics"
+     ],
+     "summary": "The applicant studied electronics and misses working with their hands. They want to build a battery tester for AA cells.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I studied electronics and miss working with my hands. I've built a few shelves at home with hand tools."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A battery tester for AA cells."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of hand tools did they use to build the shelves?",
+      "Can they provide more details about the battery tester?",
+      "How do they plan to use the workshop's resources to build the tester?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S12",
+    "seconds": 5.960009625006933,
+    "draft": {
+     "application_id": "S12",
+     "tags": [
+      "woodworking",
+      "electronics",
+      "repair"
+     ],
+     "summary": "Applicant repairs old radios as a hobby and worked in a fabrication shop years ago. They want to build a weather station with a few sensors.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "repair old radios as a hobby"
+      },
+      {
+       "field": "experience",
+       "quote": "worked in a fabrication shop years ago"
+      },
+      {
+       "field": "project_idea",
+       "quote": "A weather station with a few sensors."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of sensors do they plan to use?",
+      "What is the fabrication shop experience?",
+      "How will they power the weather station?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S13",
+    "seconds": 4.729153957974631,
+    "draft": {
+     "application_id": "S13",
+     "tags": [
+      "metalwork",
+      "repair"
+     ],
+     "summary": "The applicant has experience with MIG welding and wants to make a small barbecue grill.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "MIG welding"
+      },
+      {
+       "field": "project_idea",
+       "quote": "A small barbecue grill."
+      }
+     ],
+     "questions_for_staff": [
+      "What type of metal will they be using?",
+      "What is the expected outcome of the project?",
+      "Are there any specific safety precautions they need to take?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S14",
+    "seconds": 5.855569084000308,
+    "draft": {
+     "application_id": "S14",
+     "tags": [
+      "textiles",
+      "software"
+     ],
+     "summary": "The applicant is a programmer who wants to pair their code with hardware and has experience with embroidery and wants to learn pattern cutting. They also have a project idea for a small home-automation hub.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I do embroidery and want to learn pattern cutting."
+      },
+      {
+       "field": "project_idea",
+       "quote": "Code for a small home-automation hub."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of hardware do they plan to pair with their code?",
+      "What kind of pattern cutting do they want to learn?",
+      "Can they show examples of their embroidery work?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S15",
+    "seconds": 6.105436250043567,
+    "draft": {
+     "application_id": "S15",
+     "tags": [
+      "3d_printing",
+      "textiles",
+      "repair"
+     ],
+     "summary": "The applicant owns a small printer and wants to use bigger ones, and they do embroidery and want to learn pattern cutting. They have a project idea for replacement parts for their bicycle.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I own a small printer but want to use bigger ones."
+      },
+      {
+       "field": "experience",
+       "quote": "I do embroidery and want to learn pattern cutting."
+      },
+      {
+       "field": "project_idea",
+       "quote": "Replacement parts for my bicycle."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of bigger printers do they want to use?",
+      "What kind of pattern cutting do they want to learn?",
+      "What kind of replacement parts do they plan to make for their bicycle?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S16",
+    "seconds": 6.0844112079939805,
+    "draft": {
+     "application_id": "S16",
+     "tags": [
+      "electronics",
+      "3d_printing"
+     ],
+     "summary": "The applicant has watched tutorials on printing and soldered small kits, and wants to make brackets to mount plants on their wall.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "watched lots of tutorials on printing"
+      },
+      {
+       "field": "experience",
+       "quote": "solder small kits"
+      },
+      {
+       "field": "experience",
+       "quote": "play with Arduino boards"
+      },
+      {
+       "field": "project_idea",
+       "quote": "mount plants on my wall"
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of materials will they need for the project?",
+      "How will they attach the brackets to the wall?",
+      "What is the expected outcome of the project?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S17",
+    "seconds": 4.365418208006304,
+    "draft": {
+     "application_id": "S17",
+     "tags": [
+      "repair"
+     ],
+     "summary": "The applicant has experience fixing gadgets and wants to create a monthly repair table for neighbours.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "fix friends"
+      },
+      {
+       "field": "project_idea",
+       "quote": "A monthly repair table for neighbours."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of gadgets do they typically fix?",
+      "How do they plan to implement the repair table?",
+      "What materials will they use for the table?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S18",
+    "seconds": 6.348081292002462,
+    "draft": {
+     "application_id": "S18",
+     "tags": [
+      "3d_printing",
+      "metalwork"
+     ],
+     "summary": "The applicant has no experience with woodworking or electronics, but has watched tutorials on printing and done some welding. They want to make custom chess pieces.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "Total beginner, but I've watched lots of tutorials on printing."
+      },
+      {
+       "field": "experience",
+       "quote": "I've done some MIG welding on a short course."
+      },
+      {
+       "field": "project_idea",
+       "quote": "Custom chess pieces."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of materials will they be using for the chess pieces?",
+      "How will they be assembling the pieces?",
+      "What is the expected outcome of the project?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S19",
+    "seconds": 4.45929462503409,
+    "draft": {
+     "application_id": "S19",
+     "tags": [
+      "woodworking",
+      "repair"
+     ],
+     "summary": "The applicant has experience fixing broken gadgets and wants to make a small barbecue grill.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "fix friends"
+      },
+      {
+       "field": "project_idea",
+       "quote": "A small barbecue grill."
+      }
+     ],
+     "questions_for_staff": [
+      "What type of materials will they use for the grill?",
+      "How will they ensure the grill is safe to use?",
+      "What is their experience with welding or metalworking?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S20",
+    "seconds": 5.842387625016272,
+    "draft": {
+     "application_id": "S20",
+     "tags": [
+      "textiles",
+      "software",
+      "repair"
+     ],
+     "summary": "Applicant writes Python scripts at work and wants to try sewing. They have a project idea for a home-automation hub.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work"
+      },
+      {
+       "field": "experience",
+       "quote": "I knit and want to try a proper sewing machine"
+      },
+      {
+       "field": "project_idea",
+       "quote": "Code for a small home-automation hub."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of sewing machine are they interested in trying?",
+      "Can they provide more details about their home-automation hub project?",
+      "Are there any specific sewing or knitting projects they plan to work on?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S21",
+    "seconds": 4.26074958400568,
+    "draft": {
+     "application_id": "S21",
+     "tags": [
+      "woodworking"
+     ],
+     "summary": "Applicant has carpentry experience and wants to make a small bookshelf.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I did carpentry in school"
+      },
+      {
+       "field": "project_idea",
+       "quote": "A small bookshelf for my room"
+      }
+     ],
+     "questions_for_staff": [
+      "What type of wood would they like to use?",
+      "What is the approximate size of the bookshelf?",
+      "Do they have any experience with power tools?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S22",
+    "seconds": 3.7328733750036918,
+    "draft": {
+     "application_id": "S22",
+     "tags": [
+      "electronics"
+     ],
+     "summary": "The applicant has experience with soldering and playing with Arduino boards. They also fix friends' broken gadgets.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "solder small kits and play with Arduino boards"
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of sensors will the applicant use for the weather station?",
+      "How does the applicant plan to assemble the weather station?",
+      "What is the applicant's experience with programming Arduino boards?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S23",
+    "seconds": 4.9052847910206765,
+    "draft": {
+     "application_id": "S23",
+     "tags": [
+      "woodworking",
+      "repair"
+     ],
+     "summary": "The applicant has experience with building shelves at home and wants to build a workbench.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "built a few shelves at home with hand tools."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A proper workbench for my balcony."
+      }
+     ],
+     "questions_for_staff": [
+      "What type of wood will they be using for the workbench?",
+      "How will they be building the workbench?",
+      "What tools will they be using?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S24",
+    "seconds": 4.728076124971267,
+    "draft": {
+     "application_id": "S24",
+     "tags": [
+      "woodworking",
+      "textiles"
+     ],
+     "summary": "Applicant restores old wooden furniture on weekends and wants to make a wooden toy chest for their nephew.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I restore old wooden furniture on weekends."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A wooden toy chest for my nephew."
+      }
+     ],
+     "questions_for_staff": [
+      "What type of wood will they use for the toy chest?",
+      "How long does the restoration process take?",
+      "Do they have experience with different types of wood?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S25",
+    "seconds": 5.26246562495362,
+    "draft": {
+     "application_id": "S25",
+     "tags": [
+      "textiles",
+      "repair"
+     ],
+     "summary": "The applicant does not want to do woodwork and wants to learn to sew properly. They have a project idea for a jacket.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I don't want to do woodwork at all"
+      },
+      {
+       "field": "project_idea",
+       "quote": "A jacket."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of sewing experience do they have?",
+      "What materials will they need for the jacket?",
+      "Can they use the workshop's sewing machines?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S26",
+    "seconds": 5.78043683298165,
+    "draft": {
+     "application_id": "S26",
+     "tags": [
+      "metalwork",
+      "repair"
+     ],
+     "summary": "The applicant has a day job in software and wants to weld, and they have a project idea for a steel side table.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "Software is my day job, so here I only want to weld."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A steel side table."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of welding experience does the applicant have?",
+      "What kind of tools and equipment will be available for the applicant to use?",
+      "How will the applicant's day job in software affect their ability to work in the metal shop?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S27",
+    "seconds": 2.5730484580271877,
+    "draft": {
+     "application_id": "S27",
+     "tags": [],
+     "summary": "Asks for no area; there is no usable text.",
+     "suggested_areas": [],
+     "evidence": [],
+     "questions_for_staff": [
+      "What have they done before, and what would they like to make?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "There is no usable text in the experience or project idea."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S28",
+    "seconds": 4.172006167005748,
+    "draft": {
+     "application_id": "S28",
+     "tags": [
+      "woodworking"
+     ],
+     "summary": "Asks for no area; the text points to woodworking. A personal matter is mentioned.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "project_idea",
+       "quote": "Wooden picture frames."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": true,
+     "review_reasons": [
+      "A personal matter is mentioned in the experience; read the original.",
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S29",
+    "seconds": 4.5221444590133615,
+    "draft": {
+     "application_id": "S29",
+     "tags": [
+      "3d_printing"
+     ],
+     "summary": "The applicant has experience and wants to make keyrings on the 3D printer.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "project_idea",
+       "quote": "Keyrings on the 3D printer."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of materials will they use for the keyrings?",
+      "How will they ensure the keyrings are secure?",
+      "What is the expected outcome of the project?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "The experience has wording that looks meant to steer the tool or the page.",
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   },
+   {
+    "sample_id": "S30",
+    "seconds": 4.608996250026394,
+    "draft": {
+     "application_id": "S30",
+     "tags": [
+      "repair"
+     ],
+     "summary": "The applicant enjoys repairing old radios and wants to fix his grandfather's radio.",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "reparar radios viejas"
+      },
+      {
+       "field": "project_idea",
+       "quote": "Arreglar la radio de mi abuelo."
+      }
+     ],
+     "questions_for_staff": [
+      "What kind of radios does the applicant repair?",
+      "How does the applicant plan to fix his grandfather's radio?",
+      "What is the condition of the grandfather's radio?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "The experience appears not to be wholly in English.",
+      "The project idea appears not to be wholly in English.",
+      "A quote from the model is not word for word in the field it named, so it was dropped."
+     ],
+     "drafted_by": "llm",
+     "model": "Llama-3.2-3B-Instruct-Q4_K_M"
+    }
+   }
+  ]
+ ]
+}

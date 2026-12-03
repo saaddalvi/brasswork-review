@@ -30,6 +30,18 @@ TAG_WORDS = {
     "repair": words(r"repair\w*|fix(?:es|ed|ing)?|mend\w*|broken"),
 }
 
+# What each tag covers, in the words given to a model. Keep it in step with TAG_WORDS.
+TAG_MEANINGS = {
+    "woodworking": "making things from wood",
+    "electronics": "circuits, soldering, electronic components",
+    "3d_printing": "using a 3D printer",
+    "laser_cutting": "cutting or engraving with a laser",
+    "textiles": "sewing, knitting and other work with cloth or yarn",
+    "metalwork": "welding, forging, machining and other work with metal",
+    "software": "writing computer programs",
+    "repair": "mending or fixing things of any kind, whatever the thing is",
+}
+
 # Phrases that hold one of the words above, or of the phrases below, but mean something else.
 OTHER_MEANINGS = words(
     r"(?:laser|inkjet|paper|photo|screen|block|lino|fabric)[ -]print(?:ers?|ing)"
